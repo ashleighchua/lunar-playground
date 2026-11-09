@@ -91,7 +91,15 @@ export interface StyleContext {
    * words are flagged when even the closest line is beyond 'primary' tier.
    */
   closestOrbMiles?: number;
+  /**
+   * Planet -> its closest line distance in this city. Enables a sentence-level
+   * check for mixed cities: "your Uranus line sits right on this angle" in a
+   * city whose Venus line is 8 miles away but whose Uranus line is 336.
+   */
+  lineMilesByPlanet?: Record<string, number>;
 }
+
+const PLANET_NAMES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 
 // Words that sell a line as strong. Only flagged when no line in scope earns them.
 const OVERSTATEMENT = /\b(strongly activated|strongest|powerful(ly)?|real support|almost exactly|right on (top of )?(this|the|your)|sits? right on|precisely|direct hit|exact line runs through)\b/i;
@@ -122,6 +130,18 @@ export function findStyleViolations(text: string, ctx: StyleContext = {}): Style
   if (tier && tier !== 'exact' && tier !== 'primary') {
     const m = text.match(OVERSTATEMENT);
     if (m) violations.push({ text: m[0], reason: `describes a line about ${Math.round(ctx.closestOrbMiles!)} miles away as strong; at that distance it is ${tier === 'notable' ? 'noticeable but softer' : 'faint background'}` });
+  }
+
+  if (ctx.lineMilesByPlanet) {
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+      const m = sentence.match(OVERSTATEMENT);
+      if (!m) continue;
+      const named = PLANET_NAMES.filter((p) => new RegExp(`\\b${p}\\b`).test(sentence) && ctx.lineMilesByPlanet![p] !== undefined);
+      // Only flag when every planet the sentence names is past primary tier; "Venus is strong, Uranus faint" is fine.
+      if (named.length && named.every((p) => ctx.lineMilesByPlanet![p] > 150)) {
+        violations.push({ text: sentence.slice(0, 100), reason: `describes ${named.join('/')} (about ${named.map((p) => Math.round(ctx.lineMilesByPlanet![p])).join('/')} miles away) as strong` });
+      }
+    }
   }
 
   const intent = text.match(INVENTED_INTENT);

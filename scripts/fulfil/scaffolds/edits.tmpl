@@ -1,0 +1,12 @@
+// Small per-order fixes to the generated prose, applied by `fulfil render` to base.content.json.
+// The pipeline now handles dashes, decimal miles, line-strength wording and invented intent
+// itself; use this for judgment calls the narrator can't make, e.g. the client's current city
+// sold as "a city built for expansion" when they told you it feels heavy.
+// Keep the same facts. Run `fulfil qa` after.
+import type { ReportContent } from '../../../../src/lib/reportGeneration/render/template';
+
+export default function edit(c: ReportContent): ReportContent {
+  // const city = (name: string) => c.cities.find((x) => x.name === name)!;
+  // city('Edmonton').bottomLine = '...';
+  return c;
+}

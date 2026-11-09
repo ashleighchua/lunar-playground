@@ -80,7 +80,11 @@ export async function generateCitySynthesis(options: GenerateCitySynthesisOption
   // primary tier; a city with one close line legitimately has a "strongest" signal.
   // Per-line strength guidance for mixed cities lives in the prompt (narrate.ts).
   const orbs = payload.facts.flatMap((f) => (f.type === 'city-line-activation' ? [f.orbMiles] : []));
-  const style = { clientName, closestOrbMiles: orbs.length ? Math.min(...orbs) : undefined };
+  const lineMilesByPlanet: Record<string, number> = {};
+  for (const f of payload.facts) {
+    if (f.type === 'city-line-activation') lineMilesByPlanet[f.planet] = Math.min(lineMilesByPlanet[f.planet] ?? Infinity, f.orbMiles);
+  }
+  const style = { clientName, closestOrbMiles: orbs.length ? Math.min(...orbs) : undefined, lineMilesByPlanet };
 
   const factsJson = JSON.stringify(payload.facts, null, 2);
   const prompt = `${promptTemplate}\n\nFACTS (only reference these; do not add anything not listed):\n${factsJson}`;

@@ -1,0 +1,126 @@
+// Hand-written pages for a love astrocartography order. `fulfil render` injects these; `fulfil qa`
+// fails while any TODO remains or a typed "Venus DC 27"-style distance doesn't match the engine.
+// Distances: copy from `fulfil analyze` output or use atlasTable(analysis). Never type one from memory.
+// Gender unknown? Stay in second person and never assume a partner's gender.
+// House voice: no em dashes, whole miles, plain words, honest about faint lines.
+import analysis from './analysis.json';
+import { BONUS, SIG, row, atlasTable, GLYPH, COLOR } from '../../../fulfil/kit';
+import type { Analysis } from '../../../fulfil/analyze';
+
+const A = analysis as unknown as Analysis;
+void GLYPH; void COLOR; // handy for row(GLYPH.Venus, COLOR.Venus, ...)
+
+/** After the Introduction. Answer every point of the intake, give the short version, and one honest part. */
+export const letterHtml = `
+<main class="page page-break note letter">
+  <p class="part-eyebrow">A Note from Ashleigh</p>
+  <h2 class="section-title">Before you read anything else</h2>
+  <p class="intro-lead">TODO: one paragraph that repeats back what they asked, in their words.</p>
+  <h3>The short version</h3>
+  <p><strong>TODO best place for love.</strong> TODO why, with the line and distance.</p>
+  <p><strong>TODO second point.</strong> TODO</p>
+  <div class="honest">
+    <div class="honest-label">The honest part</div>
+    <p>TODO the thing they need to hear (a quiet requested place, a faint line, their current city).</p>
+  </div>
+  <h3>How this reading is laid out</h3>
+  <ul class="layout-list">
+    <li><strong>Part One</strong>Your birth chart and your love blueprint: how you love, wherever you live.</li>
+    <li><strong>Part Two</strong>Your map, all 40 of your lines, your love lines, then each place in depth.</li>
+    <li><strong>Part Three</strong>My honest ranking, how to test-drive a place, and your affirmations and journal prompts.</li>
+  </ul>
+  ${SIG}
+</main>`;
+
+/** Before "How Your Chart Travels": natal love blueprint (Venus, Moon, 7th house + ruler, chart ruler). */
+export const blueprintHtml = `
+<main class="page page-break note compact">
+  ${BONUS}
+  <h2 class="section-title">Your Love Blueprint</h2>
+  <p class="intro-lead">Before any city: what your birth chart says about how you love. This goes with you everywhere. Places only turn parts of it up or down.</p>
+  <p style="font-size:9pt;color:#777">I use whole sign houses, the oldest house system, where each sign is one whole house. Another system, like Placidus, may put a few planets one house over. Same planets, same signs, just counted differently.</p>
+  ${row('♀', '#A85D74', 'TODO Venus headline', 'TODO Venus in sign, house', 'TODO')}
+  ${row('☽', '#8CA0B3', 'TODO Moon headline', 'TODO Moon in sign, house', 'TODO')}
+  ${row('♂', '#B5523B', 'TODO partnership house headline', 'TODO 7th house sign, ruler', 'TODO')}
+</main>`;
+
+export const atlasHtml = `
+<main class="page page-break note compact">
+  ${BONUS}
+  <h2 class="section-title">Every Line You Have</h2>
+  <p class="intro-lead">You have 40 planetary lines: ten planets, four lines each. Most readings only show the few that touch the places you picked. Here are all of them, so you can check any place you're ever curious about.</p>
+  <p>How to read the distances: under 30 miles is close to exact, under 150 is strong, and you can still feel a line out to about 300. Lines are bands, not dots.</p>
+  <p style="font-size:9pt;color:#777">Your lines are calculated for exactly TODO birth time. Every 4 minutes of difference in birth time moves each line about one degree east or west, roughly 35 to 70 miles depending on latitude, so treat the closest distances as approximate.</p>
+  ${atlasTable(A)}
+</main>`;
+
+/** The gig's core promise: love lines explained + romantic energy per place. */
+export const loveHtml = `
+<main class="page page-break note compact">
+  <h2 class="section-title">Your Love Lines</h2>
+  <p class="intro-lead">Three kinds of line matter most for love: Venus, the Moon, and anything on your Descendant, the angle of partnership.</p>
+  ${row('♀', '#A85D74', 'TODO Venus line headline', 'TODO places and miles', 'TODO')}
+  <h3>Romantic energy in each of your places</h3>
+  <table class="places-table">
+    <colgroup><col style="width:17%"><col style="width:30%"><col></colgroup>
+    <tr><th>Place</th><th>Love lines</th><th>The romantic energy, in a sentence</th></tr>
+    ${A.cities.map((c) => `<tr><td class="pl">${c.name}</td><td class="dist">${c.lines.filter((l) => l.miles <= 300).map((l) => `${l.planet} ${l.angle} ${l.miles}`).join(' · ') || 'None near'}</td><td>TODO</td></tr>`).join('\n    ')}
+  </table>
+</main>`;
+
+/** One "My take" note per report city (keys must match order.json names). */
+export const cityNotes: Record<string, string> = Object.fromEntries(A.cities.map((c) => [c.name, `<p>TODO ${c.name}</p>`]));
+
+/** Before the Summary: decision page, ranking, test-drive, affirmations, journal prompts. */
+export const rankingHtml = `
+<main class="page page-break note tight">
+  <p class="part-eyebrow">Part Three: Choosing</p>
+  <h2 class="section-title">TODO decision page title</h2>
+  <p class="intro-lead">TODO</p>
+  <h3>My overall ranking for love</h3>
+  <table class="places-table">
+    <colgroup><col style="width:5%"><col style="width:17%"><col style="width:30%"><col></colgroup>
+    <tr><td class="rank">1</td><td class="pl">TODO</td><td class="dist">TODO</td><td>TODO</td></tr>
+  </table>
+</main>
+
+<main class="page page-break note">
+  <h2 class="section-title">How to Test-Drive a Place</h2>
+  <p class="intro-lead">Lines describe tendencies. Your own life will tell you the rest. Before you commit anywhere, give it a proper trial.</p>
+  <div class="test-step"><div class="test-num">1</div><div><h4>Stay for a week, not a weekend</h4><p>Long enough to have a normal Tuesday there. A weekend shows you the brochure. A week shows you whether you'd really be happy.</p></div></div>
+  <div class="test-step"><div class="test-num">2</div><div><h4>TODO step tied to their chart</h4><p>TODO</p></div></div>
+  <div class="test-step"><div class="test-num">3</div><div><h4>Notice how people respond to you</h4><p>On a Venus or Moon line, strangers should feel warmer. On a Mars line, there's more spark and more friction. Notice which one you feel.</p></div></div>
+  <div class="test-step"><div class="test-num">4</div><div><h4>Write three lines every night</h4><p>How I felt today. Who I met. What I noticed about myself. Compare the notes across places. The patterns are usually obvious on paper.</p></div></div>
+  <div class="test-step"><div class="test-num">5</div><div><h4>Check the map against your gut</h4><p>If what you feel matches the map, good. If it doesn't, trust what you feel. A chart is a mirror, not an order.</p></div></div>
+</main>
+
+<main class="page page-break note">
+  ${BONUS}
+  <h2 class="section-title">Your Affirmations</h2>
+  <p class="intro-lead">One for each part of your chart that matters most for love. Pick the one that makes you slightly uncomfortable. That's usually the one you need.</p>
+  <div class="affirm">TODO<small>TODO placement</small></div>
+</main>
+
+<main class="page page-break note prompt-group">
+  ${BONUS}
+  <h2 class="section-title">Journal Prompts</h2>
+  <p class="intro-lead">For before, during and after time in each place. Write by hand if you can. It's slower, and slower is the point.</p>
+  <h3>About love</h3>
+  <ol>
+    <li>When have I felt most like myself with someone? What was different about that person?</li>
+    <li>What do I need from a partner that I've been too polite, or too proud, to ask for?</li>
+    <li>TODO one tied to their chart or intake</li>
+  </ol>
+  <h3>After each trip</h3>
+  <ol start="4">
+    <li>Did I feel more attractive here, more open, or more at ease? Which mattered most?</li>
+    <li>Who did I meet, and how did I meet them?</li>
+    <li>Picture yourself one year from now in this place. What does an ordinary evening look like, and who is in it?</li>
+  </ol>
+</main>`;
+
+export const deeperReplacement = `
+  <div class="deeper-box">
+    <div class="deeper-label">Questions after you've read it?</div>
+    <p>This reading is yours to come back to. If another city or a trip comes up, message me where it is and I'll tell you which of your lines it sits on.</p>
+  </div>`;

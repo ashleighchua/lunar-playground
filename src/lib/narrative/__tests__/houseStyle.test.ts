@@ -55,6 +55,14 @@ describe('findStyleViolations', () => {
     expect(findStyleViolations('The strongest signal here is Venus.', { closestOrbMiles: 27 })).toEqual([]);
   });
 
+  it('flags a faint planet sold as strong even in a city with a close line', () => {
+    const lineMilesByPlanet = { Venus: 8, Uranus: 336 };
+    const v = findStyleViolations('Your Uranus line sits right on this angle here.', { closestOrbMiles: 8, lineMilesByPlanet });
+    expect(v[0].reason).toContain('Uranus');
+    // Naming a genuinely close planet alongside is fine.
+    expect(findStyleViolations('Venus sits almost exactly on this angle, with Uranus further out.', { closestOrbMiles: 8, lineMilesByPlanet })).toEqual([]);
+  });
+
   it("flags invented plans from the client's motivations", () => {
     // One finding per text is enough to trigger a retry with the note.
     expect(findStyleViolations('Since you are moving to be near someone you love, this matters.')).toHaveLength(1);
