@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { FactsPayload } from '../reportFacts/types';
 import { checkGrounding, type GroundingViolation } from './groundingCheck';
 import type { ModelTier } from './generateSection';
+import { HOUSE_STYLE_RULES, findStyleViolations, styleRetryNote, type StyleViolation } from './houseStyle';
 
 /**
  * Narrow, per-placement sibling to `generateSection.ts`. `generateSection`
@@ -53,6 +54,8 @@ export interface GeneratePlacementOptions {
   promptTemplate: string;
   tier: ModelTier;
   maxRetries?: number;
+  /** Client display name, for the house-style "don't open with their name" check. */
+  clientName?: string;
 }
 
 export interface GeneratePlacementResult {
@@ -60,6 +63,8 @@ export interface GeneratePlacementResult {
   attempts: number;
   heldForReview: boolean;
   lastViolations?: GroundingViolation[];
+  /** House-style problems still present after retries; surfaced to `fulfil qa`, never a hold. */
+  styleViolations?: StyleViolation[];
 }
 
 const MODEL_BY_TIER: Record<ModelTier, string> = {
@@ -68,35 +73,53 @@ const MODEL_BY_TIER: Record<ModelTier, string> = {
 };
 
 export async function generatePlacement(options: GeneratePlacementOptions): Promise<GeneratePlacementResult> {
-  const { payload, promptTemplate, tier, maxRetries = 2 } = options;
+  const { payload, promptTemplate, tier, maxRetries = 2, clientName } = options;
   if (payload.facts.length !== 1) {
     throw new Error(`generatePlacement requires a single-tuple payload, got ${payload.facts.length} facts for section "${payload.sectionId}"`);
   }
   const model = MODEL_BY_TIER[tier];
+  const fact = payload.facts[0];
+  // The single line's distance decides which strength words are allowed (houseStyle.ts).
+  const style = { clientName, closestOrbMiles: fact.type === 'city-line-activation' ? fact.orbMiles : undefined };
 
   const factsJson = JSON.stringify(payload.facts, null, 2);
   const prompt = `${promptTemplate}\n\nFACTS (only reference this; do not add anything not listed):\n${factsJson}`;
 
   let attempts = 0;
   let lastViolations: GroundingViolation[] | undefined;
+  let lastStyle: StyleViolation[] = [];
+  let fallback: PlacementObject | null = null; // grounded but off-style; see generateSection.ts
 
   while (attempts <= maxRetries) {
     attempts++;
+    const retryNote =
+      (lastViolations?.length
+        ? `\n\nYOUR PREVIOUS ATTEMPT FAILED THE GROUNDING CHECK. Do not repeat these:\n${lastViolations.map((v) => `- "${v.sentence}": ${v.reason}`).join('\n')}`
+        : '') + styleRetryNote(lastStyle);
 
     const { object } = await generateObject({
       model,
-      instructions: SYSTEM_INSTRUCTIONS,
+      instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
       schema: PLACEMENT_SCHEMA,
-      prompt,
+      prompt: prompt + retryNote,
     });
 
     const combinedProse = `${object.body}\n${object.whatToDo}\n${object.reflect}`;
     const check = checkGrounding(combinedProse, payload);
-    if (check.grounded) {
-      return { placement: object, attempts, heldForReview: false };
+    if (!check.grounded) {
+      lastViolations = check.violations;
+      lastStyle = [];
+      continue;
     }
-    lastViolations = check.violations;
+    lastViolations = undefined;
+    lastStyle = findStyleViolations(combinedProse, style);
+    if (lastStyle.length === 0) return { placement: object, attempts, heldForReview: false };
+    fallback ??= object;
   }
 
+  if (fallback) {
+    const styleViolations = findStyleViolations(`${fallback.body}\n${fallback.whatToDo}\n${fallback.reflect}`, style);
+    return { placement: fallback, attempts, heldForReview: false, styleViolations };
+  }
   return { placement: null, attempts, heldForReview: true, lastViolations };
 }

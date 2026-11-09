@@ -9,6 +9,7 @@ import { tierForMiles, isFullPlacementTier } from './tiers';
 import { themeLabelFor, type AstroAngle } from '../astrocartography/themes';
 import type { FactsPayload } from '../reportFacts/types';
 import type { GroundingViolation } from '../narrative/groundingCheck';
+import { polishDeep, type StyleViolation } from '../narrative/houseStyle';
 
 function summarizeViolations(violations?: GroundingViolation[]): string {
   if (!violations || violations.length === 0) return '';
@@ -48,6 +49,12 @@ export interface GeneratedProse {
    * is one decorative closing paragraph, not core report content.
    */
   closingReflection?: string;
+  /**
+   * House-style problems that survived every retry (houseStyle.ts), one line
+   * each, e.g. "Florence synthesis: describes a line about 392 miles away as
+   * strong". Never a hold; the Fiverr `fulfil qa` step prints these.
+   */
+  styleWarnings?: string[];
 }
 
 /**
@@ -75,7 +82,10 @@ function modelTierFor(reportTier: RelocationOrderInput['reportTier']): ModelTier
 export function motivationContext(input: RelocationOrderInput): string {
   if (!input.motivations || input.motivations.length === 0) return '';
   const labels = input.motivations.map((m) => MOTIVATION_LABELS[m]);
-  return ` The client shared why they're considering this move: ${labels.join('; ')}. Use this only to inform tone and which of the given facts you lead with — never state it back as if the chart itself said it.`;
+  // "never say what they're planning" is here because the narrator turned the
+  // 'relationship' label into "moving to be near someone you love" for a client
+  // moving for family, and 'career' into "the career move you're considering".
+  return ` The client shared, in general terms, what's on their mind about where they live: ${labels.join('; ')}. Use this only to inform tone and which of the given facts you lead with — never state it back as if the chart itself said it, and never describe them as making, weighing or planning a specific move, job change or relationship move.`;
 }
 
 /**
@@ -102,7 +112,8 @@ function fallbackSynthesisForEmptyCity(): CitySynthesisObject {
 
 /** Thin wrapper: runs one generateLifeAreaInsight call and turns a failed/held result into a HeldForReviewError, so each call site below is one line. */
 async function runLifeAreaInsight(payload: FactsPayload, promptTemplate: string, tier: ModelTier, errorLabel: string): Promise<LifeAreaInsightObject> {
-  const result = await generateLifeAreaInsight({ payload, promptTemplate, tier });
+  // Callers phrase prompts "for <client>"; without this every card opened with their name.
+  const result = await generateLifeAreaInsight({ payload, promptTemplate: `${promptTemplate} Address the client as "you" throughout.`, tier });
   if (result.heldForReview || !result.insight) {
     throw new HeldForReviewError(`${errorLabel} failed grounding after ${result.attempts} attempts${summarizeViolations(result.lastViolations)}`);
   }
@@ -133,16 +144,37 @@ const CORE_DRIVE_ANGLE: Record<'Mercury' | 'Venus' | 'Mars' | 'Saturn', string> 
  * this function's job is just to sequence those calls and assemble their
  * results, not to generate anything itself.
  */
+/** How strongly a line at this distance may be described; mirrors HOUSE_STYLE_RULES and tiers.ts. */
+export function strengthLabel(miles: number): string {
+  const tier = tierForMiles(miles);
+  if (tier === 'exact') return 'close to exact';
+  if (tier === 'primary') return 'strong';
+  if (tier === 'notable') return 'noticeable but softer';
+  return 'faint background only; never a reason to choose this place';
+}
+
+/** "Venus DC, about 27 miles (close to exact)" lines for the city synthesis prompt, so mixed cities get per-line strength guidance. */
+export function lineStrengthList(activations: { planet: string; angle: string; distance: number }[]): string {
+  return activations.map((a) => `- ${a.planet} ${a.angle}, about ${Math.round(a.distance)} miles (${strengthLabel(a.distance)})`).join('\n');
+}
+
 export async function narrateOrder(input: RelocationOrderInput, facts: OrderFacts): Promise<GeneratedProse> {
   const modelTier = modelTierFor(input.reportTier);
   const prose: GeneratedProse = { cities: {} };
+  const styleWarnings: string[] = [];
+  const noteStyle = (where: string, v?: StyleViolation[]) => v?.forEach((x) => styleWarnings.push(`${where}: ${x.reason} ("${x.text}")`));
+  const style = { clientName: input.client };
+  // Prompts used to say "for ${client}", which is why every natal paragraph opened with the name.
+  const addressNote = ' Address the client as "you" throughout.';
 
   if ((input.reportTier === 'combined' || input.reportTier === 'natal-only') && facts.identityFacts && facts.perPlanetIdentityFacts) {
     const introResult = await generateSection({
       payload: facts.identityFacts,
-      promptTemplate: `Write a short (3-4 sentence) introduction to ${input.client}'s birth chart, previewing the overall pattern across the placements below.${motivationContext(input)}${natalMotivationContext(input)}`,
+      promptTemplate: `Write a short (3-4 sentence) introduction to the client's birth chart, previewing the overall pattern across the placements below.${addressNote}${motivationContext(input)}${natalMotivationContext(input)}`,
       tier: modelTier,
+      style,
     });
+    noteStyle('Natal intro', introResult.styleViolations);
     if (introResult.heldForReview || !introResult.prose) {
       throw new HeldForReviewError(`Natal chart intro failed grounding after ${introResult.attempts} attempts${summarizeViolations(introResult.lastViolations)}`);
     }
@@ -156,9 +188,11 @@ export async function narrateOrder(input: RelocationOrderInput, facts: OrderFact
         const label = fact.type === 'planet-placement' ? fact.planet : 'Ascendant';
         const result = await generateSection({
           payload,
-          promptTemplate: `Write a short (2-3 sentence) description of what this single placement means for ${input.client}. This payload contains only ONE placement — do not mention any other planet, sign, house, or angle, including a sign's traditional ruling planet or any other astrological association not listed in the facts below.`,
+          promptTemplate: `Write a short (2-3 sentence) description of what this single placement means for the client.${addressNote} This payload contains only ONE placement — do not mention any other planet, sign, house, or angle, including a sign's traditional ruling planet or any other astrological association not listed in the facts below.`,
           tier: modelTier,
+          style,
         });
+        noteStyle(`Natal ${label}`, result.styleViolations);
         if (result.heldForReview || !result.prose) {
           throw new HeldForReviewError(`Natal identity placement for ${label} failed grounding after ${result.attempts} attempts${summarizeViolations(result.lastViolations)}`);
         }
@@ -182,9 +216,11 @@ export async function narrateOrder(input: RelocationOrderInput, facts: OrderFact
         if (FLAT_DESCRIPTION_LABELS.has(label)) {
           const result = await generateSection({
             payload,
-            promptTemplate: `Write a short (2-3 sentence) description of what this single placement means for ${input.client}. This payload contains only ONE placement — do not mention any other planet, sign, house, or angle, including a sign's traditional ruling planet or any other astrological association not listed in the facts below.`,
+            promptTemplate: `Write a short (2-3 sentence) description of what this single placement means for the client.${addressNote} This payload contains only ONE placement — do not mention any other planet, sign, house, or angle, including a sign's traditional ruling planet or any other astrological association not listed in the facts below.`,
             tier: modelTier,
+            style,
           });
+          noteStyle(`Natal ${label}`, result.styleViolations);
           if (result.heldForReview || !result.prose) {
             throw new HeldForReviewError(`Natal identity placement for ${label} failed grounding after ${result.attempts} attempts${summarizeViolations(result.lastViolations)}`);
           }
@@ -269,9 +305,11 @@ export async function narrateOrder(input: RelocationOrderInput, facts: OrderFact
 
     const synthesisResult = await generateCitySynthesis({
       payload: city.angularityFacts,
-      promptTemplate: `Write the introductory/summary copy for ${city.name}, ${city.country} in ${input.client}'s relocation reading, based on the placements below.${motivationContext(input)}`,
+      promptTemplate: `Write the introductory/summary copy for ${city.name}, ${city.country} (latitude ${city.lat.toFixed(2)}, longitude ${city.lon.toFixed(2)}) in the client's relocation reading, based on the placements below.${addressNote}\n\nHow strongly each line may be described:\n${lineStrengthList(city.lineActivations)}\nLead with the closest lines. Mention lines beyond 300 miles only as background, if at all.${motivationContext(input)}`,
       tier: modelTier,
+      clientName: input.client,
     });
+    noteStyle(`${city.name} synthesis`, synthesisResult.styleViolations);
     if (synthesisResult.heldForReview || !synthesisResult.synthesis) {
       throw new HeldForReviewError(`City synthesis for ${city.name} failed grounding after ${synthesisResult.attempts} attempts${summarizeViolations(synthesisResult.lastViolations)}`);
     }
@@ -288,9 +326,11 @@ export async function narrateOrder(input: RelocationOrderInput, facts: OrderFact
       const label = themeLabelFor(activation.planet, activation.angle as AstroAngle);
       const result = await generatePlacement({
         payload: city.placementFacts[i],
-        promptTemplate: `Write the placement box for ${activation.planet} on the ${activation.angle} in ${city.name}, ${city.country} (${activation.distance} miles away)${label ? `, themed around ${label}` : ''}.`,
+        promptTemplate: `Write the placement box for ${activation.planet} on the ${activation.angle} in ${city.name}, ${city.country} (about ${Math.round(activation.distance)} miles away, ${strengthLabel(activation.distance)})${label ? `, themed around ${label}` : ''}.${addressNote}`,
         tier: modelTier,
+        clientName: input.client,
       });
+      noteStyle(`${city.name} ${activation.planet} ${activation.angle}`, result.styleViolations);
       if (result.heldForReview || !result.placement) {
         throw new HeldForReviewError(`Placement ${activation.planet} ${activation.angle} in ${city.name} failed grounding after ${result.attempts} attempts${summarizeViolations(result.lastViolations)}`);
       }
@@ -304,12 +344,18 @@ export async function narrateOrder(input: RelocationOrderInput, facts: OrderFact
     const cityNames = facts.cities.map((c) => c.name).join(', ');
     const reflectionResult = await generateSection({
       payload: { sectionId: 'closing-reflection', facts: [] },
-      promptTemplate: `Write a short (4-6 sentence), first-person "If I were you..." closing reflection for ${input.client}'s relocation reading, covering these cities: ${cityNames}. Speak as the astrologer, giving your honest overall impression across the whole reading. Do not restate or introduce any specific planet, sign, house, or angle — this is interpretive color, not a new placement claim.${motivationContext(input)}`,
+      promptTemplate: `Write a short (4-6 sentence), first-person "If I were you..." closing reflection for the client's relocation reading, covering these cities: ${cityNames}.${addressNote} Speak as the astrologer, giving your honest overall impression across the whole reading. Do not restate or introduce any specific planet, sign, house, or angle — this is interpretive color, not a new placement claim.${motivationContext(input)}`,
       tier: modelTier,
       skipGrounding: true,
+      style,
     });
+    noteStyle('Closing reflection', reflectionResult.styleViolations);
     prose.closingReflection = reflectionResult.prose ?? undefined;
   }
 
-  return prose;
+  // Deterministic last pass (dashes, decimal miles, stray markup). Punctuation
+  // and rounding only, so it can't create a claim grounding didn't see.
+  const polished = polishDeep(prose);
+  if (styleWarnings.length) polished.styleWarnings = styleWarnings;
+  return polished;
 }

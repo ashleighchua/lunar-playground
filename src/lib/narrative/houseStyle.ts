@@ -1,0 +1,137 @@
+/**
+ * House voice for every generated sentence, in three layers:
+ *
+ *  1. HOUSE_STYLE_RULES — appended to every narration system prompt.
+ *  2. polishProse() — a deterministic, meaning-preserving cleanup run over
+ *     every generated string (narrate.ts). It only touches punctuation,
+ *     stray markup and the precision of mile figures, so it can never add or
+ *     change a placement claim and needs no re-check against grounding.
+ *  3. findStyleViolations() — catches the problems a cleanup can't fix
+ *     (overselling a faint line, inventing the client's plans, opening with
+ *     their name). Generators feed these back into a retry, like grounding
+ *     violations, but unlike grounding they never hold an order: a reading
+ *     that's slightly over-warm is not "wrong", and holding every order for a
+ *     tone slip would cost more than it saves. Whatever survives the retries
+ *     is visible to the Fiverr `fulfil qa` step.
+ *
+ * Every rule here exists because a delivered Fiverr report needed it fixed by
+ * hand (2026-09..11): em dashes and "172.6 miles" made prose read as AI;
+ * 350-600 mile lines were sold as "real support"; the narrator turned the
+ * 'relationship' motivation into "moving to be near someone you love" for a
+ * client moving for family; every natal paragraph opened with the client's
+ * name; a literal "—" escape and a stray </p> reached a PDF.
+ */
+
+import { tierForMiles, type OrbTier } from '../reportGeneration/tiers';
+
+export const HOUSE_STYLE_RULES = `
+HOUSE STYLE (the reading is sold as written by a person; these keep it sounding like one):
+- Never use em dashes or en dashes. Use a comma, a colon, brackets, or a new sentence instead.
+- Give distances in whole miles ("about 27 miles"), never decimals.
+- Don't start a paragraph with the client's name, and don't use their name more than once. Speak to them as "you".
+- Match how strongly you describe a line to its distance: up to 30 miles is close to exact; up to 150 is strong; 150-300 is noticeable but softer; beyond 300 is faint background. Never call a line beyond 150 miles "strong", "powerful", "exact", "right on" or "real support", and never present a line beyond 300 miles as a reason to choose a place.
+- Never say or imply what the client is planning, weighing or moving for (a job, a partner, a career move) unless the prompt states it as a fact. Their reasons shape tone only.
+- Plain text only: no HTML, no markdown, no escape sequences.`;
+
+/** Turns "x — y" into natural punctuation, sentence by sentence, the way the hand edits did. */
+function replaceDashes(text: string): string {
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => {
+      const count = (sentence.match(/\s*[—–]\s*/g) ?? []).length;
+      if (count === 0) return sentence;
+      // A single dash usually introduces an explanation (colon); a pair brackets an aside (commas).
+      // If the sentence already has a colon, a second one would read badly, so fall back to a comma.
+      if (count === 1) return sentence.replace(/\s*[—–]\s*/, sentence.includes(':') ? ', ' : ': ');
+      return sentence.replace(/\s*[—–]\s*/g, ', ');
+    })
+    .join(' ')
+    .replace(/, ([.;:!?])/g, '$1')
+    .replace(/: ([.;:!?])/g, '$1');
+}
+
+/**
+ * Deterministic cleanup. Number ranges like "300–600" become "300 to 600"
+ * first, so replaceDashes doesn't mistake the range dash for punctuation.
+ */
+export function polishProse(text: string): string {
+  let s = text
+    .replace(/\\u2014|\\u2013/g, '—') // model sometimes writes the escape as literal text
+    .replace(/<\/?[a-z][^>]*>/gi, '') // stray </p> etc.
+    .replace(/(\d)\s*[–—]\s*(\d)/g, '$1 to $2'); // 300–600 -> 300 to 600 (hyphens left alone: dates, "14-day")
+  s = replaceDashes(s);
+  s = s.replace(/\b(\d+\.\d+)(\s*(?:miles?|mi)\b)/g, (_m, n: string, unit: string) => `${Math.round(parseFloat(n))}${unit}`);
+  return s
+    .replace(/\ba (undertone|upbeat|unusual|early|open|easy|honest|hour)\b/gi, (m, w: string) => `${m[0] === 'A' ? 'An' : 'an'} ${w}`)
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+/** Apply polishProse to every string in a nested structure, skipping keys whose values are markup or labels by design. */
+export function polishDeep<T>(value: T, skipKeys: ReadonlySet<string> = new Set(['svg', 'mapSvg', 'chartSvg', 'header'])): T {
+  const walk = (v: unknown, key: string): unknown => {
+    if (typeof v === 'string') return skipKeys.has(key) ? v : polishProse(v);
+    if (Array.isArray(v)) return v.map((x) => walk(x, key));
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, k)]));
+    return v;
+  };
+  return walk(value, '') as T;
+}
+
+export interface StyleViolation {
+  text: string;
+  reason: string;
+}
+
+export interface StyleContext {
+  /** Client display name; paragraphs starting with it are flagged. Placeholder names like "Client" are still checked. */
+  clientName?: string;
+  /**
+   * The closest line distance (miles) this prose is allowed to describe. Strength
+   * words are flagged when even the closest line is beyond 'primary' tier.
+   */
+  closestOrbMiles?: number;
+}
+
+// Words that sell a line as strong. Only flagged when no line in scope earns them.
+const OVERSTATEMENT = /\b(strongly activated|strongest|powerful(ly)?|real support|almost exactly|right on (top of )?(this|the|your)|sits? right on|precisely|direct hit|exact line runs through)\b/i;
+
+// Phrases that state the client's plans back to them. Each was shipped by the narrator at least once.
+const INVENTED_INTENT = /\b(weighing (this|a|the) move|the (career )?move you('re| are) (considering|weighing|making)|your career move|moving to be (near|with|closer)|move to be (near|with|closer)|since you('re| are) (moving|relocating|planning)|the relationship you('re| are) moving)\b/i;
+
+function strongestTierAllowed(miles: number | undefined): OrbTier | null {
+  return miles === undefined ? 'exact' : tierForMiles(miles);
+}
+
+export function findStyleViolations(text: string, ctx: StyleContext = {}): StyleViolation[] {
+  const violations: StyleViolation[] = [];
+  const paragraphs = text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+
+  if (/[—–]|\\u2014/.test(text)) violations.push({ text: text.match(/[^.]*(?:[—–]|\\u2014)[^.]*/)?.[0] ?? '', reason: 'uses an em/en dash' });
+  const decimal = text.match(/\b\d+\.\d+\s*(?:miles?|mi)\b/);
+  if (decimal) violations.push({ text: decimal[0], reason: 'gives a distance with decimals; use whole miles' });
+
+  if (ctx.clientName) {
+    const name = ctx.clientName.trim().toLowerCase();
+    for (const p of paragraphs) {
+      if (name && p.toLowerCase().startsWith(name)) violations.push({ text: p.slice(0, 80), reason: "opens a paragraph with the client's name" });
+    }
+  }
+
+  const tier = strongestTierAllowed(ctx.closestOrbMiles);
+  if (tier && tier !== 'exact' && tier !== 'primary') {
+    const m = text.match(OVERSTATEMENT);
+    if (m) violations.push({ text: m[0], reason: `describes a line about ${Math.round(ctx.closestOrbMiles!)} miles away as strong; at that distance it is ${tier === 'notable' ? 'noticeable but softer' : 'faint background'}` });
+  }
+
+  const intent = text.match(INVENTED_INTENT);
+  if (intent) violations.push({ text: intent[0], reason: "states the client's plans or reasons as fact; their reasons shape tone only" });
+
+  return violations;
+}
+
+/** Retry note shared by the generators, so the model gets the same correction format for grounding and style. */
+export function styleRetryNote(violations: StyleViolation[]): string {
+  if (violations.length === 0) return '';
+  return `\n\nYOUR PREVIOUS ATTEMPT BROKE THE HOUSE STYLE. Fix these:\n${violations.map((v) => `- "${v.text}": ${v.reason}`).join('\n')}`;
+}

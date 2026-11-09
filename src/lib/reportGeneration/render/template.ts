@@ -239,7 +239,7 @@ function renderCity(city: CitySection): string {
       <p class="softer-intro">${city.softerInfluences.length === 1 ? 'One planetary line passes' : 'These planetary lines pass'} through the wider field of this city, present at a softer register than a defining force.</p>
       ${city.softerInfluences
         .map(
-          (s) => `<p class="softer-line">${badgePair(s.planet, s.angle)} <strong>${s.planet} ${s.angle}</strong> (${s.miles} miles away) — ${esc(s.note)}</p>`
+          (s) => `<p class="softer-line">${badgePair(s.planet, s.angle)} <strong>${s.planet} ${s.angle}</strong> (${Math.round(s.miles)} miles away): ${esc(s.note)}</p>`
         )
         .join('')}
     </div>`
@@ -540,7 +540,8 @@ ${content.toc ? renderTocPage(content.toc) : ''}
   <h2 class="section-title">Introduction</h2>
   <p class="intro-lead">Thank you for your request and welcome to <em>The Lunar Playground</em>. This reading explores the energetic influences of different locations using astrocartography, the art of mapping your birth chart onto the world to discover where specific planetary energies are strongest for you.</p>
   <p>Astrocartography works from a simple idea: we don't experience life the same way everywhere. Different places can bring different sides of you forward, more ease in relationships in one, more momentum at work in another. This reading traces your <strong>planetary lines</strong> — the specific paths where one of your planet's themes becomes more active if you're near it — through the locations you're considering, as a way to notice that in advance, not a guarantee of what will happen there.</p>
-  <p>Your placements are calculated using Swiss Ephemeris, the same tool professional astrologers rely on, with every line checked against your real chart before it reaches you. Here's what's running through your areas of interest: <strong>${esc(content.citiesListLabel)}</strong>. Each location carries a distinct pattern worth noticing, not a fixed script for how things will go.</p>
+  <!-- Used to say "Swiss Ephemeris"; the engine is astronomy-engine (src/lib/ephemeris.ts). Keep this claim true. -->
+  <p>Your placements are calculated with research-grade astronomy software, and every line is checked against your real chart before it reaches you. Here's what's running through your areas of interest: <strong>${esc(content.citiesListLabel)}</strong>. Each location carries a distinct pattern worth noticing, not a fixed script for how things will go.</p>
 
   <div class="client-info">
     <p><strong>Client:</strong> ${esc(content.client)}</p>

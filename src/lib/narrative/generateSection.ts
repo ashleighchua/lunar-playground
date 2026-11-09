@@ -1,6 +1,7 @@
 import { generateText } from 'ai';
 import type { FactsPayload } from '../reportFacts/types';
 import { checkGrounding, type GroundingViolation } from './groundingCheck';
+import { HOUSE_STYLE_RULES, findStyleViolations, styleRetryNote, type StyleContext, type StyleViolation } from './houseStyle';
 
 /**
  * LLM narrative generation for one report section at a time — never the
@@ -55,6 +56,8 @@ export interface GenerateSectionOptions {
    * states or restates a sign/house/angle.
    */
   skipGrounding?: boolean;
+  /** House-style checks fed back into retries (see houseStyle.ts). Never causes a hold. */
+  style?: StyleContext;
 }
 
 export interface GenerateSectionResult {
@@ -64,40 +67,52 @@ export interface GenerateSectionResult {
   /** Confirmed policy: repeated grounding failure holds the order for manual review, never auto-ships a degraded plain-facts version. */
   heldForReview: boolean;
   lastViolations?: GroundingViolation[];
+  /** House-style problems still present in the returned prose after retries; surfaced to `fulfil qa`, never a hold. */
+  styleViolations?: StyleViolation[];
 }
 
 export async function generateSection(options: GenerateSectionOptions): Promise<GenerateSectionResult> {
-  const { payload, promptTemplate, tier, maxRetries = 2, skipGrounding = false } = options;
+  const { payload, promptTemplate, tier, maxRetries = 2, skipGrounding = false, style = {} } = options;
   const model = MODEL_BY_TIER[tier];
+  const instructions = SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES;
 
   const factsJson = JSON.stringify(payload.facts, null, 2);
   const prompt = payload.facts.length > 0
     ? `${promptTemplate}\n\nFACTS (only reference these; do not add anything not listed):\n${factsJson}`
     : promptTemplate;
 
-  if (skipGrounding) {
-    const { text } = await generateText({ model, instructions: SYSTEM_INSTRUCTIONS, prompt });
-    return { prose: text, attempts: 1, heldForReview: false };
-  }
-
   let attempts = 0;
   let lastViolations: GroundingViolation[] | undefined;
+  let lastStyle: StyleViolation[] = [];
+  // First grounded draft that only had style problems. A later retry can fail
+  // grounding, and a tone retry must never turn a shippable section into a hold.
+  let fallback: string | null = null;
 
   while (attempts <= maxRetries) {
     attempts++;
+    const retryNote =
+      (lastViolations?.length
+        ? `\n\nYOUR PREVIOUS ATTEMPT FAILED THE GROUNDING CHECK. Do not repeat these:\n${lastViolations.map((v) => `- "${v.sentence}": ${v.reason}`).join('\n')}`
+        : '') + styleRetryNote(lastStyle);
 
-    const { text } = await generateText({
-      model,
-      instructions: SYSTEM_INSTRUCTIONS,
-      prompt,
-    });
+    const { text } = await generateText({ model, instructions, prompt: prompt + retryNote });
 
-    const check = checkGrounding(text, payload);
-    if (check.grounded) {
-      return { prose: text, attempts, heldForReview: false };
+    if (!skipGrounding) {
+      const check = checkGrounding(text, payload);
+      if (!check.grounded) {
+        lastViolations = check.violations;
+        lastStyle = [];
+        continue;
+      }
     }
-    lastViolations = check.violations;
+    lastViolations = undefined;
+    lastStyle = findStyleViolations(text, style);
+    if (lastStyle.length === 0) return { prose: text, attempts, heldForReview: false };
+    fallback ??= text;
   }
 
+  if (fallback !== null) {
+    return { prose: fallback, attempts, heldForReview: false, styleViolations: findStyleViolations(fallback, style) };
+  }
   return { prose: null, attempts, heldForReview: true, lastViolations };
 }

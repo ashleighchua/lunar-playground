@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { FactsPayload } from '../reportFacts/types';
 import { checkGrounding, type GroundingViolation } from './groundingCheck';
 import type { ModelTier } from './generateSection';
+import { HOUSE_STYLE_RULES, findStyleViolations, styleRetryNote, type StyleViolation } from './houseStyle';
 
 /**
  * City-level synthesis text: intro, a nickname/tagline, a couple of
@@ -24,7 +25,7 @@ import type { ModelTier } from './generateSection';
  */
 
 const CITY_SYNTHESIS_SCHEMA = z.object({
-  nickname: z.string().describe('A short, well-known nickname or epithet for this city (e.g. "The City of Angels"). Keep it accurate and low-key if no famous nickname exists.'),
+  nickname: z.string().describe('A short, well-known nickname for THIS city at the coordinates given (e.g. "The City of Angels"). Many cities share a name with a more famous one (Salem, Oregon is not "The Witch City" of Salem, Massachusetts), so only use a nickname that belongs to this exact place. If you are not certain, return an empty string.'),
   tagline: z.string().describe('A short, evocative one-line tagline for why this city matters in this reading.'),
   intro: z.string().describe('2-3 sentences introducing this city and setting up the placements that follow.'),
   combinedEnergy: z.array(z.string()).describe('1-3 short paragraphs synthesizing how this city\'s placements work together.'),
@@ -57,6 +58,7 @@ export interface GenerateCitySynthesisOptions {
   promptTemplate: string;
   tier: ModelTier;
   maxRetries?: number;
+  clientName?: string;
 }
 
 export interface GenerateCitySynthesisResult {
@@ -64,6 +66,7 @@ export interface GenerateCitySynthesisResult {
   attempts: number;
   heldForReview: boolean;
   lastViolations?: GroundingViolation[];
+  styleViolations?: StyleViolation[];
 }
 
 function proseFieldsToCheck(obj: CitySynthesisObject): string {
@@ -71,14 +74,21 @@ function proseFieldsToCheck(obj: CitySynthesisObject): string {
 }
 
 export async function generateCitySynthesis(options: GenerateCitySynthesisOptions): Promise<GenerateCitySynthesisResult> {
-  const { payload, promptTemplate, tier, maxRetries = 2 } = options;
+  const { payload, promptTemplate, tier, maxRetries = 2, clientName } = options;
   const model = MODEL_BY_TIER[tier];
+  // Strength words are only flagged when even this city's closest line is past
+  // primary tier; a city with one close line legitimately has a "strongest" signal.
+  // Per-line strength guidance for mixed cities lives in the prompt (narrate.ts).
+  const orbs = payload.facts.flatMap((f) => (f.type === 'city-line-activation' ? [f.orbMiles] : []));
+  const style = { clientName, closestOrbMiles: orbs.length ? Math.min(...orbs) : undefined };
 
   const factsJson = JSON.stringify(payload.facts, null, 2);
   const prompt = `${promptTemplate}\n\nFACTS (only reference these; do not add anything not listed):\n${factsJson}`;
 
   let attempts = 0;
   let lastViolations: GroundingViolation[] | undefined;
+  let lastStyle: StyleViolation[] = [];
+  let fallback: CitySynthesisObject | null = null; // grounded but off-style; see generateSection.ts
 
   while (attempts <= maxRetries) {
     attempts++;
@@ -86,16 +96,15 @@ export async function generateCitySynthesis(options: GenerateCitySynthesisOption
     // Retries used to resend the identical prompt, so a model that slipped
     // the same way three times (e.g. naming the MC while explaining the IC)
     // was held for review every time. Feed the previous attempt's
-    // violations back so the retry actually has something to correct.
-    const retryNote = lastViolations?.length
-      ? `\n\nYOUR PREVIOUS ATTEMPT FAILED THE GROUNDING CHECK. Do not repeat these:\n${lastViolations
-          .map((v) => `- "${v.sentence}" — ${v.reason}`)
-          .join('\n')}`
-      : '';
+    // violations (grounding and house style) back so the retry has something to correct.
+    const retryNote =
+      (lastViolations?.length
+        ? `\n\nYOUR PREVIOUS ATTEMPT FAILED THE GROUNDING CHECK. Do not repeat these:\n${lastViolations.map((v) => `- "${v.sentence}": ${v.reason}`).join('\n')}`
+        : '') + styleRetryNote(lastStyle);
 
     const { object } = await generateObject({
       model,
-      instructions: SYSTEM_INSTRUCTIONS,
+      instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
       schema: CITY_SYNTHESIS_SCHEMA,
       prompt: prompt + retryNote,
     });
@@ -103,11 +112,19 @@ export async function generateCitySynthesis(options: GenerateCitySynthesisOption
     // Nickname/tagline are intentionally excluded from grounding — they're
     // not astrology claims and checkGrounding has no vocabulary for them.
     const check = checkGrounding(proseFieldsToCheck(object), payload);
-    if (check.grounded) {
-      return { synthesis: object, attempts, heldForReview: false };
+    if (!check.grounded) {
+      lastViolations = check.violations;
+      lastStyle = [];
+      continue;
     }
-    lastViolations = check.violations;
+    lastViolations = undefined;
+    lastStyle = findStyleViolations(proseFieldsToCheck(object), style);
+    if (lastStyle.length === 0) return { synthesis: object, attempts, heldForReview: false };
+    fallback ??= object;
   }
 
+  if (fallback) {
+    return { synthesis: fallback, attempts, heldForReview: false, styleViolations: findStyleViolations(proseFieldsToCheck(fallback), style) };
+  }
   return { synthesis: null, attempts, heldForReview: true, lastViolations };
 }

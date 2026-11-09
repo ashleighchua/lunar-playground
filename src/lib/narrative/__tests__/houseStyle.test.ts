@@ -1,0 +1,87 @@
+import { describe, it, expect } from 'vitest';
+import { polishProse, polishDeep, findStyleViolations } from '../houseStyle';
+import { strengthLabel, lineStrengthList } from '../../reportGeneration/narrate';
+
+// Inputs below are real sentences (or close paraphrases) that reached Fiverr PDFs before hand edits.
+describe('polishProse', () => {
+  it('turns a single em dash into a colon and a pair into commas', () => {
+    expect(polishProse('Florence is about love — and comfort.')).toBe('Florence is about love: and comfort.');
+    expect(polishProse('Your Sun — the core of you — sits in Pisces.')).toBe('Your Sun, the core of you, sits in Pisces.');
+  });
+
+  it('uses a comma when the sentence already has a colon', () => {
+    expect(polishProse('One thing: this line — your Venus line — is close.')).toBe('One thing: this line, your Venus line, is close.');
+    expect(polishProse('Note: love arrives — slowly.')).toBe('Note: love arrives, slowly.');
+  });
+
+  it('repairs the literal \\u2014 escape the model sometimes writes', () => {
+    expect(polishProse('partnership \\u2014 how you come across')).toBe('partnership: how you come across');
+  });
+
+  it('strips stray HTML the model leaks into plain fields', () => {
+    expect(polishProse('rather than an overwhelming pull.</p>')).toBe('rather than an overwhelming pull.');
+  });
+
+  it('rounds decimal miles properly (not truncation)', () => {
+    expect(polishProse("you're 26.9 miles from the exact line")).toBe("you're 27 miles from the exact line");
+    expect(polishProse('at 187.4 miles')).toBe('at 187 miles');
+    expect(polishProse('172.6 mi away')).toBe('173 mi away');
+  });
+
+  it('keeps number ranges readable and leaves hyphenated dates alone', () => {
+    expect(polishProse('lines 300–600 miles out')).toBe('lines 300 to 600 miles out');
+    expect(polishProse('born 1975-03-15')).toBe('born 1975-03-15');
+  });
+
+  it('fixes "a undertone" left behind by edits', () => {
+    expect(polishProse('a undertone rather than a main theme')).toBe('an undertone rather than a main theme');
+  });
+});
+
+describe('polishDeep', () => {
+  it('polishes nested prose but leaves headers and svg untouched', () => {
+    const out = polishDeep({ intro: 'a — b', placements: [{ header: 'VENUS ON DC — LOVE', body: '12.6 miles' }], mapSvg: '<svg>—</svg>' });
+    expect(out).toEqual({ intro: 'a: b', placements: [{ header: 'VENUS ON DC — LOVE', body: '13 miles' }], mapSvg: '<svg>—</svg>' });
+  });
+});
+
+describe('findStyleViolations', () => {
+  it('flags strength words when even the closest line is past primary tier', () => {
+    const v = findStyleViolations('Tokyo gives your career real support.', { closestOrbMiles: 349 });
+    expect(v.map((x) => x.reason).join()).toContain('faint background');
+  });
+
+  it('allows strength words when a close line earns them', () => {
+    expect(findStyleViolations('The strongest signal here is Venus.', { closestOrbMiles: 27 })).toEqual([]);
+  });
+
+  it("flags invented plans from the client's motivations", () => {
+    // One finding per text is enough to trigger a retry with the note.
+    expect(findStyleViolations('Since you are moving to be near someone you love, this matters.')).toHaveLength(1);
+    expect(findStyleViolations('This is useful energy for your career move.')).toHaveLength(1);
+    expect(findStyleViolations('As you are weighing this move, notice it.')[0].reason).toContain('plans');
+  });
+
+  it("flags a paragraph opening with the client's name, case-insensitively", () => {
+    expect(findStyleViolations('Amanda, your Sun sits in Leo.', { clientName: 'amanda' })).toHaveLength(1);
+    expect(findStyleViolations('Your Sun sits in Leo, Amanda.', { clientName: 'Amanda' })).toEqual([]);
+  });
+
+  it('flags dashes and decimal miles that slipped through', () => {
+    const reasons = findStyleViolations('Close — 26.9 miles away.').map((x) => x.reason);
+    expect(reasons).toEqual(['uses an em/en dash', 'gives a distance with decimals; use whole miles']);
+  });
+});
+
+describe('strength labels for prompts', () => {
+  it('follows the tiers.ts bands', () => {
+    expect(strengthLabel(8)).toBe('close to exact');
+    expect(strengthLabel(121)).toBe('strong');
+    expect(strengthLabel(181)).toBe('noticeable but softer');
+    expect(strengthLabel(392)).toContain('faint');
+  });
+
+  it('lists each line rounded with its label', () => {
+    expect(lineStrengthList([{ planet: 'Venus', angle: 'DC', distance: 26.9 }])).toBe('- Venus DC, about 27 miles (close to exact)');
+  });
+});

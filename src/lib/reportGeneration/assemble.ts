@@ -87,7 +87,8 @@ function buildSofterInfluences(city: CityFacts): SofterInfluence[] {
     .map((a) => ({
       planet: a.planet as Planet,
       angle: a.angle as Angle,
-      miles: a.distance,
+      // Whole miles: the PDF printed "392.1 miles away", which reads as false precision.
+      miles: Math.round(a.distance),
       note: getInterpretation(a.planet, a.angle)?.short ?? 'A softer background presence here.',
     }));
 }

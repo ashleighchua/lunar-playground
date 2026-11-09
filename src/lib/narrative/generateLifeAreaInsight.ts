@@ -2,6 +2,7 @@ import { generateObject } from 'ai';
 import { z } from 'zod';
 import type { FactsPayload } from '../reportFacts/types';
 import { checkGrounding, type GroundingViolation } from './groundingCheck';
+import { HOUSE_STYLE_RULES } from './houseStyle';
 import type { ModelTier } from './generateSection';
 
 /**
@@ -87,7 +88,7 @@ export async function generateLifeAreaInsight(options: GenerateLifeAreaInsightOp
 
     const { object } = await generateObject({
       model,
-      instructions: SYSTEM_INSTRUCTIONS,
+      instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
       schema: LIFE_AREA_INSIGHT_SCHEMA,
       prompt,
     });
