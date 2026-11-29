@@ -22,8 +22,8 @@ export const products: Product[] = [
     title: 'Natal Chart Reading',
     subtitle: 'Who you are at your core',
     description: 'Your birth chart, decoded: your Big Three, your core drives, your decision-making style, and the patterns that shape your relationships, work, and growth.',
-    price: '$5',
-    priceAmount: 500,
+    price: '$15',
+    priceAmount: 1500,
     features: [
       'Big Three analysis (Sun, Moon, Rising)',
       'Core drives, decision-making style, and emotional patterns',
@@ -39,8 +39,8 @@ export const products: Product[] = [
     title: 'Relocation Report',
     subtitle: 'Find the city where everything clicks',
     description: 'Your birth chart mapped across the globe. Discover which cities could boost your career, love life, and personal growth.',
-    price: '$5',
-    priceAmount: 500,
+    price: '$15',
+    priceAmount: 1500,
     features: [
       'All major planetary lines mapped and interpreted',
       'Top 3 cities matched to your goals',
@@ -57,8 +57,8 @@ export const products: Product[] = [
     title: 'Relocation + Birth Chart',
     subtitle: 'Know yourself, then know where to go',
     description: 'Everything from the Natal Chart Reading and Relocation Report in one. Understand who you are, then find the city where it all clicks.',
-    price: '$5',
-    priceAmount: 500,
+    price: '$15',
+    priceAmount: 1500,
     features: [
       'Big Three analysis (Sun, Moon, Rising)',
       'Top 3 cities matched to your goals',

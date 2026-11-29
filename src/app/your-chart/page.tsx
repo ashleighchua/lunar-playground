@@ -539,7 +539,7 @@ export default function YourChartPage() {
                     href="/shop"
                     className="inline-block px-8 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-lg text-sm font-medium hover:bg-[#1E1835] transition-colors"
                   >
-                    Get your natal chart reading &mdash; $5
+                    Get your natal chart reading &mdash; $15
                   </Link>
                   <p className="text-xs text-[#655E78] mt-4">Delivered instantly</p>
                 </div>

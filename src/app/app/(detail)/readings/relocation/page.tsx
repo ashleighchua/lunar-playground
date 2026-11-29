@@ -66,7 +66,7 @@ export default function RelocationDetailPage() {
 
       <CheckoutButton
         productId="astrocartography"
-        label="Get your report — $5"
+        label="Get your report — $15"
         className="block w-full rounded-full py-4.25 text-center text-base font-semibold text-[#2D2640] bg-[linear-gradient(135deg,#FF8FA3,#C4365A)] disabled:opacity-60 transition-opacity"
       />
       <div

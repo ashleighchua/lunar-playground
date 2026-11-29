@@ -30,7 +30,7 @@ export default function AppReadingsPage() {
           Core drives, decision-making, relationships, work, and growth edges — plus practical takeaways you can actually use.
         </div>
         <div className="flex items-center justify-between gap-3">
-          <div className="font-serif text-[26px]">$5</div>
+          <div className="font-serif text-[26px]">$15</div>
           <CheckoutButton productId="natal-chart" label="Uncover your patterns" className={outlinePillClasses} />
         </div>
       </div>
@@ -51,7 +51,7 @@ export default function AppReadingsPage() {
           Which cities activate career breakthroughs, love, and transformation — based on your planetary lines.
         </div>
         <div className="flex items-center justify-between gap-3">
-          <div className="font-serif text-[26px]">$5</div>
+          <div className="font-serif text-[26px]">$15</div>
           <PillButton href="/app/readings/relocation">Find where you thrive →</PillButton>
         </div>
       </div>
