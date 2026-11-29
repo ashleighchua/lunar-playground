@@ -57,8 +57,8 @@ export const products: Product[] = [
     title: 'Relocation + Birth Chart',
     subtitle: 'Know yourself, then know where to go',
     description: 'Everything from the Natal Chart Reading and Relocation Report in one. Understand who you are, then find the city where it all clicks.',
-    price: '$15',
-    priceAmount: 1500,
+    price: '$20',
+    priceAmount: 2000,
     features: [
       'Big Three analysis (Sun, Moon, Rising)',
       'Top 3 cities matched to your goals',
