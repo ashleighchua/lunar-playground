@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { renderWorldMapSvg, projectLatLon, MAP_WIDTH, MAP_HEIGHT } from './worldMap';
+import { renderWorldMapSvg, projectLatLon, MAP_WIDTH, MAP_HEIGHT, LINE_COLOR } from './worldMap';
 import type { SummaryCity, ReportContent } from './template';
 
 function city(name: string, lat: number, lon: number): SummaryCity {
@@ -39,7 +39,7 @@ describe('renderWorldMapSvg', () => {
       },
     ];
     const svg = renderWorldMapSvg([], lines);
-    const marsPaths = svg.match(/<path d="[^"]*" fill="none" stroke="#B8503F"/g) ?? [];
+    const marsPaths = svg.match(new RegExp(`<path d="[^"]*" fill="none" stroke="${LINE_COLOR.Mars}"`, 'g')) ?? [];
     expect(marsPaths).toHaveLength(2);
   });
 
@@ -51,14 +51,14 @@ describe('renderWorldMapSvg', () => {
       },
     ];
     const svg = renderWorldMapSvg([], lines);
-    const saturnPaths = svg.match(/<path d="[^"]*" fill="none" stroke="#7A8699"/g) ?? [];
+    const saturnPaths = svg.match(new RegExp(`<path d="[^"]*" fill="none" stroke="${LINE_COLOR.Saturn}"`, 'g')) ?? [];
     expect(saturnPaths).toHaveLength(2);
   });
 
   it('renders no path at all for a line with fewer than two points (never matched a source AstroLine)', () => {
     const lines: PlanetaryLine[] = [{ planet: 'Pluto', angle: 'DC', blurb: '', points: [] }];
     const svg = renderWorldMapSvg([], lines);
-    expect(svg).not.toContain('stroke="#8A4F92"');
+    expect(svg).not.toContain(`stroke="${LINE_COLOR.Pluto}"`);
   });
 
   it('tags each line with its planet glyph and angle, not color alone', () => {

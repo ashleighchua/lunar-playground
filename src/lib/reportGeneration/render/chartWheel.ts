@@ -14,27 +14,40 @@
  */
 import type { NatalChart, Planet, Angle } from './template';
 
-const PLANET_COLOR: Record<string, string> = {
-  Sun: '#B08D3E', Moon: '#8CA0B3', Mercury: '#5B8A6B', Venus: '#A85D74', Mars: '#8B3A3A',
-  Jupiter: '#3B4C7A', Saturn: '#6B7280', Uranus: '#4A8B8B', Neptune: '#453B7C', Pluto: '#6B3F73',
+// Dusk garden palette (design-system/tokens.css). Signs are tinted by element,
+// planets sit on the same toned discs as the report's planet table.
+const INK = '#23263A';
+const CARD = '#FFFDF8';
+const LINE = '#D9D1C2';
+const LINE_SOFT = '#ECE5D8';
+const MOON = '#E8D9B5';
+const ELEMENT_FILL = ['#F6E4DB', '#E6ECE2', '#EEF2F4', '#F5EEDC']; // fire, earth, air, water
+const ELEMENT_INK = ['#9A4D33', '#4E6450', '#4A5D6E', '#8C6D35'];
+const PLANET_DISC: Record<string, [string, string]> = {
+  Sun: ['#F6E4DB', '#9A4D33'], Moon: ['#F5EEDC', '#7A5E2C'], Mercury: ['#E6ECE2', '#4E6450'],
+  Venus: ['#F6E4DB', '#9A4D33'], Mars: ['#F5EEDC', '#7A5E2C'], Jupiter: ['#E6ECE2', '#4E6450'],
+  Saturn: ['#EEF2F4', '#4A5D6E'], Uranus: ['#EEF2F4', '#4A5D6E'], Neptune: ['#E6ECE2', '#4E6450'], Pluto: ['#EEF2F4', '#4A5D6E'],
 };
-const PLANET_ABBR: Record<string, string> = {
-  Sun: 'SU', Moon: 'MO', Mercury: 'ME', Venus: 'VE', Mars: 'MA',
-  Jupiter: 'JU', Saturn: 'SA', Uranus: 'UR', Neptune: 'NE', Pluto: 'PL',
+// Jupiter's U+2643 renders mis-shapen in the PDF (see template.ts glyphText); it keeps the monogram.
+const PLANET_GLYPH: Record<string, string> = {
+  Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂',
+  Jupiter: 'JU', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇',
 };
-const ANGLE_COLOR: Record<string, string> = { MC: '#1A1A2E', IC: '#4A3B5C', AC: '#B99567', DC: '#6E7A4E' };
 const SIGN_SYMBOLS = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+const SYM_FONT = "'Noto Sans Symbols', 'Noto Sans Symbols 2', sans-serif";
+const SANS_FONT = "'Figtree', sans-serif";
 
 const CX = 320;
 const CY = 320;
-const R_OUTER = 300;
-const R_ZODIAC_INNER = 255;
-const R_SIGN_GLYPH = 278;
-const R_HOUSE_NUM = 232;
-const R_INNER_HOLE = 26;
-const R_PLANETS = 165;
-const R_TICK_OUTER = 257;
-const R_TICK_INNER = 247;
+const R_OUTER = 286;
+const R_ZODIAC_INNER = 246;
+const R_SIGN_GLYPH = 266;
+const R_HOUSE_RING = 210;
+const R_HOUSE_NUM = 228;
+const R_HUB = 66;
+const R_PLANETS = 165; // chartWheel.test.ts pins this radius (planet at the Ascendant -> cx 155)
+const R_TICK_OUTER = 210;
+const R_TICK_INNER = 198;
 const MIN_PLANET_GAP_DEG = 9;
 
 function normalize360(deg: number): number {
@@ -104,6 +117,20 @@ function spreadOffsets(rawOffsets: number[]): number[] {
   return result;
 }
 
+/** Annular sector between two radii, sampled every 2° (simpler than juggling SVG arc sweep flags on a flipped y axis). */
+function sector(fromOffset: number, toOffset: number, rInner: number, rOuter: number): string {
+  const pts: string[] = [];
+  for (let a = fromOffset; a <= toOffset + 0.001; a += 2) {
+    const p = screenPoint(a, rOuter);
+    pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+  }
+  for (let a = toOffset; a >= fromOffset - 0.001; a -= 2) {
+    const p = screenPoint(a, rInner);
+    pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+  }
+  return `M ${pts.join(' L ')} Z`;
+}
+
 export function renderChartWheelSvg(chart: NatalChart): string {
   if (chart.cusps.length !== 12 || !Number.isFinite(chart.ascendant.longitude)) return '';
   const ascLon = chart.ascendant.longitude;
@@ -114,30 +141,30 @@ export function renderChartWheelSvg(chart: NatalChart): string {
     return { offset, signIndex, houseNumber: i + 1 };
   });
 
-  const spokes = wedges
-    .map((w) => line(w.offset, R_INNER_HOLE, R_OUTER, '#d9d2c2', 1))
-    .join('');
-
-  const signGlyphs = wedges
+  const signRing = wedges
     .map((w) => {
+      const el = w.signIndex % 4;
       const p = screenPoint(w.offset + 15, R_SIGN_GLYPH);
-      return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="'Noto Sans Symbols', sans-serif" font-size="15" fill="#a5822f">${SIGN_SYMBOLS[w.signIndex]}</text>`;
+      return `<path d="${sector(w.offset, w.offset + 30, R_ZODIAC_INNER, R_OUTER)}" fill="${ELEMENT_FILL[el]}" stroke="${CARD}" stroke-width="3" />` +
+        `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="${SYM_FONT}" font-size="19" fill="${ELEMENT_INK[el]}">${SIGN_SYMBOLS[w.signIndex]}&#xFE0E;</text>`;
     })
     .join('');
+
+  const spokes = wedges.map((w) => line(w.offset, R_HUB, R_ZODIAC_INNER, LINE_SOFT, 1.2)).join('');
 
   const houseNumbers = wedges
     .map((w) => {
       const p = screenPoint(w.offset + 15, R_HOUSE_NUM);
-      return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#999">${w.houseNumber}</text>`;
+      return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="${SANS_FONT}" font-size="13" fill="#6A6C78">${w.houseNumber}</text>`;
     })
     .join('');
 
-  const axisLine = (angleOffset: number, angle: Angle) =>
-    line(angleOffset, 0, R_OUTER, ANGLE_COLOR[angle], 1.5) +
-    (() => {
-      const p = screenPoint(angleOffset, R_OUTER + 14);
-      return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="${ANGLE_COLOR[angle]}">${angle}</text>`;
-    })();
+  const axisLine = (angleOffset: number, angle: Angle) => {
+    const p = screenPoint(angleOffset, R_OUTER + 22);
+    return line(angleOffset, R_HUB, R_OUTER, INK, 1.8) +
+      `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="${INK}" />` +
+      `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="${SANS_FONT}" font-size="11" font-weight="600" letter-spacing=".5" fill="${MOON}">${angle}</text>`;
+  };
 
   let axes = axisLine(0, 'AC') + axisLine(180, 'DC');
   if (chart.midheaven.longitude != null) {
@@ -150,26 +177,32 @@ export function renderChartWheelSvg(chart: NatalChart): string {
 
   const planets = chart.planets
     .map((p: NatalChart['planets'][number], i: number) => {
-      const trueOffset = rawOffsets[i];
-      const displayOffset = displayOffsets[i];
-      const color = PLANET_COLOR[p.planet as Planet] ?? '#666';
-      const tick = line(trueOffset, R_TICK_INNER, R_TICK_OUTER, color, 1.5);
-      const dot = screenPoint(displayOffset, R_PLANETS);
-      const glyph = `<circle cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="11" fill="#fff" stroke="${color}" stroke-width="1.5" />
-        <text x="${dot.x.toFixed(1)}" y="${dot.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="8" font-weight="700" fill="${color}">${PLANET_ABBR[p.planet as Planet] ?? p.planet.slice(0, 2).toUpperCase()}</text>`;
-      return tick + glyph;
+      const [fill, ink] = PLANET_DISC[p.planet as Planet] ?? ['#EEF2F4', INK];
+      const tick = line(rawOffsets[i], R_TICK_INNER, R_TICK_OUTER, INK, 2);
+      const dot = screenPoint(displayOffsets[i], R_PLANETS);
+      const glyph = PLANET_GLYPH[p.planet as Planet] ?? p.planet.slice(0, 2).toUpperCase();
+      const isMono = glyph.length > 1;
+      return tick +
+        `<circle cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="16" fill="${fill}" stroke="${CARD}" stroke-width="2.5" />` +
+        `<text x="${dot.x.toFixed(1)}" y="${(dot.y + 0.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="${isMono ? SANS_FONT : SYM_FONT}" font-size="${isMono ? 10 : 17}" font-weight="${isMono ? 700 : 400}" fill="${ink}">${glyph}${isMono ? '' : '&#xFE0E;'}</text>`;
     })
     .join('');
 
+  // Hub: a gold crescent on night, the report's one moon motif.
+  const hub = `<circle cx="${CX}" cy="${CY}" r="${R_HUB}" fill="${INK}" />` +
+    `<circle cx="${CX}" cy="${CY}" r="27" fill="${MOON}" />` +
+    `<circle cx="${CX + 11}" cy="${CY - 7}" r="24" fill="${INK}" />`;
+
   return `
-  <svg viewBox="0 0 640 640" style="width:100%;max-width:420px;display:block;margin:0 auto;">
-    <circle cx="${CX}" cy="${CY}" r="${R_OUTER}" fill="none" stroke="#cba135" stroke-width="1.5" />
-    <circle cx="${CX}" cy="${CY}" r="${R_ZODIAC_INNER}" fill="none" stroke="#e5ded0" stroke-width="1" />
-    <circle cx="${CX}" cy="${CY}" r="${R_INNER_HOLE}" fill="none" stroke="#e5ded0" stroke-width="1" />
+  <svg viewBox="0 0 640 640" style="width:100%;display:block;margin:0 auto;overflow:visible">
+    <circle cx="${CX}" cy="${CY}" r="${R_OUTER + 22}" fill="none" stroke="${LINE}" stroke-dasharray="2 7" />
+    ${signRing}
+    <circle cx="${CX}" cy="${CY}" r="${R_ZODIAC_INNER}" fill="${CARD}" />
+    <circle cx="${CX}" cy="${CY}" r="${R_HOUSE_RING}" fill="none" stroke="${LINE}" stroke-width="1" />
     ${spokes}
-    ${signGlyphs}
     ${houseNumbers}
     ${axes}
     ${planets}
+    ${hub}
   </svg>`;
 }

@@ -43,3 +43,6 @@ next-env.d.ts
 # test harness output
 scripts/relocation-report/output/
 /.swc
+
+# Local visual-QA renders from scripts/relocation-report/preview-new-pipeline.ts
+scripts/relocation-report/preview-*-output.pdf
