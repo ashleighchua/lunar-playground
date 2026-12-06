@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import FeedbackButton from '@/components/FeedbackButton';
+import { RiseObserver } from '@/components/site/RiseObserver';
 
 const GA_MEASUREMENT_ID = 'G-MP7S8LJ1XG';
 const CLARITY_PROJECT_ID = 'uy38asrmsr';
@@ -14,8 +15,12 @@ const figtree = Figtree({
   display: 'swap',
 });
 
+// Variable Fraunces with the optical-size axis and italics: headings run light
+// (300–450) and carry one italic word for emphasis, per the Dusk garden brand book.
 const fraunces = Fraunces({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
   variable: '--font-fraunces',
   display: 'swap',
 });
@@ -134,7 +139,12 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="antialiased">
+        {/* Without JS nothing would add .is-in, so show rise-in sections as-is. */}
+        <noscript>
+          <style>{'.tlp-rise{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
         {children}
+        <RiseObserver />
         <Analytics />
         <FeedbackButton />
       </body>

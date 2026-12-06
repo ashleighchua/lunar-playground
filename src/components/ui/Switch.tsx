@@ -10,7 +10,8 @@ const Switch = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SwitchPrimitives.Root
     className={cn(
-      'peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input',
+      // Matches .tlp-switch: a 44x24 pill track, line when off, sage-deep when on.
+      'peer relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-150 disabled:cursor-default disabled:opacity-50 data-[state=checked]:bg-sage-deep data-[state=unchecked]:bg-line',
       className
     )}
     {...props}
@@ -18,7 +19,7 @@ const Switch = React.forwardRef<
   >
     <SwitchPrimitives.Thumb
       className={cn(
-        'pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0'
+        'pointer-events-none block h-[18px] w-[18px] rounded-full bg-card shadow-[0_1px_2px_rgba(35,38,58,.25)] transition-transform duration-[260ms] ease-[cubic-bezier(.22,.61,.36,1)] data-[state=checked]:translate-x-[23px] data-[state=unchecked]:translate-x-[3px]'
       )}
     />
   </SwitchPrimitives.Root>

@@ -1,203 +1,135 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { CatGuide } from '@/components/site/CatGuide';
+import { useReducedMotion } from '@/components/site/useReducedMotion';
 
-const questions = [
-  { text: 'Should I move?', color: '#FFB8C6' },
-  { text: 'Why do I feel stuck?', color: '#A6B4FF' },
-  { text: 'Where would I actually thrive?', color: '#7EDAB9' },
+const QUESTIONS: [string, string][] = [
+  ['Should I', 'move?'],
+  ['Why do I feel', 'stuck?'],
+  ['Where would I actually', 'thrive?'],
+];
+const CYCLE_MS = 4200;
+
+// A real star pattern (Cancer), small, unlabelled and close to the moon: decoration
+// is a real constellation or a planet on its orbit, never randomly scattered dots.
+const STARS: [number, number][] = [
+  [0, 96],
+  [38, 62],
+  [44, 30],
+  [40, 0],
+  [86, 50],
+];
+const STAR_LINES: [number, number][] = [
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [1, 4],
 ];
 
-const stars = [
-  { top: '16%', left: '10%', color: '#FFB8C6', size: 13, duration: 3, delay: 0 },
-  { top: '64%', left: '6%', color: '#A6B4FF', size: 10, duration: 4.4, delay: 1.2 },
-  { top: '26%', left: '38%', color: '#7EDAB9', size: 9, duration: 3.6, delay: 0.6 },
-  { top: '10%', left: '58%', color: '#FFD4B8', size: 12, duration: 4, delay: 1.8 },
-  { top: '74%', left: '46%', color: '#FFB8C6', size: 8, duration: 5, delay: 2.4 },
-  { top: '44%', left: '20%', color: '#A6B4FF', size: 15, duration: 3.2, delay: 2 },
-  { top: '82%', left: '78%', color: '#7EDAB9', size: 11, duration: 4.6, delay: 0.3 },
-  { top: '8%', left: '84%', color: '#FFB88C', size: 10, duration: 3.8, delay: 1 },
-];
-
-const ROTATE_MS = 1500;
-const FADE_MS = 300;
+/** window.scrollY, throttled to one update per animation frame. */
+function useScrollY(enabled: boolean) {
+  const [y, setY] = useState(0);
+  useEffect(() => {
+    if (!enabled) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setY(window.scrollY));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [enabled]);
+  return enabled ? y : 0;
+}
 
 export function HomeHero() {
+  const reduce = useReducedMotion();
   const [q, setQ] = useState(0);
-  const [qVisible, setQVisible] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-  const [mx, setMx] = useState(0);
-  const [my, setMy] = useState(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Scroll progress, capped so nothing drifts out of frame on long pages.
+  const p = Math.min(useScrollY(!reduce), 900);
 
   useEffect(() => {
-    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mql.addEventListener('change', handler);
-    return () => mql.removeEventListener('change', handler);
-  }, []);
-
-  useEffect(() => {
-    if (reducedMotion || paused) return;
-    intervalRef.current = setInterval(() => {
-      setQVisible(false);
-      timeoutRef.current = setTimeout(() => {
-        setQ((prev) => (prev + 1) % questions.length);
-        setQVisible(true);
-      }, FADE_MS);
-    }, ROTATE_MS);
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, [reducedMotion, paused]);
-
-  const goQ = (i: number) => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setQVisible(false);
-    timeoutRef.current = setTimeout(() => {
-      setQ(i);
-      setQVisible(true);
-    }, 250);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setMx((e.clientX - r.left) / r.width - 0.5);
-    setMy((e.clientY - r.top) / r.height - 0.5);
-  };
-
-  const starTransform = reducedMotion ? undefined : `translate(${(-mx * 22).toFixed(1)}px, ${(-my * 16).toFixed(1)}px)`;
-  const moonTransform = reducedMotion ? undefined : `translate(${(mx * 12).toFixed(1)}px, ${(my * 10).toFixed(1)}px)`;
+    if (paused || reduce) return;
+    const t = setInterval(() => setQ((v) => (v + 1) % QUESTIONS.length), CYCLE_MS);
+    return () => clearInterval(t);
+  }, [paused, reduce]);
 
   return (
     <section
       id="top"
-      onMouseMove={reducedMotion ? undefined : handleMouseMove}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative overflow-hidden text-[#F0EBF8] px-4 md:px-12 pt-16 md:pt-24 lg:pt-30 pb-22.5 md:pb-30 lg:pb-37.5"
-      style={{ background: 'linear-gradient(180deg, #1A1628 0%, #2D2640 78%, #F0EBF8 100%)' }}
+      className="relative overflow-hidden px-12 pt-[88px] pb-[150px] text-night-text max-[900px]:px-5 max-[900px]:pt-14 max-[900px]:pb-[130px]"
+      style={{ background: 'var(--gradient-dusk)' }}
     >
-      {/* Twinkling stars */}
-      <div
-        className="absolute -inset-10 pointer-events-none transition-transform duration-300 ease-out"
-        style={{ transform: starTransform }}
-        aria-hidden="true"
-      >
-        {stars.map((s, i) => (
-          <span
-            key={i}
-            className="absolute"
-            style={{
-              top: s.top,
-              left: s.left,
-              color: s.color,
-              fontSize: s.size,
-              animation: `twinkle ${s.duration}s ease-in-out infinite ${s.delay}s`,
-            }}
-          >
-            ✦
-          </span>
-        ))}
-      </div>
-
-      <div className="max-w-280 mx-auto grid md:grid-cols-2 gap-8 md:gap-14 items-center relative">
-        <div>
-          <p className="mb-5 text-xs font-semibold tracking-[0.22em] uppercase text-[#A6B4FF]">
-            ✦ &nbsp;Relocation astrology &amp; natal readings
-          </p>
-          <h1 className="font-serif font-medium text-4xl md:text-5xl lg:text-[66px] leading-[1.1] tracking-tight min-h-[2.2em]">
-            <em
-              aria-hidden="true"
-              className="not-italic inline-block transition-all duration-400 ease-in-out"
-              style={{
-                fontStyle: 'italic',
-                color: questions[q].color,
-                opacity: qVisible ? 1 : 0,
-                transform: qVisible ? 'translateY(0)' : 'translateY(14px)',
-              }}
-            >
-              {questions[q].text}
-            </em>
-            <span className="sr-only">{questions.map((question) => question.text).join('. ')}.</span>
+      <div className="relative mx-auto grid max-w-[1120px] grid-cols-[1.1fr_0.9fr] items-center gap-12 max-[900px]:grid-cols-1 max-[900px]:gap-4">
+        <div style={{ transform: `translateY(${p * 0.12}px)`, opacity: Math.max(0, 1 - p / 700) }}>
+          <p className="tlp-eyebrow mb-5 text-sage">Relocation astrology and natal readings</p>
+          <h1 className="m-0 min-h-[2.05em] text-[76px] leading-[1.02] font-light tracking-[-0.01em] text-night-text max-[900px]:text-[clamp(34px,9vw,56px)]">
+            <span key={q} aria-hidden="true" className="block" style={{ animation: 'tlpFadeUp 600ms var(--ease-soft)' }}>
+              {QUESTIONS[q][0]} <i className="text-moon">{QUESTIONS[q][1]}</i>
+            </span>
+            <span className="sr-only">{QUESTIONS.map(([a, b]) => `${a} ${b}`).join(' ')}</span>
           </h1>
-          <p className="mt-5 text-base md:text-lg leading-relaxed text-[#B5B0C8] max-w-105">
-            The answers aren&apos;t really in the stars. They&apos;re in you. We just help you see them.
+          <p className="mt-[22px] mb-0 max-w-[440px] text-lg leading-[1.6] text-night-text-soft">
+            Not predictions. Patterns. A clearer look at who you are, and where in the world you feel most like yourself.
           </p>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <a
-              href="#readings"
-              className="bg-[#FF8FA3] text-[#1A1628] rounded-full px-7.5 py-3.5 font-bold text-base hover:bg-[#FFB8C6] transition-colors"
-              style={{ boxShadow: '0 0 32px rgba(255, 143, 163, 0.4)' }}
-            >
+          <div className="mt-8 flex flex-wrap gap-3.5">
+            <a href="#readings" className="tlp-btn tlp-btn--moon tlp-btn--lg">
               See the readings
             </a>
-            <a
-              href="#familiar"
-              className="bg-transparent text-[#F0EBF8] border border-[#F0EBF8]/40 rounded-full px-7.5 py-3.5 font-semibold text-base hover:border-[#F0EBF8] hover:bg-[#F0EBF8]/8 transition-colors"
-            >
+            <a href="#familiar" className="tlp-btn tlp-btn--ghostLight tlp-btn--lg">
               Sound familiar?
             </a>
           </div>
         </div>
 
-        {/* Moon graphic */}
         <div
-          className="relative min-h-75 md:min-h-95 lg:min-h-110 flex items-center justify-center transition-transform duration-400 ease-out"
-          style={{ transform: moonTransform }}
+          className="tlp-sky-art max-[900px]:!h-[280px] max-[900px]:[&_.r1]:!h-[250px] max-[900px]:[&_.r1]:!w-[250px] max-[900px]:[&_.r2]:!h-[180px] max-[900px]:[&_.r2]:!w-[180px] max-[900px]:[&_.moonball]:!h-[130px] max-[900px]:[&_.moonball]:!w-[130px] max-[900px]:[&_.shade]:!left-9 max-[900px]:[&_.shade]:!h-[124px] max-[900px]:[&_.shade]:!w-[124px] max-[900px]:[&_.constellation]:!left-[calc(50%-150px)] max-[900px]:[&_.constellation]:!top-[calc(50%-150px)]"
           aria-hidden="true"
         >
-          <div
-            className="absolute w-75 md:w-85 lg:w-95 h-75 md:h-85 lg:h-95 rounded-full border border-dashed border-[#A6B4FF]/35"
-            style={{ animation: 'spinSlow 60s linear infinite' }}
-          />
-          <div className="absolute w-95 md:w-107.5 lg:w-120 h-95 md:h-107.5 lg:h-120 rounded-full border border-[#A6B4FF]/15" />
-          <div
-            className="w-45 md:w-52.5 lg:w-60 h-45 md:h-52.5 lg:h-60 rounded-full"
-            style={{
-              background: 'radial-gradient(circle at 34% 30%, #FDFBFF 0%, #DCE2FF 45%, #A6B4FF 100%)',
-              animation: 'moonglow 6s ease-in-out infinite',
-            }}
-          />
-          <div
-            className="absolute top-1/2 left-1/2 -mt-1.75 -ml-1.75"
-            style={{ animation: 'orbit 22s linear infinite', animationFillMode: 'forwards' }}
-          >
-            <span className="block w-3.5 h-3.5 rounded-full bg-[#FF8FA3]" style={{ boxShadow: '0 0 14px rgba(255, 143, 163, 0.9)' }} />
+          {/* Centring uses the individual `translate` property: it composes before the
+              CSS `rotate` orbit animation, so the ring spins about its own centre.
+              Folding it into `transform` rotated the offset too and threw the rings off the moon. */}
+          <div className="ring r1" style={{ translate: '-50% -50%', transform: `rotate(${p * 0.04}deg)` }}>
+            <span className="planet" style={{ background: 'var(--sage)' }} />
           </div>
-          <div
-            className="absolute top-1/2 left-1/2 -mt-1.25 -ml-1.25"
-            style={{ animation: 'orbit2 34s linear infinite', animationFillMode: 'forwards' }}
-          >
-            <span className="block w-2.5 h-2.5 rounded-full bg-[#7EDAB9]" style={{ boxShadow: '0 0 12px rgba(126, 218, 185, 0.9)' }} />
+          <div className="ring r2" style={{ translate: '-50% -50%', transform: `rotate(${-p * 0.06}deg)` }}>
+            <span className="planet" style={{ background: 'var(--clay)', width: 9, height: 9 }} />
           </div>
+          <div className="moonwrap" style={{ transform: `translate(-50%,-50%) translateY(${p * 0.35}px) rotate(${p * 0.03}deg)` }}>
+            <div className="moonball">
+              <div className="shade" style={{ transform: `translateX(${Math.min(p * 0.05, 40)}px)` }} />
+            </div>
+          </div>
+          <svg className="constellation" viewBox="-10 -10 110 120" style={{ transform: `translateY(${-p * 0.15}px)` }}>
+            {STAR_LINES.map(([a, b], i) => (
+              <line key={i} x1={STARS[a][0]} y1={STARS[a][1]} x2={STARS[b][0]} y2={STARS[b][1]} style={{ animationDelay: `${0.4 + i * 0.25}s` }} />
+            ))}
+            {STARS.map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r={i === 2 ? 3.2 : 2.4} style={{ animationDelay: `${i * 0.6}s` }} />
+            ))}
+          </svg>
         </div>
       </div>
 
-      {/* Pagination dots */}
-      <div className="absolute left-0 right-0 bottom-6.5 flex justify-center gap-2">
-        {questions.map((question, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => goQ(i)}
-            aria-label={`Show question ${i + 1}: ${question.text}`}
-            aria-current={i === q}
-            className="h-2 rounded-full border-none cursor-pointer p-0 transition-all duration-300"
-            style={{
-              width: i === q ? '22px' : '8px',
-              background: i === q ? question.color : 'rgba(240, 235, 248, 0.35)',
-            }}
-          />
-        ))}
+      {/* Curved paper horizon the cat walks along. */}
+      <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute right-0 -bottom-px left-0 block h-[120px] w-full">
+        <path d="M0 120 L0 70 C360 0 1080 0 1440 70 L1440 120 Z" fill="var(--paper)" />
+      </svg>
+      <div
+        className="tlp-walker absolute bottom-[62px] z-[4] max-[900px]:!right-3.5 max-[900px]:!left-auto"
+        style={{ left: `calc(50% + ${100 - Math.min(p * 0.3, 140)}px)` }}
+      >
+        <CatGuide px={5} bubbleAlign="right" />
       </div>
     </section>
   );

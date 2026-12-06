@@ -2,159 +2,115 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { LayoutGrid, Play } from 'lucide-react';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { blogPosts, type BlogPost } from '@/content/blog';
 
-const categoryStyles: Record<string, { pill: string; border: string }> = {
-  'birth chart': { pill: 'bg-[#FF8FA3]/15 text-[#C4365A]', border: '#FF8FA3' },
-  moon: { pill: 'bg-[#7A746C]/15 text-[#5A5450]', border: '#7A746C' },
-  astrocartography: { pill: 'bg-[#6B8DAB]/15 text-[#4A6B8A]', border: '#6B8DAB' },
-  practical: { pill: 'bg-[#9CB896]/15 text-[#4A6B44]', border: '#9CB896' },
-  bazi: { pill: 'bg-[#E8B84B]/15 text-[#8B6B1A]', border: '#E8B84B' },
-  numerology: { pill: 'bg-[#B088D0]/15 text-[#6B3FA0]', border: '#B088D0' },
-  'human-design': { pill: 'bg-[#6BBFA3]/15 text-[#2A7A5A]', border: '#6BBFA3' },
-  'chinese-zodiac': { pill: 'bg-[#E07A5F]/15 text-[#8B3A20]', border: '#E07A5F' },
-  compatibility: { pill: 'bg-[#F2A0C4]/15 text-[#A03060]', border: '#F2A0C4' },
-  'cross-system': { pill: 'bg-[#7B9EC9]/15 text-[#3A5A80]', border: '#7B9EC9' },
+type Group = 'all' | 'birth' | 'relocation' | 'practical' | 'cross';
+
+/**
+ * Each post category folds into one of the prototype's four filters and takes
+ * that filter's tone (Big Three colours + mist for the other systems).
+ * Compatibility reads as birth-chart work; BaZi, numerology, Human Design and
+ * the Chinese zodiac all sit under "Cross-system".
+ */
+const CATEGORY: Record<BlogPost['category'], { group: Exclude<Group, 'all'>; tone: string; glyph: string; label: string }> = {
+  'birth chart': { group: 'birth', tone: 'sun', glyph: '☉', label: 'Birth chart' },
+  compatibility: { group: 'birth', tone: 'sun', glyph: '♡', label: 'Compatibility' },
+  astrocartography: { group: 'relocation', tone: 'moon', glyph: '☍', label: 'Relocation' },
+  practical: { group: 'practical', tone: 'rising', glyph: '✧', label: 'Practical' },
+  bazi: { group: 'cross', tone: 'mist', glyph: '☯', label: 'BaZi' },
+  numerology: { group: 'cross', tone: 'mist', glyph: '⬡', label: 'Numerology' },
+  'human-design': { group: 'cross', tone: 'mist', glyph: '◈', label: 'Human Design' },
+  'chinese-zodiac': { group: 'cross', tone: 'mist', glyph: '☯', label: 'Chinese zodiac' },
+  'cross-system': { group: 'cross', tone: 'mist', glyph: '◈', label: 'Cross-system' },
 };
 
+const TABS: { value: Group; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'birth', label: 'Birth chart' },
+  { value: 'relocation', label: 'Relocation' },
+  { value: 'practical', label: 'Practical' },
+  { value: 'cross', label: 'Cross-system' },
+];
+
 function PostCard({ post }: { post: BlogPost }) {
-  const style = categoryStyles[post.category] || { pill: '', border: '#2D2640' };
-
+  const c = CATEGORY[post.category];
   return (
-    <Link href={`/blog/${post.slug}`} className="group block h-full">
-      <article
-        className="h-full p-6 bg-white border border-[#2D2640]/5 rounded-xl hover:shadow-lg transition-all flex flex-col"
-        style={{ borderLeftWidth: '3px', borderLeftColor: style.border }}
-      >
-        <div className="flex items-center gap-3 mb-4">
-          <span className={`text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-full ${style.pill}`}>
-            {post.category}
-          </span>
-          <span className="text-xs text-[#655E78]">
-            {post.readingTime}
-          </span>
+    <Link href={`/blog/${post.slug}`} className="block h-full text-ink no-underline">
+      <article className={`tlp-card tlp-product tone-${c.tone} h-full !p-[18px]`}>
+        <div className="tlp-arch !h-[120px] !text-[30px]" aria-hidden="true">
+          {c.glyph}
         </div>
-
-        <h2 className="font-serif text-lg text-[#2D2640] mb-2 group-hover:text-[#C4365A] transition-colors">
-          {post.title}
-        </h2>
-
-        <p className="text-sm text-[#655E78] leading-relaxed line-clamp-3 flex-1">
-          {post.description}
-        </p>
-
-        <div className="mt-4 flex items-center text-sm opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: style.border }}>
-          <span>Read more</span>
-          <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
+        <div className="mt-1 mb-1.5 flex items-center gap-2.5">
+          <span className="tlp-eyebrow text-[color:var(--t-ink)]">{c.label}</span>
+          <span className="text-[12.5px] text-ink-muted">{post.readingTime} read</span>
         </div>
+        <h2 className="mb-1.5 text-xl leading-[1.25]">{post.title}</h2>
+        <p className="desc !m-0 line-clamp-3">{post.description}</p>
+        <span className="mt-3 text-[13.5px] font-semibold text-[color:var(--t-ink)]">Read the post →</span>
       </article>
     </Link>
   );
 }
 
 export default function BlogPage() {
-  const [blogView, setBlogView] = useState<'carousel' | 'grid'>('grid');
+  const [group, setGroup] = useState<Group>('all');
+  const shown = blogPosts.filter((p) => group === 'all' || CATEGORY[p.category].group === group);
 
   return (
-    <div className="min-h-screen bg-[#F0EBF8]">
-      <Navigation />
+    <div className="flex min-h-screen flex-col bg-paper">
+      <Navigation currentPage="blog" />
 
-      {/* Header */}
-      <div className="container-editorial pt-16 md:pt-24 pb-12">
-        <div className="max-w-2xl mx-auto text-center mb-12">
-          <span className="text-xs tracking-[0.15em] uppercase text-[#655E78]">
-            The Lunar Playground
-          </span>
-          <h1 className="font-serif text-4xl md:text-5xl text-[#2D2640] mt-4 mb-6">
-            Blog
+      <main className="flex-1">
+        <section className="tlp-rise mx-auto max-w-[720px] px-6 pt-20 pb-8 text-center max-[900px]:px-5 max-[900px]:pt-14">
+          <p className="tlp-eyebrow mb-3.5 text-sage-deep">The journal</p>
+          <h1 className="mb-4 text-[56px] leading-[1.05] font-light max-[900px]:text-[clamp(34px,9vw,56px)]">
+            Notes from the <i className="text-sage-deep">playground</i>
           </h1>
-          <p className="text-[#655E78] leading-relaxed">
+          <p className="mb-7 text-[17px] text-ink-soft">
             Honest breakdowns of how this stuff actually works. Charts, transits, timing, and the things nobody tells you.
           </p>
-        </div>
-
-        {/* View toggle */}
-        <div className="flex justify-center">
-          <div className="flex items-center bg-[#2D2640]/5 rounded-lg p-1">
-            <button
-              onClick={() => setBlogView('carousel')}
-              className={`p-1.5 rounded-md transition-colors ${blogView === 'carousel' ? 'bg-white shadow-sm text-[#2D2640]' : 'text-[#655E78] hover:text-[#2D2640]'}`}
-              aria-label="Carousel view"
-            >
-              <Play className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={() => setBlogView('grid')}
-              className={`p-1.5 rounded-md transition-colors ${blogView === 'grid' ? 'bg-white shadow-sm text-[#2D2640]' : 'text-[#655E78] hover:text-[#2D2640]'}`}
-              aria-label="Grid view"
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Posts */}
-      {blogView === 'carousel' ? (
-        <section className="overflow-hidden pb-16">
-          <style jsx>{`
-            @keyframes scroll {
-              0% { transform: translateX(0); }
-              100% { transform: translateX(-50%); }
-            }
-          `}</style>
-          <div>
-            <div
-              className="flex gap-6 pl-6"
-              style={{
-                animation: 'scroll 40s linear infinite',
-                width: 'max-content',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.animationPlayState = 'paused'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.animationPlayState = 'running'; }}
-            >
-              {[...blogPosts, ...blogPosts].map((post, i) => (
-                <div key={`${post.slug}-${i}`} className="flex-shrink-0 w-[300px] h-[280px]">
-                  <PostCard post={post} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : (
-        <section className="container-editorial pb-16">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.map((post) => (
-              <PostCard key={post.slug} post={post} />
+          <div className="tlp-tabs flex-wrap justify-center" role="tablist" aria-label="Filter posts">
+            {TABS.map((t) => (
+              <button
+                key={t.value}
+                type="button"
+                role="tab"
+                aria-selected={group === t.value}
+                aria-controls="journal-posts"
+                className={'tlp-tab' + (group === t.value ? ' is-active' : '')}
+                onClick={() => setGroup(t.value)}
+              >
+                {t.label}
+              </button>
             ))}
           </div>
         </section>
-      )}
 
-      {/* CTA */}
-      <div className="container-editorial pb-16 md:pb-24">
-        <div className="text-center">
-          <div className="bg-white rounded-2xl border border-[#2D2640]/5 p-8 max-w-xl mx-auto">
-            <h2 className="font-serif text-2xl text-[#2D2640] mb-3">
-              Ready to explore your chart?
-            </h2>
-            <p className="text-sm text-[#655E78] mb-6">
+        <section
+          id="journal-posts"
+          role="tabpanel"
+          className="tlp-rise mx-auto grid max-w-[1120px] grid-cols-3 gap-6 px-12 pt-4 pb-16 max-[1000px]:grid-cols-2 max-[640px]:grid-cols-1 max-[900px]:px-5"
+        >
+          {shown.map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </section>
+
+        <section className="tlp-rise mx-auto max-w-[640px] px-6 pb-24 max-[900px]:px-5">
+          <div className="rounded-feature bg-moon-fill px-9 py-10 text-center max-[900px]:px-6">
+            <p className="tlp-eyebrow mb-2.5 text-moon-ink">Free tool</p>
+            <h2 className="mb-2.5 text-[32px] font-[350] max-[900px]:text-[26px]">Ready to explore your chart?</h2>
+            <p className="mb-[22px] text-ink-soft">
               Generate your free personalised birth report and discover your Big Three, core drives, and more.
             </p>
-            <Link
-              href="/birth-report"
-              className="inline-block px-6 py-3 bg-[#2D2640] text-[#F0EBF8] rounded-full text-sm hover:bg-[#3A3A3A] transition-colors"
-            >
+            <Link href="/birth-report" className="tlp-btn tlp-btn--primary">
               Generate your birth report
             </Link>
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

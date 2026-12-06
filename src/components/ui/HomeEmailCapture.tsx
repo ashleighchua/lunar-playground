@@ -1,25 +1,30 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
+// localStorage 'subscribed' is written after a successful signup so returning
+// visitors see the thank-you card instead of the form.
+function readSubscribed() {
+  try {
+    return localStorage.getItem('subscribed') === 'true';
+  } catch {
+    return false;
+  }
+}
+const noop = () => () => {};
+
+/** "Notes from the playground": the sage newsletter card at the foot of Home. */
 export function HomeEmailCapture() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
-
-  useEffect(() => {
-    const subscribed = localStorage.getItem('subscribed');
-    if (subscribed === 'true') {
-      setIsSubscribed(true);
-    }
-  }, []);
+  const alreadySubscribed = useSyncExternalStore(noop, readSubscribed, () => false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!email || !email.includes('@')) {
-      setErrorMessage('Please enter a valid email address');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      setErrorMessage('Add an email so I know where to send it.');
       setStatus('error');
       return;
     }
@@ -31,10 +36,7 @@ export function HomeEmailCapture() {
       const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email,
-          tags: ['home-page', 'lunar-notes'],
-        }),
+        body: JSON.stringify({ email, tags: ['home-page', 'lunar-notes'] }),
       });
 
       if (!response.ok) {
@@ -43,60 +45,60 @@ export function HomeEmailCapture() {
       }
 
       setStatus('success');
-      localStorage.setItem('subscribed', 'true');
-      setIsSubscribed(true);
+      try {
+        localStorage.setItem('subscribed', 'true');
+      } catch {
+        // Private mode: the thank-you still shows for this visit.
+      }
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : 'Something went wrong');
       setStatus('error');
     }
   };
 
-  if (isSubscribed || status === 'success') {
-    return (
-      <div className="rounded-2xl bg-gradient-to-r from-[#E8DCFF] to-[#F0E8FF] p-8 md:p-12">
-        <div className="text-center">
-          <p className="font-serif text-2xl text-[#2D2640]">You&apos;re on the list</p>
-          <p className="text-[#655E78] mt-2">We&apos;ll send you a note with each new moon phase.</p>
-        </div>
-      </div>
-    );
-  }
+  const done = alreadySubscribed || status === 'success';
 
   return (
-    <div className="rounded-2xl bg-gradient-to-r from-[#E8DCFF] to-[#F0E8FF] p-8 md:p-12">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-        <div className="md:max-w-sm">
-          <h2 className="font-serif text-2xl md:text-3xl text-[#2D2640] leading-snug">
-            Get your lunar note with each new moon phase
-          </h2>
-        </div>
-        <div className="flex-1 md:max-w-md">
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-            <label htmlFor="home-email" className="sr-only">Email address</label>
-            <input
-              id="home-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email"
-              disabled={status === 'loading'}
-              className="flex-1 px-6 py-4 rounded-lg border border-white/50 bg-white/80 text-[#2D2640] placeholder-[#655E78] focus:outline-none focus:ring-2 focus:ring-[#8A8099]/50 focus:bg-white transition-colors disabled:opacity-50"
-            />
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="px-8 py-4 rounded-lg bg-[#2D2640] text-[#F0EBF8] hover:bg-[#1E1835] transition-colors whitespace-nowrap disabled:opacity-50"
-            >
-              {status === 'loading' ? 'Sending...' : 'Send to me'}
-            </button>
-          </form>
-          {status === 'error' && errorMessage && (
-            <p className="text-sm text-red-700 mt-3 text-center animate-fade-in">
-              {errorMessage}
-            </p>
-          )}
-        </div>
+    <div className="tlp-email">
+      <div className="tlp-eyebrow text-sage-deep">
+        <span className="tlp-sym" aria-hidden="true">☽</span> Once a month, around the new moon
       </div>
+      <h3>{done ? 'You’re on the list.' : 'Notes from the playground'}</h3>
+      <p>
+        {done
+          ? 'Look out for the next new moon note in your inbox.'
+          : 'What the sky is doing, what I’m noticing, and the odd free tool. No spam, no doom.'}
+      </p>
+      {!done && (
+        <form onSubmit={handleSubmit} noValidate>
+          <label htmlFor="home-email" className="sr-only">
+            Email address
+          </label>
+          <input
+            id="home-email"
+            className="tlp-input"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={email}
+            disabled={status === 'loading'}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (status === 'error') setStatus('idle');
+            }}
+            aria-invalid={status === 'error' || undefined}
+            aria-describedby={status === 'error' ? 'home-email-error' : undefined}
+          />
+          <button type="submit" className="tlp-btn tlp-btn--primary" disabled={status === 'loading'}>
+            {status === 'loading' ? 'Joining…' : 'Join'}
+          </button>
+        </form>
+      )}
+      {status === 'error' && errorMessage && (
+        <span id="home-email-error" role="alert" className="text-[12.5px] text-[color:var(--error)]">
+          {errorMessage}
+        </span>
+      )}
     </div>
   );
 }

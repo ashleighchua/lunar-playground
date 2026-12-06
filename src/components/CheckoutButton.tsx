@@ -36,7 +36,7 @@ export function CheckoutButton({
       disabled={loading}
       className={
         className ??
-        'block w-full text-center px-6 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-lg hover:bg-[#1E1835] transition-colors font-medium disabled:opacity-60'
+        'tlp-btn tlp-btn--primary tlp-btn--block'
       }
     >
       {loading ? 'Redirecting...' : label}
