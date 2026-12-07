@@ -35,7 +35,9 @@ HOUSE STYLE (the reading is sold as written by a person; these keep it sounding 
 - Sound like Ashleigh talking to a friend: plain words, short sentences, say the thing directly. No warm-up openers ("Here's the thing", "It's worth noting"), no summing up what you just said.
 - Don't build sentences on a contrast ("not just X, but Y", "it isn't about X, it's about Y", "less X, more Y"). State the point itself.
 - Don't use these words: delve, tapestry, unlock, journey, navigate, embrace, resonate, cosmic, truly, deeply, quietly. They read as machine-written.
-- Avoid lists of three ("warmth, depth, and connection"). One or two specific things beat three vague ones.`;
+- Avoid lists of three ("warmth, depth, and connection"). One or two specific things beat three vague ones.
+- Use "rather than" at most once in a piece.
+- Match certainty to the line. Close and strong lines get plain statements ("you'll notice"), not "you may likely tend to". At most two hedge words (may, might, likely, tend to, could, perhaps) in a piece.`;
 
 /**
  * Phrases that make prose read as machine-written (from the deslop catalogue,
@@ -181,6 +183,13 @@ export function findStyleViolations(text: string, ctx: StyleContext = {}): Style
   if (intent) violations.push({ text: intent[0], reason: "states the client's plans or reasons as fact; their reasons shape tone only" });
 
   violations.push(...findAiTells(text));
+
+  // The Box Hill run (2026-11) used "rather than" 36 times and ~50 hedges in one report.
+  const ratherThan = text.match(/\brather than\b/gi)?.length ?? 0;
+  if (ratherThan > 1) violations.push({ text: `"rather than" x${ratherThan}`, reason: 'leans on "rather than" contrasts; use it at most once' });
+  const hedges = text.match(/\b(may|might|likely|tends? to|could|perhaps)\b/gi)?.length ?? 0;
+  const allowed = Math.max(2, paragraphs.length * 2);
+  if (hedges > allowed) violations.push({ text: `${hedges} hedge words`, reason: `hedges too much (${hedges}); say strong lines plainly and keep to ${allowed} or fewer` });
 
   return violations;
 }

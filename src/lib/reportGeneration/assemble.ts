@@ -2,6 +2,7 @@ import { SIGNS } from '../reportFacts/vocabulary';
 import { getInterpretation } from '../astrocartography/interpretations';
 import { themeLabelFor, type AstroAngle } from '../astrocartography/themes';
 import { tierForMiles, isFullPlacementTier } from './tiers';
+import { buildShortVersion } from './shortVersion';
 import type { RelocationOrderInput } from './orderInput';
 import type { OrderFacts, CityFacts } from './buildFacts';
 import type { GeneratedProse } from './narrate';
@@ -102,6 +103,7 @@ function buildCitySection(city: CityFacts, prose: GeneratedProse['cities'][strin
       planet,
       angle,
       header: placementHeader(planet, angle),
+      miles: Math.round(activation.distance),
       body: placement.body,
       whatToDo: placement.whatToDo,
       reflect: placement.reflect,
@@ -132,7 +134,9 @@ function buildSummaryCity(city: CityFacts, prose: GeneratedProse['cities'][strin
     lon: city.lon,
     badges: buildBadges(city),
     nickname: prose.synthesis.nickname,
-    paragraph: prose.synthesis.bottomLine,
+    // The tagline, not the bottom line: the bottom line already closes the city's own page,
+    // and repeating it word for word on the Summary read as filler.
+    paragraph: prose.synthesis.tagline || prose.synthesis.bottomLine,
   };
 }
 
@@ -292,6 +296,7 @@ export function assembleReportContent({ input, facts, prose, generatedAt = new D
     cities,
     summaryCities,
     themeHighlights,
+    shortVersion: input.themes?.length ? buildShortVersion(input.themes, facts, { hasNatalChart: input.reportTier === 'combined' }) : undefined,
     closingMessage: `I hope this helps you find the place that feels most like you, ${input.client}.`,
     closingReflection: prose.closingReflection,
   };

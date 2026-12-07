@@ -15,6 +15,7 @@
  * hand-written pages by matching this markup) both rely on them.
  */
 import { renderChartWheelSvg } from './chartWheel';
+import type { ShortVersion } from '../shortVersion';
 import { renderWorldMapSvg } from './worldMap';
 
 export type Angle = 'MC' | 'IC' | 'AC' | 'DC';
@@ -69,6 +70,8 @@ export interface PlacementBlock {
   planet: Planet;
   angle: Angle;
   header: string; // e.g. "JUPITER ON MIDHEAVEN — CAREER EXPANSION & LUCK"
+  /** Whole miles from the city to this line, shown as a tag on the card so the prose doesn't have to say it. */
+  miles?: number;
   body: string;
   whatToDo: string;
   reflect: string;
@@ -162,7 +165,10 @@ export interface ReportContent {
   planetaryLines: { planet: Planet; angle: Angle; blurb: string; points: { lat: number; lon: number }[] }[];
   cities: CitySection[];
   summaryCities: SummaryCity[];
+  /** Legacy "Your strongest themes" page; only rendered for saved content that predates `shortVersion`. */
   themeHighlights: ThemeHighlight[];
+  /** "The short version": direct answers for the client's themes, a ranking and the honest caveats (shortVersion.ts). */
+  shortVersion?: ShortVersion;
   toc?: TocEntry[]; // omitted on the first (measurement) render pass
   closingMessage: string;
   /** First-person "If I were you..." editorial synthesis — interpretive, not a fact claim, so it deliberately skips checkGrounding (see generateSection's skipGrounding option). Undefined if generation failed or was skipped (natal-only tier). */
@@ -530,7 +536,9 @@ ${includeBridge ? renderChartTravelsBridge() : ''}
 export function buildTocEntries(content: ReportContent): TocEntry[] {
   const entries: TocEntry[] = [{ title: 'Introduction', page: null }];
 
-  if (content.themeHighlights.length > 0) {
+  if (content.shortVersion) {
+    entries.push({ title: 'The short version', page: null });
+  } else if (content.themeHighlights.length > 0) {
     entries.push({ title: 'Your strongest themes', page: null });
   }
 
@@ -569,7 +577,7 @@ function renderPlacement(p: PlacementBlock): string {
   const theme = placementTheme(p.header);
   return `
   <div class="placement-box">
-    <div class="pb-head">${lineTag(p.planet, p.angle)}<h3>${esc(p.planet)} on the ${esc(ANGLE_LABEL[p.angle])}</h3></div>
+    <div class="pb-head">${lineTag(p.planet, p.angle)}<h3>${esc(p.planet)} on the ${esc(ANGLE_LABEL[p.angle])}</h3>${p.miles != null ? `<span class="mi">About ${p.miles} ${p.miles === 1 ? 'mile' : 'miles'} away</span>` : ''}</div>
     ${theme ? `<p class="k pb-theme">${esc(theme)}</p>` : ''}
     <p>${esc(p.body)}</p>
     <div class="what-to-do">
@@ -621,10 +629,15 @@ function renderCity(city: CitySection, i: number, total: number): string {
     ${softer}
     ${romanceCareer}
 
-    <div class="combined-energy">
-      <div class="combined-label">Combined energy</div>
+    ${
+      // With one line there's nothing to combine: the paragraph only restated the placement box.
+      city.placements.length > 1 && city.combinedEnergy.length > 0
+        ? `<div class="combined-energy">
+      <div class="combined-label">How they work together</div>
       ${city.combinedEnergy.map((p) => `<p>${esc(p)}</p>`).join('\n')}
-    </div>
+    </div>`
+        : ''
+    }
 
     <div class="bottom-line">
       <span class="k">The bottom line</span>
@@ -727,6 +740,42 @@ function renderThemeHighlights(highlights: ThemeHighlight[]): string {
 </main>`;
 }
 
+/**
+ * "The short version": the client's question answered before the detail,
+ * a ranking of their cities for the themes they chose, and the honest
+ * caveats. Every word comes from shortVersion.ts (facts + fixed copy).
+ */
+function renderShortVersion(sv: ShortVersion): string {
+  const rows = sv.ranking
+    .map(
+      (r) => `<tr>
+        <td class="rank">${r.rank}</td>
+        <td class="loc-col">${esc(r.city)}</td>
+        <td>${r.line ? `${lineTag(r.line.planet, r.line.angle)}<span class="mi">${r.line.miles} mi</span>` : '<span class="mi">No close lines</span>'}</td>
+        <td class="why">${esc(r.why)}</td>
+      </tr>`,
+    )
+    .join('');
+  return `
+<main class="page page-break short-version">
+  ${sectionHead({ eyebrow: 'Start here', title: 'The short', italic: 'version' })}
+  <div class="answers">${sv.answers.map((a, i) => `<p${i === 0 ? ' class="lede"' : ''}>${esc(a)}</p>`).join('')}</div>
+
+  <h3 class="sub-title">Your cities for ${esc(sv.themePhrase)}</h3>
+  <table class="rank-table">
+    <thead><tr><th></th><th>City</th><th>Line</th><th>What it's for</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>
+  <p class="table-note">Ranked only by your chart. If a place matters to you for other reasons, that's a fine reason too.</p>
+
+  ${
+    sv.honest.length
+      ? `<div class="tip honest"><span class="k">The honest part</span>${sv.honest.map((h) => `<p>${esc(h)}</p>`).join('')}</div>`
+      : ''
+  }
+</main>`;
+}
+
 const ANGLE_NOTES: { angle: Angle; lead: string; text: string }[] = [
   { angle: 'AC', lead: 'The eastern horizon.', text: 'Planets here affect how you present yourself and how others first perceive you.' },
   { angle: 'DC', lead: 'The western horizon.', text: 'Planets here influence partnerships, relationships, and one-on-one connections.' },
@@ -826,7 +875,7 @@ ${content.toc ? renderTocPage(content.toc) : ''}
   ])}
 </main>
 
-${content.themeHighlights.length > 0 ? renderThemeHighlights(content.themeHighlights) : ''}
+${content.shortVersion ? renderShortVersion(content.shortVersion) : content.themeHighlights.length > 0 ? renderThemeHighlights(content.themeHighlights) : ''}
 
 ${content.natalChart ? renderNatalChart(content.natalChart) : ''}
 
@@ -1134,6 +1183,22 @@ main.page > .reflect-box { margin-top: 5mm; padding: 4mm 5mm; }
 .summary-city p:last-child { margin: 1mm 0 0; }
 .closing-italic { font-family: var(--serif); font-weight: 300; font-size: 19pt; line-height: 1.3; text-align: center; color: var(--ink); margin: 8mm 6mm 5mm; }
 .closing-italic i { color: var(--clay-deep); }
+
+/* ---------- the short version ---------- */
+.short-version .answers p { margin: 0 0 3mm; }
+.short-version .answers p:not(.lede) { font-size: 10.6pt; color: var(--ink); }
+.rank-table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 1mm; }
+.rank-table th { font-size: 7.6pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); text-align: left; padding: 0 2mm 2mm; border-bottom: 1px solid var(--line); }
+.rank-table td { padding: 2.6mm 2mm; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.rank-table tr { break-inside: avoid; }
+.rank-table .rank { font-family: var(--serif); font-size: 14pt; color: var(--clay-deep); width: 8mm; }
+.rank-table .loc-col { font-family: var(--serif); font-size: 12pt; color: var(--ink); }
+.rank-table .tag { margin: 0 2mm 0 0; }
+.rank-table .why { color: var(--ink-soft); font-size: 9.4pt; }
+.tip.honest { margin-top: 6mm; }
+.tip.honest p { margin: 0 0 2mm; }
+.tip.honest p:last-child { margin: 0; }
+.pb-head .mi { margin-left: auto; white-space: nowrap; }
 
 /* ---------- your next 30 days ---------- */
 .weeks { list-style: none; margin: 2mm 0 6mm; padding: 0; display: grid; gap: 4mm; }

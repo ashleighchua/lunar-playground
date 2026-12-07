@@ -26,12 +26,20 @@ import { HOUSE_STYLE_RULES, findStyleViolations, styleRetryNote, type StyleViola
 
 const CITY_SYNTHESIS_SCHEMA = z.object({
   nickname: z.string().describe('A short, well-known nickname for THIS city at the coordinates given (e.g. "The City of Angels"). Many cities share a name with a more famous one (Salem, Oregon is not "The Witch City" of Salem, Massachusetts), so only use a nickname that belongs to this exact place. If you are not certain, return an empty string.'),
-  tagline: z.string().describe('A short, evocative one-line tagline for why this city matters in this reading.'),
-  intro: z.string().describe('2-3 sentences introducing this city and setting up the placements that follow.'),
-  combinedEnergy: z.array(z.string()).describe('1-3 short paragraphs synthesizing how this city\'s placements work together.'),
-  bottomLine: z.string().describe('One punchy takeaway sentence for this city.'),
-  forRomance: z.string().nullable().describe('1-2 sentences on this city for romance/relationships, or null if nothing distinct to say.'),
-  forCareer: z.string().nullable().describe('1-2 sentences on this city for career/public life, or null if nothing distinct to say.'),
+  tagline: z.string().describe('One short line, at most 15 words, on what this city offers the client. It is shown on the summary page, so make it different from the bottom line.'),
+  intro: z.string().describe('1-2 sentences, at most 45 words: what this city is like for the client overall, in plain words. Do not explain the individual lines; the placement boxes below do that.'),
+  combinedEnergy: z
+    .array(z.string())
+    .describe('If the city has two or more placements: ONE short paragraph, at most 70 words, on how they combine. If it has only one placement, return an empty array; never restate a single placement.'),
+  bottomLine: z.string().describe('One clear takeaway sentence for this city, at most 25 words.'),
+  forRomance: z
+    .string()
+    .nullable()
+    .describe('1-2 sentences, at most 35 words, on love and relationships here, ONLY if one of this city\'s lines relates to love. Otherwise null. Never write a sentence explaining that the city is not about love.'),
+  forCareer: z
+    .string()
+    .nullable()
+    .describe('1-2 sentences, at most 35 words, on work and public life here, ONLY if one of this city\'s lines relates to work. Otherwise null. Never write a sentence explaining that the city is not about work.'),
 });
 
 export type CitySynthesisObject = z.infer<typeof CITY_SYNTHESIS_SCHEMA>;
@@ -43,7 +51,8 @@ STRICT RULES — breaking any of these makes the reading wrong, not just stylist
 - Do not name any planet or angle (MC/IC/AC/DC) that isn't in the FACTS — not even in passing, and not as a teaching contrast ("the IC, the opposite of the MC"). Explain each angle on its own terms instead; the grounding check treats any named angle as a placement claim.
 - Do not hedge ("might," "could," "perhaps") — state what the chart shows directly and specifically.
 - Write in second person, warm but direct, psychologically grounded — not generic horoscope language.
-- Write for someone with no astrology background. If a term they might not know comes up (an angle like IC/MC/DC, house, retrograde, etc.), explain what it means in plain words right where you use it — don't assume prior knowledge, and don't lean on jargon to sound authoritative.
+- Write for someone with no astrology background, in plain words. The report explains every planet and angle once on its own page, and each placement box below covers its own line, so don't define them or re-explain the lines here.
+- Keep to the word limits. Each field should add something the others don't: no sentence should repeat what another field already says.
 - The nickname/tagline are cultural color, not astrology claims — keep them plausible and well-known, don't invent obscure or made-up nicknames.
 - You may use ordinary astrological adjectives (mercurial, jovial, saturnine, etc.) as color/tone without that counting as a placement claim.
 - The prompt may include a short note on why the client is considering this move — that's context from them, not a chart fact. Use it only to shape tone and emphasis; never state it back as if the chart itself said it.`;

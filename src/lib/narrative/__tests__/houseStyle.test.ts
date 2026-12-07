@@ -95,6 +95,13 @@ describe('AI tells', () => {
     expect(findAiTells('Lisbon runs your Venus line about 20 miles away. Try a week of evenings out.')).toEqual([]);
   });
 
+  it('flags leaning on "rather than" and piled-up hedging, but allows a little of each', () => {
+    const reasons = (t: string) => findStyleViolations(t).map((v) => v.reason);
+    expect(reasons('You lead with taste rather than force, and with warmth rather than noise.').some((r) => r.includes('rather than'))).toBe(true);
+    expect(reasons('You may feel bolder here. People might notice, and it could likely tend to show at work.').some((r) => r.startsWith('hedges too much'))).toBe(true);
+    expect(findStyleViolations('You lead with taste rather than force. People may notice.')).toEqual([]);
+  });
+
   it('feeds into findStyleViolations so narration retries on them', () => {
     expect(findStyleViolations('Embrace the energy here.').some((v) => v.reason === 'uses AI-sounding vocabulary')).toBe(true);
   });
