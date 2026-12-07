@@ -27,10 +27,12 @@ interface ProductCardProps {
   product: Product;
   /** Show the feature list (Readings page) instead of the short card (Home). */
   showFeatures?: boolean;
+  /** Home page: title, the one-line hook, price and button only. The Readings page carries the detail. */
+  compact?: boolean;
   className?: string;
 }
 
-export function ProductCard({ product, showFeatures = false, className = '' }: ProductCardProps) {
+export function ProductCard({ product, showFeatures = false, compact = false, className = '' }: ProductCardProps) {
   const tone = PRODUCT_TONE[product.id] ?? 'sun';
   const featured = product.id === 'astrocartography';
   // One accent (clay-deep) pill per view for the paid action that leads with "sun";
@@ -49,8 +51,14 @@ export function ProductCard({ product, showFeatures = false, className = '' }: P
         {product.badge && <span className="tlp-badge">{product.badge}</span>}
       </div>
       <h3>{product.title}</h3>
-      <div className="sub">{product.subtitle}</div>
-      <p className={`desc ${showFeatures ? '!flex-none' : ''}`}>{product.description}</p>
+      {compact ? (
+        <p className="desc">{product.hook ?? product.subtitle}</p>
+      ) : (
+        <>
+          <div className="sub">{product.subtitle}</div>
+          <p className={`desc ${showFeatures ? '!flex-none' : ''}`}>{product.description}</p>
+        </>
+      )}
       {showFeatures && (
         <ul className="mt-1.5 mb-5 grid flex-1 content-start gap-2.5 p-0">
           {product.features.map((f) => (
