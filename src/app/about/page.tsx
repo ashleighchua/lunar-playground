@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 // "Grounded" originally cited Swiss Ephemeris; the engine is astronomy-engine,
 // so it is worded without naming a tool.
 const VALUES = [
-  { t: 'Curious', g: '☽', tone: 'moon', d: 'Astrology is a lens for noticing, not a rulebook. I’d rather you leave with better questions than a fixed answer.' },
+  { t: 'Curious', g: '☽', tone: 'moon', d: 'I use astrology to notice things about myself, and I’d rather you leave with a better question than a fixed answer.' },
   { t: 'Grounded', g: '✧', tone: 'rising', d: 'Every chart is calculated from precise planetary positions and checked against your real chart before it reaches you.' },
   { t: 'Honest', g: '☉', tone: 'sun', d: 'Favourable conditions, never guarantees. If something doesn’t land, tell me and we’ll talk it through.' },
 ];
@@ -54,15 +54,16 @@ export default function AboutPage() {
               Hi, I’m <i className="text-clay-deep">Ashleigh.</i>
             </h1>
             <p className="mb-4 text-lg text-ink-soft">
-              I help people understand themselves and make more intentional choices. Astrology just happens to be the tool I’m best at.
+              I help people make sense of themselves and then make choices on purpose. Astrology happens to be the tool I’m best at.
             </p>
             <p className="mb-4 text-ink-soft">
-              My path has been shaped by years of meditation, a deep love of psychology, and a lifelong curiosity about how the stars mirror our
-              inner world. Astrology, for me, isn’t about prediction. It’s about remembering who we are.
+              I got into it the way most people do. Someone sent me a meme about my sign and I thought, okay wait, that’s annoyingly
+              accurate. Then came Sun, Moon and Rising, and suddenly I had words for things I’d felt for years.
             </p>
             <p className="mb-7 text-ink-soft">
-              Through birth chart and relocation readings, I help you tune into the places and patterns that bring you back to yourself. My
-              work is rooted in mindfulness, compassion, and the quiet magic that unfolds when we align with our own rhythm.
+              Then I found astrocartography, which did the same thing for place. So I quit my job. Moved countries. Started over in a city my
+              chart pointed me toward. And honestly? It did light me up. Years of meditation and a soft spot for psychology keep me honest
+              about it: your chart won’t decide anything for you. It shows you where to look, and every reading ends with what to try next.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/shop" className="tlp-btn tlp-btn--primary">

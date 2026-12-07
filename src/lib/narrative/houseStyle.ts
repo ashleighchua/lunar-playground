@@ -31,7 +31,39 @@ HOUSE STYLE (the reading is sold as written by a person; these keep it sounding 
 - Don't start a paragraph with the client's name, and don't use their name more than once. Speak to them as "you".
 - Match how strongly you describe a line to its distance: up to 30 miles is close to exact; up to 150 is strong; 150-300 is noticeable but softer; beyond 300 is faint background. Never call a line beyond 150 miles "strong", "powerful", "exact", "right on" or "real support", and never present a line beyond 300 miles as a reason to choose a place.
 - Never say or imply what the client is planning, weighing or moving for (a job, a partner, a career move) unless the prompt states it as a fact. Their reasons shape tone only.
-- Plain text only: no HTML, no markdown, no escape sequences.`;
+- Plain text only: no HTML, no markdown, no escape sequences.
+- Sound like Ashleigh talking to a friend: plain words, short sentences, say the thing directly. No warm-up openers ("Here's the thing", "It's worth noting"), no summing up what you just said.
+- Don't build sentences on a contrast ("not just X, but Y", "it isn't about X, it's about Y", "less X, more Y"). State the point itself.
+- Don't use these words: delve, tapestry, unlock, journey, navigate, embrace, resonate, cosmic, truly, deeply, quietly. They read as machine-written.
+- Avoid lists of three ("warmth, depth, and connection"). One or two specific things beat three vague ones.`;
+
+/**
+ * Phrases that make prose read as machine-written (from the deslop catalogue,
+ * trimmed to the ones the narrator and the site actually produced). One list
+ * for every surface: the narration checker below, `fulfil qa` for hand-written
+ * Fiverr pages, and src/__tests__/brandVoice.test.ts for site copy, so the
+ * site, the automated reports and the Fiverr reports keep one standard.
+ * "blueprint" and "transform" are left off on purpose: "Relationship
+ * Blueprint" is a section name and transformation is Pluto's real meaning.
+ */
+export const AI_TELLS: { pattern: RegExp; reason: string }[] = [
+  { pattern: /\b(delv(e|es|ing)|tapestry|unlock(s|ed|ing)?|journey(s)?|navigat(e|es|ing)|embrac(e|es|ing)|resonat(e|es|ing)|cosmic)\b/i, reason: 'uses AI-sounding vocabulary' },
+  { pattern: /\b(truly|deeply|quietly)\b/i, reason: 'leans on a filler adverb' },
+  { pattern: /\b(here[’']?s the thing|let that sink in|it[’']?s worth noting|in conclusion)\b/i, reason: 'uses a filler phrase' },
+  { pattern: /\bnot (just|only|merely) [^.!?]{1,70}?\bbut\b/i, reason: 'builds the sentence on a "not just X but Y" contrast' },
+  { pattern: /\b(isn[’']?t|is not|it[’']?s not) about [^.!?]{1,70}?[.,;:]\s*it[’']?s about\b/i, reason: "builds the sentence on an \"it isn't about X, it's about Y\" contrast" },
+  { pattern: /\bwhether you[’']?re\b/i, reason: 'opens with a "whether you\'re X or Y" hedge' },
+];
+
+/** Every AI tell in `text`, with the matching words. */
+export function findAiTells(text: string): StyleViolation[] {
+  const out: StyleViolation[] = [];
+  for (const { pattern, reason } of AI_TELLS) {
+    const m = text.match(pattern);
+    if (m) out.push({ text: m[0], reason });
+  }
+  return out;
+}
 
 /** Turns "x — y" into natural punctuation, sentence by sentence, the way the hand edits did. */
 function replaceDashes(text: string): string {
@@ -146,6 +178,8 @@ export function findStyleViolations(text: string, ctx: StyleContext = {}): Style
 
   const intent = text.match(INVENTED_INTENT);
   if (intent) violations.push({ text: intent[0], reason: "states the client's plans or reasons as fact; their reasons shape tone only" });
+
+  violations.push(...findAiTells(text));
 
   return violations;
 }

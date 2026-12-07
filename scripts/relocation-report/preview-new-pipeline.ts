@@ -155,7 +155,7 @@ async function main() {
     cities,
     summaryCities,
     themeHighlights,
-    closingMessage: 'May this reading offer clarity as you consider where in the world calls to you next, Sample Client.',
+    closingMessage: 'I hope this helps you find the place that feels most like you, Sample Client.',
     closingReflection:
       `If I were you, I'd pay closest attention to ${destinations[0]?.name ?? 'the first city'} — it's the one where the most is asking to be lived out loud. Sample "If I were you" closing reflection, standing in for narrate.ts's LLM output.`,
   };
@@ -197,7 +197,7 @@ async function main() {
         notice: 'Sample notice.',
         reflect: 'Sample closing reflect question?',
       },
-      closingMessage: 'May this reading offer clarity as you continue getting to know yourself, Sample Client.',
+      closingMessage: 'I hope this helps you get to know yourself a little better, Sample Client.',
     });
     const natalPath = path.join(__dirname, 'preview-natal-output.pdf');
     writeFileSync(natalPath, natalPdf);

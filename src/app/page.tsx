@@ -14,7 +14,7 @@ import { products } from '@/data/products';
 const STEPS = [
   { n: '1', t: 'Share your birth details', d: 'Date, time and place. If you have a few cities in mind, add those too.', tone: 'sun' },
   { n: '2', t: 'I map your chart', d: 'Calculated from precise planetary positions and checked against your real chart.', tone: 'moon' },
-  { n: '3', t: 'Your reading arrives', d: 'A beautifully laid-out PDF, straight to your inbox, to keep and come back to.', tone: 'rising' },
+  { n: '3', t: 'Your reading arrives', d: 'A PDF in your inbox, with a 30-day plan at the end so it doesn\'t just sit in your downloads.', tone: 'rising' },
 ];
 
 const sectionTitle = 'm-0 text-center text-[44px] leading-[1.1] font-[350] tracking-[-0.01em] max-[900px]:text-[clamp(28px,7vw,44px)]';

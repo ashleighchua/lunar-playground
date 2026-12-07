@@ -63,69 +63,70 @@ export async function POST(request: NextRequest) {
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
           </head>
-          <body style="margin: 0; padding: 0; background-color: #F0EBF8; font-family: Georgia, 'Times New Roman', serif;">
+          <body style="margin: 0; padding: 0; background-color: #F3EEE4; font-family: Georgia, 'Times New Roman', serif;">
             <div style="max-width: 560px; margin: 0 auto; padding: 48px 24px;">
 
               <!-- Star -->
-              <div style="text-align: center; font-size: 20px; color: #8A8099; margin-bottom: 24px;">&#10022;</div>
+              <div style="text-align: center; font-size: 20px; color: #8FA58A; margin-bottom: 24px;">&#10022;</div>
 
               <!-- Title -->
               <div style="text-align: center; margin-bottom: 8px;">
-                <div style="font-size: 26px; color: #2D2640; letter-spacing: 0.5px;">The Lunar Playground</div>
+                <div style="font-size: 26px; color: #23263A; letter-spacing: 0.5px;">The Lunar Playground</div>
               </div>
 
               <!-- Moon divider -->
-              <div style="text-align: center; color: #8A8099; font-size: 14px; letter-spacing: 6px; margin-bottom: 36px;">
+              <div style="text-align: center; color: #8FA58A; font-size: 14px; letter-spacing: 6px; margin-bottom: 36px;">
                 &#9789; &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212; &#9790;
               </div>
 
               <!-- Welcome copy -->
-              <p style="color: #2D2640; font-size: 17px; line-height: 1.8; text-align: center; margin: 0 0 20px;">
+              <p style="color: #23263A; font-size: 17px; line-height: 1.8; text-align: center; margin: 0 0 20px;">
                 Welcome to the playground.
               </p>
-              <p style="color: #4A4A4A; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 20px;">
-                You're on the list. I'll share occasional notes, new tools, and things I'm learning as I blend Eastern and Western systems.
+              <p style="color: #4A4D5E; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 20px;">
+                You're on the list. Once a month, around the new moon, I'll send what the sky is doing, what I'm noticing, and the odd new tool.
               </p>
-              <p style="color: #4A4A4A; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 32px;">
-                In the meantime, here's what's waiting for you...
+              <p style="color: #4A4D5E; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 32px;">
+                While you wait, the free tools are all yours:
               </p>
 
-              <!-- Systems list -->
+              <!-- Free tools list -->
               <div style="text-align: center; margin: 0 0 36px;">
-                <p style="color: #2D2640; font-size: 14px; line-height: 2.2; margin: 0;">
-                  <span style="color: #8A8099;">&#10023;</span> Western Astrology<br>
-                  <span style="color: #8A8099;">&#10023;</span> Chinese Zodiac<br>
-                  <span style="color: #8A8099;">&#10023;</span> BaZi (Four Pillars)<br>
-                  <span style="color: #8A8099;">&#10023;</span> Numerology<br>
-                  <span style="color: #8A8099;">&#10023;</span> Human Design<br>
-                  <span style="color: #8A8099;">&#10023;</span> Astrocartography
+                <p style="color: #23263A; font-size: 14px; line-height: 2.2; margin: 0;">
+                  <span style="color: #8FA58A;">&#10023;</span> Western Astrology<br>
+                  <span style="color: #8FA58A;">&#10023;</span> Chinese Zodiac<br>
+                  <span style="color: #8FA58A;">&#10023;</span> BaZi (Four Pillars)<br>
+                  <span style="color: #8FA58A;">&#10023;</span> Numerology<br>
+                  <span style="color: #8FA58A;">&#10023;</span> Human Design<br>
+                  <span style="color: #8FA58A;">&#10023;</span> Astrocartography
                 </p>
               </div>
+              <p style="text-align: center; margin: -20px 0 36px;"><a href="https://www.thelunarplayground.com/tools" style="color: #9A4D33; font-size: 14px;">Open the free tools</a></p>
 
               <!-- Readings CTA -->
-              <p style="color: #4A4A4A; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 24px;">
-                When you're ready to go deeper, personalised readings are available. Both are calculated with Swiss Ephemeris, true to your exact chart.
+              <p style="color: #4A4D5E; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 24px;">
+                When you want more than the free tools, a reading goes through your whole chart and ends with a 30-day plan to put it to use.
               </p>
 
               <div style="text-align: center; margin-bottom: 40px;">
-                <a href="https://www.thelunarplayground.com/shop" style="display: inline-block; padding: 14px 36px; background-color: #FF8FA3; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 15px; font-family: Georgia, serif; letter-spacing: 0.5px;">
-                  Explore Readings
+                <a href="https://www.thelunarplayground.com/shop" style="display: inline-block; padding: 14px 36px; background-color: #9A4D33; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 15px; font-family: Georgia, serif; letter-spacing: 0.5px;">
+                  See the readings
                 </a>
               </div>
 
               <!-- Footer divider -->
-              <div style="text-align: center; color: #8A8099; font-size: 14px; letter-spacing: 6px; margin-bottom: 24px;">
+              <div style="text-align: center; color: #8FA58A; font-size: 14px; letter-spacing: 6px; margin-bottom: 24px;">
                 &#8212;&#8212;&#8212;&#8212;&#8212; &#10022; &#8212;&#8212;&#8212;&#8212;&#8212;
               </div>
 
               <!-- Footer -->
               <div style="text-align: center;">
-                <p style="color: #655E78; font-size: 13px; font-style: italic; margin: 0 0 12px;">
+                <p style="color: #6A6C78; font-size: 13px; font-style: italic; margin: 0 0 12px;">
                   "A playground, not a prophecy."
                 </p>
-                <p style="color: #2D2640; font-size: 14px; margin: 0 0 4px;">The Lunar Playground</p>
-                <p style="color: #655E78; font-size: 12px; margin: 0 0 12px;">Multiple systems. One full picture.</p>
-                <a href="https://www.thelunarplayground.com" style="color: #655E78; font-size: 12px; text-decoration: none;">
+                <p style="color: #23263A; font-size: 14px; margin: 0 0 4px;">The Lunar Playground</p>
+                <p style="color: #6A6C78; font-size: 12px; margin: 0 0 12px;">Your chart won't change your life. What you do with it might.</p>
+                <a href="https://www.thelunarplayground.com" style="color: #6A6C78; font-size: 12px; text-decoration: none;">
                   www.thelunarplayground.com
                 </a>
               </div>
@@ -136,7 +137,7 @@ export async function POST(request: NextRequest) {
         `,
       });
     } catch (emailErr) {
-      console.error('Welcome email failed (gate still unlocks):', emailErr);
+      console.error('Welcome email failed (gate still opens):', emailErr);
     }
 
     return NextResponse.json({ success: true });

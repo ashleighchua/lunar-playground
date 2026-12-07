@@ -10,7 +10,7 @@
 import { existsSync, readFileSync } from 'fs';
 import path from 'path';
 import type { ReportContent } from '../../src/lib/reportGeneration/render/template';
-import { findStyleViolations } from '../../src/lib/narrative/houseStyle';
+import { findStyleViolations, findAiTells } from '../../src/lib/narrative/houseStyle';
 import type { Analysis } from './analyze';
 import { audit } from './audit';
 import { contentPaths } from './render';
@@ -46,7 +46,10 @@ export async function qa(order: FulfilOrder, dir: string): Promise<QaReport> {
   else {
     const src = readFileSync(p.content, 'utf8');
     if (/\bTODO\b/.test(src)) fail.push(`content.ts still has ${src.match(/\bTODO\b/g)!.length} TODO marker(s)`);
-    if (/[—–]/.test(src.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, ''))) fail.push('content.ts uses em/en dashes in page text');
+    const pageSrc = src.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/[—–]/.test(pageSrc)) fail.push('content.ts uses em/en dashes in page text');
+    // Same AI-tell list as the narrator and the site copy test, so hand-written pages meet the same standard.
+    for (const v of findAiTells(pageSrc.replace(/<[^>]+>/g, ' '))) check.push(`content.ts ${v.reason}: "${v.text}"`);
     const mod = await import(p.content);
     for (const name of presetFor(order).requiredExports) if (!mod[name]) fail.push(`content.ts is missing export ${name} (${presetFor(order).label} promises it)`);
     for (const c of reportCities(order)) if (!mod.cityNotes?.[c.name]) fail.push(`content.ts cityNotes has no note for ${c.name}`);

@@ -292,7 +292,7 @@ export function assembleReportContent({ input, facts, prose, generatedAt = new D
     cities,
     summaryCities,
     themeHighlights,
-    closingMessage: `May this reading offer clarity as you consider where in the world calls to you next, ${input.client}.`,
+    closingMessage: `I hope this helps you find the place that feels most like you, ${input.client}.`,
     closingReflection: prose.closingReflection,
   };
 }
@@ -348,6 +348,6 @@ export function assembleNatalReportContent({ input, facts, prose, generatedAt = 
     workImpact,
     shadowGrowth,
     practicalTakeaways,
-    closingMessage: `May this reading offer clarity as you continue getting to know yourself, ${input.client}.`,
+    closingMessage: `I hope this helps you get to know yourself a little better, ${input.client}.`,
   };
 }

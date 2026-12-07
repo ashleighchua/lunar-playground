@@ -48,7 +48,7 @@ const faqCategories = [
       },
       {
         q: 'What format do I get?',
-        a: 'A detailed PDF you can save, print, or forward to whoever you\'re trying to convince that astrology is real. It includes charts, maps (for astrocartography), and written analysis.',
+        a: 'A PDF you can save, print, or forward to whoever you\'re trying to convince that astrology is real. It has your charts, a map for relocation readings, the written reading, and a 30-day plan at the end so you can try it in real life.',
       },
       {
         q: 'Can I ask follow-up questions after I get my reading?',
@@ -69,7 +69,7 @@ const faqCategories = [
         a: 'No. Horoscopes use your Sun sign only. This uses your full birth data, Moon, Rising, planetary placements, house positions, so it\'s actually about you, not everyone born under your sign.',
       },
       {
-        q: 'What if I don\'t resonate with my results?',
+        q: 'What if my results don\'t feel like me?',
         a: 'That happens sometimes. Some insights click immediately, others take a few months to land. It\'s a reflective tool, not a verdict. If something feels off, reach out and we can talk through it.',
       },
     ],

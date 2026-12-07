@@ -167,7 +167,7 @@ export async function render(order: FulfilOrder, dir: string): Promise<{ pdf: st
     // The ToC can run to two pages: start at the Introduction's body text and only search forward.
     // Anchor on the Introduction's first sentence: the details labels are letter-spaced
     // eyebrows, which pdftotext splits into single letters ("L O C AT I O N S").
-    let cursor = Math.max(0, pages.findIndex((t) => t.includes('Thank you for your request and welcome')));
+    let cursor = Math.max(0, pages.findIndex((t) => t.includes('Thanks for trusting me with this')));
     return toc.map((e) => {
       const rel = pages.slice(cursor).findIndex((t) => t.includes(e.title));
       if (rel === -1) return e;
