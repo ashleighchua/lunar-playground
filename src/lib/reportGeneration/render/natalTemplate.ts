@@ -93,6 +93,7 @@ export function buildNatalTocEntries(chart?: NatalChart): TocEntry[] {
     // Only Uranus/Neptune/Pluto carry descriptions here; renderChartShowsCards renders nothing without them.
     ...(hasChartShows ? [{ title: 'What your chart shows', page: null, indent: true }] : []),
     { title: sectionTitle('takeaways', 'Practical Takeaways'), page: null },
+    { title: 'Your next 30 days', page: null },
   ];
 }
 
@@ -207,6 +208,46 @@ function renderPracticalTakeaways(t: PracticalTakeaways): string {
 </main>`;
 }
 
+/**
+ * "Your next 30 days": a month of small experiments, one life area a week.
+ * Every step is a `practice` line the reading already contains (each one
+ * passed the grounding check in generateLifeAreaInsight), set in a fixed
+ * order with hand-written week names. No new LLM call, no new placement
+ * claims.
+ */
+function renderNextSteps(c: NatalReportContent): string {
+  const step = (label: string, text: string) => `<p><strong>${esc(label)}:</strong> ${esc(text)}</p>`;
+  const weeks: { tone: string; title: string; body: string }[] = [
+    { tone: 'sun', title: 'Start small', body: step('Try', c.practicalTakeaways.tryThis) + step('Notice', c.practicalTakeaways.notice) },
+    { tone: 'moon', title: 'How you decide', body: `<p>${esc(c.decisionMaking.practice)}</p>` },
+    { tone: 'rising', title: 'How you recharge and connect', body: step('Rest', c.restRecharge.practice) + step('Relationships', c.relationshipBlueprint.practice) },
+    { tone: 'mist', title: 'Work, and your growth edge', body: step('Work', c.workImpact.practice) + step('Growth', c.shadowGrowth.practice) },
+  ];
+  return `
+<main class="page page-break next-steps">
+  <p class="eyebrow">Turning it into something</p>
+  <h2 class="section-title">Your next 30 <i>days</i></h2>
+  <div class="orn" role="presentation"><span></span><em>✧ ☽ ✧</em><span></span></div>
+  <p class="lede">Knowing your patterns is the easy part. Here's a month of small experiments to find out which ones you want to keep, and which you're ready to change.</p>
+
+  <ol class="weeks">
+    ${weeks
+      .map(
+        (w, i) => `<li class="week tone-${w.tone}">
+      <span class="wk">Week ${i + 1}</span>
+      <div><h3>${esc(w.title)}</h3>${w.body}</div>
+    </li>`,
+      )
+      .join('')}
+  </ol>
+
+  <div class="reflect-box">
+    <div class="reflect-box-label">Day 30 check-in</div>
+    <p>What did you actually try? What felt like you, and what felt forced? Pick one pattern to keep working on next month.</p>
+  </div>
+</main>`;
+}
+
 export function renderNatalReportHtml(content: NatalReportContent): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -264,6 +305,8 @@ ${renderDomainSection('shadow-growth', 'Shadow & Growth', content.shadowGrowth)}
 ${renderChartShowsCards(content.natalChart)}
 
 ${renderPracticalTakeaways(content.practicalTakeaways)}
+
+${renderNextSteps(content)}
 
 ${renderClosing({ closingMessage: content.closingMessage })}
 

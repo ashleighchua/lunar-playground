@@ -80,7 +80,9 @@ export function HomeHero() {
             <span className="sr-only">{QUESTIONS.map(([a, b]) => `${a} ${b}`).join(' ')}</span>
           </h1>
           <p className="mt-[22px] mb-0 max-w-[440px] text-lg leading-[1.6] text-night-text-soft">
-            Not predictions. Patterns. A clearer look at who you are, and where in the world you feel most like yourself.
+            {/* One sentence per line: wrapped mid-sentence, "might." was left alone on line two. */}
+            <span className="block">Your chart won’t change your life.</span>
+            <span className="block">What you do with it might.</span>
           </p>
           <div className="mt-8 flex flex-wrap gap-3.5">
             <a href="#readings" className="tlp-btn tlp-btn--moon tlp-btn--lg">
