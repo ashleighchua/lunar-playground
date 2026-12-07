@@ -39,6 +39,12 @@ export interface ContentModule {
   /** Replaces the "Want to go deeper?" upsell box. */
   deeperReplacement?: string;
   css?: string;
+  /**
+   * Keep the template's "Your next 30 days" page. Off by default: premium
+   * orders already carry hand-written test-drive pages (rankingHtml), and two
+   * month plans in one report read as filler.
+   */
+  keepNextSteps?: boolean;
 }
 
 export function contentPaths(dir: string) {
@@ -115,6 +121,9 @@ export async function render(order: FulfilOrder, dir: string): Promise<{ pdf: st
       html = html.slice(0, end) + handNote(note) + html.slice(end);
     }
     if (mod.rankingHtml) html = insertBefore(html, /<main class="page page-break">\s*(?:<p class="eyebrow"[^>]*>[^<]*<\/p>\s*)?<h2 class="section-title">Summary<\/h2>/, mod.rankingHtml);
+    if (!mod.keepNextSteps) {
+      html = html.replace(/<main class="page page-break next-steps">[\s\S]*?<\/main>/, '');
+    }
     if (mod.deeperReplacement) {
       const before = html;
       html = html.replace(/<div class="deeper-box">[\s\S]*?<\/p>\s*<\/div>/, mod.deeperReplacement);
@@ -128,6 +137,7 @@ export async function render(order: FulfilOrder, dir: string): Promise<{ pdf: st
     const out: TocEntry[] = [];
     const sub = (html?: string) => (html ? titlesIn(html).map((title) => ({ title, page: null, indent: true })) : []);
     for (const e of buildTocEntries(content)) {
+      if (e.title === 'Your next 30 days' && !mod.keepNextSteps) continue;
       if (e.title === 'How your chart travels') out.push(...sub(mod.blueprintHtml));
       if (e.title === 'Summary' && mod.rankingHtml) {
         const [first, ...rest] = titlesIn(mod.rankingHtml);

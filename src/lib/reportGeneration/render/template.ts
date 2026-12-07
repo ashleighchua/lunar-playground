@@ -553,6 +553,7 @@ export function buildTocEntries(content: ReportContent): TocEntry[] {
   }
 
   entries.push({ title: 'Summary', page: null });
+  if (content.cities.some((c) => c.placements.length > 0)) entries.push({ title: 'Your next 30 days', page: null });
   if (content.closingReflection) entries.push({ title: 'If I were you', page: null });
 
   return entries;
@@ -733,6 +734,56 @@ const ANGLE_NOTES: { angle: Angle; lead: string; text: string }[] = [
   { angle: 'IC', lead: 'The lowest point.', text: 'Planets here affect your inner world, home life, and private self.' },
 ];
 
+/**
+ * "Your next 30 days": turns the reading into a month of small, real steps.
+ *
+ * Built only from text that is already in the report and already passed the
+ * grounding check (each city's first "What to do here"), plus fixed,
+ * non-astrological scaffolding (notice, try it from here, get closer,
+ * decide the next step). No LLM call and no new placement claims, so the
+ * facts -> prose -> grounding contract is untouched. The reader picks the
+ * city; the page never ranks them.
+ *
+ * Keep `<main class="page page-break next-steps">`: scripts/fulfil drops this
+ * page by that hook when an order has its own hand-written test-drive pages.
+ */
+export function renderNextSteps(cities: CitySection[]): string {
+  const withSteps = cities.filter((c) => c.placements.length > 0);
+  if (withSteps.length === 0) return '';
+  const tryHere = withSteps
+    .map((c) => `<li><strong>${esc(c.name)}:</strong> ${esc(c.placements[0].whatToDo)}</li>`)
+    .join('');
+  return `
+<main class="page page-break next-steps">
+  ${sectionHead({ eyebrow: 'Turning it into something', title: 'Your next 30', italic: 'days' })}
+  <p class="lede">Reading about a place is not the same as living there. Here's a month to find out what you actually feel, before you pack a box.</p>
+
+  <ol class="weeks">
+    <li class="week tone-sun">
+      <span class="wk">Week 1</span>
+      <div><h3>Notice</h3><p>Go back to the Reflect questions on each city page. Write one honest line for each. Don't pick a winner yet.</p></div>
+    </li>
+    <li class="week tone-moon">
+      <span class="wk">Week 2</span>
+      <div><h3>Try it from here</h3><p>Choose the city that pulled at you most, and start living a little of it where you are now:</p><ul class="try-list">${tryHere}</ul></div>
+    </li>
+    <li class="week tone-rising">
+      <span class="wk">Week 3</span>
+      <div><h3>Get closer</h3><p>Close the gap between the idea and the real place. Book a short trip if you can. If you can't, find people who live there, follow its local news, and look up what rent and a normal Tuesday actually cost.</p></div>
+    </li>
+    <li class="week tone-mist">
+      <span class="wk">Week 4</span>
+      <div><h3>Choose your next step</h3><p>Read your Week 1 notes again and see what changed. You don't have to decide on a move. Decide on the next step: another visit, a longer stay, or letting it go.</p></div>
+    </li>
+  </ol>
+
+  <div class="reflect-box">
+    <div class="reflect-box-label">Day 30 check-in</div>
+    <p>After a month of living with the idea, which place still feels like yours? What's the smallest real step toward it?</p>
+  </div>
+</main>`;
+}
+
 export function renderReportHtml(content: ReportContent): string {
   const deeper = `<div class="deeper-box">
     <div class="deeper-label">Want to go deeper?</div>
@@ -829,6 +880,8 @@ ${content.cities.map((c, i) => renderCity(c, i, content.cities.length)).join('\n
     <p>Before you decide anything: which of these places pulled at something in you that you weren't expecting, and what do you think that's actually pointing toward?</p>
   </div>
 </main>
+
+${renderNextSteps(content.cities)}
 
 ${renderClosing({ reflection: content.closingReflection, closingMessage: content.closingMessage })}
 
@@ -1081,6 +1134,16 @@ main.page > .reflect-box { margin-top: 5mm; padding: 4mm 5mm; }
 .summary-city p:last-child { margin: 1mm 0 0; }
 .closing-italic { font-family: var(--serif); font-weight: 300; font-size: 19pt; line-height: 1.3; text-align: center; color: var(--ink); margin: 8mm 6mm 5mm; }
 .closing-italic i { color: var(--clay-deep); }
+
+/* ---------- your next 30 days ---------- */
+.weeks { list-style: none; margin: 2mm 0 6mm; padding: 0; display: grid; gap: 4mm; }
+.week { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 4.5mm 6mm; display: grid; grid-template-columns: 22mm 1fr; gap: 0 5mm; align-items: start; break-inside: avoid; }
+.week .wk { display: inline-flex; align-items: center; justify-content: center; height: 9mm; border-radius: 999px; background: var(--t-fill); color: var(--t-ink); font-size: 7.6pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.week h3 { font-family: var(--serif); font-size: 14.5pt; line-height: 1.2; color: var(--ink); margin: 1mm 0 1.5mm; }
+.week p { margin: 0; }
+.week p + p { margin-top: 1.5mm; }
+.try-list { margin: 2mm 0 0; padding-left: 4.5mm; display: grid; gap: 1.5mm; font-size: 9.6pt; }
+.try-list li::marker { color: var(--t-ink); }
 
 /* deeper box on paper (natal takeaways) */
 .deeper-box { background: var(--mist-fill); border-radius: 5mm; padding: 5mm 6mm; margin-top: 6mm; break-inside: avoid; }
