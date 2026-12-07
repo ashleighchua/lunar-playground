@@ -6,7 +6,7 @@ import { BrandMark } from './Navigation';
 // be reachable from every page for Stripe checkout.
 const links = [
   { name: 'Readings', href: '/shop' },
-  { name: 'Free tools', href: '/birth-report' },
+  { name: 'Free tools', href: '/tools' },
   { name: 'Journal', href: '/blog' },
   { name: 'About', href: '/about' },
   { name: 'FAQ', href: '/faq' },

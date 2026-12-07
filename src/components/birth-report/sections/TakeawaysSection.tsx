@@ -15,13 +15,13 @@ interface TakeawaysSectionProps {
 
 export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSectionProps) {
   return (
-    <div className="bg-white rounded-2xl border border-[#2D2640]/5 shadow-sm overflow-hidden">
+    <div className="bg-card rounded-2xl border border-ink/5 shadow-sm overflow-hidden">
       {/* Header with accent rail */}
       <div className="flex">
-        <div className="w-1 bg-[#7A746C]" />
-        <div className="flex-1 p-6 md:p-8 bg-gradient-to-r from-[#F5F3F0]/50 to-transparent">
-          <h2 className="font-serif text-2xl text-[#2D2640] mb-4">Practical Takeaways</h2>
-          <p className="text-sm text-[#655E78] leading-relaxed">
+        <div className="w-1 bg-ink-muted" />
+        <div className="flex-1 p-6 md:p-8 bg-gradient-to-r from-paper-soft/50 to-transparent">
+          <h2 className="font-serif text-2xl text-ink mb-4">Practical Takeaways</h2>
+          <p className="text-sm text-ink-soft leading-relaxed">
             A grounded summary for daily use
           </p>
         </div>
@@ -29,12 +29,12 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
 
       <div className="p-6 md:p-8 pt-0">
         {/* Key Insight Callout */}
-        <div className="mb-6 bg-gradient-to-r from-[#9CB896]/15 to-[#9CB896]/5 border-l-4 border-[#9CB896] rounded-r-xl p-5">
+        <div className="mb-6 bg-gradient-to-r from-sage/15 to-sage/5 border-l-4 border-sage rounded-r-xl p-5">
           <div className="flex items-start gap-3">
-            <span className="text-[#9CB896] text-lg mt-0.5">&#9889;</span>
+            <span className="text-sage text-lg mt-0.5">&#9889;</span>
             <div>
-              <p className="text-xs tracking-wider uppercase text-[#4A6B44] mb-2">Key Insight</p>
-              <p className="text-[#2D2640] text-sm leading-relaxed font-medium">
+              <p className="text-xs tracking-wider uppercase text-sage-deep mb-2">Key Insight</p>
+              <p className="text-ink text-sm leading-relaxed font-medium">
                 {getTakeawaysInsight(sunSignName, moonSignName)}
               </p>
             </div>
@@ -44,9 +44,9 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
         {/* Lean into / Watch for */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           {leanInto[sunSignName] && (
-            <div className="bg-[#F0EBF8] rounded-xl p-5">
-              <p className="text-xs tracking-wider uppercase text-[#C4365A] mb-1">Lean into</p>
-              <p className="text-xs text-[#655E78] mb-4">Strengths that grow when used deliberately</p>
+            <div className="bg-paper rounded-xl p-5">
+              <p className="text-xs tracking-wider uppercase text-clay-deep mb-1">Lean into</p>
+              <p className="text-xs text-ink-soft mb-4">Strengths that grow when used deliberately</p>
               <ul className="space-y-3">
                 {leanInto[sunSignName].map((item, i) => {
                   const words = item.split(' ');
@@ -55,9 +55,9 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
                   const rest = words.slice(emphasisEnd).join(' ');
                   return (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="text-[#FF8FA3] mt-0.5 text-sm">{'\u2192'}</span>
-                      <span className="text-[#2D2640]/80 leading-relaxed text-sm">
-                        <span className="text-[#2D2640]">{emphasis}</span>
+                      <span className="text-clay-deep mt-0.5 text-sm">{'\u2192'}</span>
+                      <span className="text-ink/80 leading-relaxed text-sm">
+                        <span className="text-ink">{emphasis}</span>
                         {rest && ` ${rest}`}
                       </span>
                     </li>
@@ -68,9 +68,9 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
           )}
 
           {watchFor[sunSignName] && (
-            <div className="bg-[#F5F3F0] rounded-xl p-5">
+            <div className="bg-paper-soft rounded-xl p-5">
               <p className="text-xs tracking-wider uppercase text-[#5A5E64] mb-1">Watch for</p>
-              <p className="text-xs text-[#655E78] mb-4">Patterns that emerge quietly under strain</p>
+              <p className="text-xs text-ink-soft mb-4">Patterns that emerge quietly under strain</p>
               <ul className="space-y-3">
                 {watchFor[sunSignName].map((item, i) => {
                   const words = item.split(' ');
@@ -79,9 +79,9 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
                   const rest = words.slice(emphasisEnd).join(' ');
                   return (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="text-[#7A746C] mt-0.5 text-sm">&middot;</span>
-                      <span className="text-[#2D2640]/80 leading-relaxed text-sm">
-                        <span className="text-[#2D2640]/80">{emphasis}</span>
+                      <span className="text-ink-muted mt-0.5 text-sm">&middot;</span>
+                      <span className="text-ink/80 leading-relaxed text-sm">
+                        <span className="text-ink/80">{emphasis}</span>
                         {rest && ` ${rest}`}
                       </span>
                     </li>
@@ -95,7 +95,7 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
         {/* One practical reframe */}
         {practicalReframe[sunSignName] && (
           <div className="bg-[#F0EBE3] rounded-xl p-6 md:p-8 mb-6">
-            <p className="text-xs tracking-wider uppercase text-[#655E78] mb-4">One practical reframe</p>
+            <p className="text-xs tracking-wider uppercase text-ink-soft mb-4">One practical reframe</p>
             {(() => {
               const reframeText = practicalReframe[sunSignName];
               const paragraphs = reframeText.split('\n\n').filter(Boolean);
@@ -103,8 +103,8 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
               const supporting = paragraphs.slice(1).join('\n\n');
               return (
                 <>
-                  <p className="font-serif text-lg text-[#2D2640] leading-relaxed mb-4">{mainPoint}</p>
-                  {supporting && <p className="text-[#655E78] text-sm leading-relaxed">{supporting}</p>}
+                  <p className="font-serif text-lg text-ink leading-relaxed mb-4">{mainPoint}</p>
+                  {supporting && <p className="text-ink-soft text-sm leading-relaxed">{supporting}</p>}
                 </>
               );
             })()}
@@ -113,27 +113,27 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
 
         {/* This Week */}
         {practicalAnchors[sunSignName as keyof typeof practicalAnchors] && (
-          <div className="bg-white border border-[#2D2640]/10 rounded-xl p-5 md:p-6">
+          <div className="bg-card border border-ink/10 rounded-xl p-5 md:p-6">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#9CB896] animate-pulse" />
-              <p className="text-xs tracking-wider uppercase text-[#4A6B44]">This Week</p>
+              <span className="w-2 h-2 rounded-full bg-sage animate-pulse" />
+              <p className="text-xs tracking-wider uppercase text-sage-deep">This Week</p>
             </div>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <span className="text-[#9CB896] mt-0.5 flex-shrink-0 font-medium">Try:</span>
-                <p className="text-[#2D2640]/80 text-sm leading-relaxed">
+                <span className="text-sage mt-0.5 flex-shrink-0 font-medium">Try:</span>
+                <p className="text-ink/80 text-sm leading-relaxed">
                   {practicalAnchors[sunSignName as keyof typeof practicalAnchors].tryThis}
                 </p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-[#FF8FA3] mt-0.5 flex-shrink-0 font-medium">Notice:</span>
-                <p className="text-[#2D2640]/80 text-sm leading-relaxed">
+                <span className="text-clay-deep mt-0.5 flex-shrink-0 font-medium">Notice:</span>
+                <p className="text-ink/80 text-sm leading-relaxed">
                   {practicalAnchors[sunSignName as keyof typeof practicalAnchors].notice}
                 </p>
               </div>
-              <div className="pt-3 border-t border-[#2D2640]/5">
-                <p className="text-xs text-[#655E78] mb-2">Micro-experiment (5 min)</p>
-                <p className="text-[#2D2640] text-sm leading-relaxed font-medium">
+              <div className="pt-3 border-t border-ink/5">
+                <p className="text-xs text-ink-soft mb-2">Micro-experiment (5 min)</p>
+                <p className="text-ink text-sm leading-relaxed font-medium">
                   {practicalAnchors[sunSignName as keyof typeof practicalAnchors].microExperiment}
                 </p>
               </div>

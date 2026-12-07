@@ -108,7 +108,7 @@ export function ShareButtons({ title, text, url, onGenerateImage }: ShareButtons
         onClick={() => hasNativeShare ? nativeShare() : copyForPlatform('instagram')}
         className={`flex items-center gap-2 px-4 py-2.5 rounded-full transition-colors text-sm ${
           copiedFor === 'instagram'
-            ? 'bg-[#9CB896]/20 text-[#4A6B44]'
+            ? 'bg-sage/20 text-sage-deep'
             : 'bg-gradient-to-r from-[#833AB4]/10 via-[#E1306C]/10 to-[#F77737]/10 text-[#E1306C] hover:from-[#833AB4]/20 hover:via-[#E1306C]/20 hover:to-[#F77737]/20'
         }`}
         aria-label="Share on Instagram"
@@ -135,7 +135,7 @@ export function ShareButtons({ title, text, url, onGenerateImage }: ShareButtons
         onClick={() => hasNativeShare ? nativeShare() : copyForPlatform('tiktok')}
         className={`flex items-center gap-2 px-4 py-2.5 rounded-full transition-colors text-sm ${
           copiedFor === 'tiktok'
-            ? 'bg-[#9CB896]/20 text-[#4A6B44]'
+            ? 'bg-sage/20 text-sage-deep'
             : 'bg-[#000000]/10 text-[#000000] hover:bg-[#000000]/20'
         }`}
         aria-label="Share on TikTok"
@@ -162,8 +162,8 @@ export function ShareButtons({ title, text, url, onGenerateImage }: ShareButtons
         onClick={copyLink}
         className={`flex items-center gap-2 px-4 py-2.5 rounded-full transition-colors text-sm ${
           copied
-            ? 'bg-[#9CB896]/20 text-[#4A6B44]'
-            : 'bg-[#2D2640]/5 text-[#655E78] hover:bg-[#2D2640]/10'
+            ? 'bg-sage/20 text-sage-deep'
+            : 'bg-ink/5 text-ink-soft hover:bg-ink/10'
         }`}
         aria-label="Copy link"
       >
@@ -188,7 +188,7 @@ export function ShareButtons({ title, text, url, onGenerateImage }: ShareButtons
       {onGenerateImage && (
         <button
           onClick={onGenerateImage}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FF8FA3]/10 text-[#C4365A] hover:bg-[#FF8FA3]/20 transition-colors text-sm"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-clay/10 text-clay-deep hover:bg-clay/20 transition-colors text-sm"
           aria-label="Download image"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -202,7 +202,7 @@ export function ShareButtons({ title, text, url, onGenerateImage }: ShareButtons
       {hasNativeShare && (
         <button
           onClick={nativeShare}
-          className="sm:hidden flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#2D2640] text-[#F0EBF8] hover:bg-[#1E1835] transition-colors text-sm"
+          className="sm:hidden flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-paper hover:bg-night-soft transition-colors text-sm"
           aria-label="Share"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

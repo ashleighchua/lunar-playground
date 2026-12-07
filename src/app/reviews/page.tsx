@@ -38,7 +38,7 @@ const reviewJsonLd = {
 
 export default function ReviewsPage() {
   return (
-    <div className="min-h-screen bg-[#F0EBF8]">
+    <div className="min-h-screen bg-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }}
@@ -48,13 +48,13 @@ export default function ReviewsPage() {
       {/* Hero */}
       <section className="container-editorial pt-8 pb-12 md:pt-12 md:pb-16">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="inline-block px-4 py-1.5 bg-[#FF8FA3]/15 text-[#C4365A] text-xs tracking-wider uppercase rounded-full mb-4">
+          <span className="inline-block px-4 py-1.5 bg-clay/15 text-clay-deep text-xs tracking-wider uppercase rounded-full mb-4">
             Verified Reviews
           </span>
-          <h1 className="font-serif text-4xl md:text-5xl text-[#2D2640] mb-4">
+          <h1 className="font-serif text-4xl md:text-5xl text-ink mb-4">
             What our clients say
           </h1>
-          <p className="text-[#655E78] leading-relaxed">
+          <p className="text-ink-soft leading-relaxed">
             Real feedback from real readings. All reviews are from verified Fiverr clients.
           </p>
         </div>
@@ -62,7 +62,7 @@ export default function ReviewsPage() {
 
       {/* Divider */}
       <div className="container-editorial">
-        <div className="h-px bg-[#2D2640]/10" />
+        <div className="h-px bg-ink/10" />
       </div>
 
       {/* Reviews Grid */}
@@ -71,17 +71,17 @@ export default function ReviewsPage() {
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="bg-white rounded-xl border border-[#2D2640]/5 p-6 hover:shadow-lg transition-all"
+              className="bg-card rounded-xl border border-ink/5 p-6 hover:shadow-lg transition-all"
             >
               <div className="flex gap-1 mb-4">
                 {[...Array(review.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-[#FF8FA3] text-[#FF8FA3]" />
+                  <Star key={i} className="w-4 h-4 fill-clay text-clay-deep" />
                 ))}
               </div>
-              <p className="text-[#2D2640] leading-relaxed mb-4">
+              <p className="text-ink leading-relaxed mb-4">
                 &ldquo;{review.text}&rdquo;
               </p>
-              <p className="text-xs text-[#655E78]">
+              <p className="text-xs text-ink-soft">
                 {review.handle} · Verified {review.source} client
               </p>
             </div>
@@ -91,21 +91,21 @@ export default function ReviewsPage() {
 
       {/* Divider */}
       <div className="container-editorial">
-        <div className="h-px bg-[#2D2640]/10" />
+        <div className="h-px bg-ink/10" />
       </div>
 
       {/* CTA */}
       <section className="container-editorial py-16 md:py-24">
-        <div className="bg-[#2D2640] rounded-2xl p-8 md:p-12 text-center max-w-3xl mx-auto">
-          <h2 className="font-serif text-2xl md:text-3xl text-[#F0EBF8] mb-4">
+        <div className="bg-ink rounded-2xl p-8 md:p-12 text-center max-w-3xl mx-auto">
+          <h2 className="font-serif text-2xl md:text-3xl text-paper mb-4">
             Ready for your reading?
           </h2>
-          <p className="text-[#F0EBF8]/60 mb-8 max-w-md mx-auto">
+          <p className="text-paper/60 mb-8 max-w-md mx-auto">
             Get a personalized astrocartography or natal chart reading and discover insights about yourself.
           </p>
           <Link
             href="/shop"
-            className="inline-block px-8 py-3.5 bg-[#FF8FA3] text-[#2D2640] font-medium rounded-lg hover:bg-[#C49A3F] transition-colors"
+            className="inline-block px-8 py-3.5 bg-clay-deep text-ink font-medium rounded-lg hover:bg-[#C49A3F] transition-colors"
           >
             View readings
           </Link>

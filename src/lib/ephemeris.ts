@@ -12,18 +12,18 @@ import {
 } from './houses';
 
 const zodiacSigns = [
-  { name: 'Aries', symbol: '♈', element: 'Fire', quality: 'Cardinal' },
-  { name: 'Taurus', symbol: '♉', element: 'Earth', quality: 'Fixed' },
-  { name: 'Gemini', symbol: '♊', element: 'Air', quality: 'Mutable' },
-  { name: 'Cancer', symbol: '♋', element: 'Water', quality: 'Cardinal' },
-  { name: 'Leo', symbol: '♌', element: 'Fire', quality: 'Fixed' },
-  { name: 'Virgo', symbol: '♍', element: 'Earth', quality: 'Mutable' },
-  { name: 'Libra', symbol: '♎', element: 'Air', quality: 'Cardinal' },
-  { name: 'Scorpio', symbol: '♏', element: 'Water', quality: 'Fixed' },
-  { name: 'Sagittarius', symbol: '♐', element: 'Fire', quality: 'Mutable' },
-  { name: 'Capricorn', symbol: '♑', element: 'Earth', quality: 'Cardinal' },
-  { name: 'Aquarius', symbol: '♒', element: 'Air', quality: 'Fixed' },
-  { name: 'Pisces', symbol: '♓', element: 'Water', quality: 'Mutable' },
+  { name: 'Aries', symbol: '♈︎', element: 'Fire', quality: 'Cardinal' },
+  { name: 'Taurus', symbol: '♉︎', element: 'Earth', quality: 'Fixed' },
+  { name: 'Gemini', symbol: '♊︎', element: 'Air', quality: 'Mutable' },
+  { name: 'Cancer', symbol: '♋︎', element: 'Water', quality: 'Cardinal' },
+  { name: 'Leo', symbol: '♌︎', element: 'Fire', quality: 'Fixed' },
+  { name: 'Virgo', symbol: '♍︎', element: 'Earth', quality: 'Mutable' },
+  { name: 'Libra', symbol: '♎︎', element: 'Air', quality: 'Cardinal' },
+  { name: 'Scorpio', symbol: '♏︎', element: 'Water', quality: 'Fixed' },
+  { name: 'Sagittarius', symbol: '♐︎', element: 'Fire', quality: 'Mutable' },
+  { name: 'Capricorn', symbol: '♑︎', element: 'Earth', quality: 'Cardinal' },
+  { name: 'Aquarius', symbol: '♒︎', element: 'Air', quality: 'Fixed' },
+  { name: 'Pisces', symbol: '♓︎', element: 'Water', quality: 'Mutable' },
 ];
 
 // Context-specific descriptions for each sign placement

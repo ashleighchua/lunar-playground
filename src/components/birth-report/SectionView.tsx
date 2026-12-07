@@ -64,12 +64,12 @@ export function SectionView({
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={onBack}
-            className="text-sm text-[#655E78] hover:text-[#2D2640] transition-colors flex items-center gap-2"
+            className="text-sm text-ink-soft hover:text-ink transition-colors flex items-center gap-2"
           >
             <span>&larr;</span> Back to your chart
           </button>
           {birthdate && (
-            <p className="text-xs text-[#655E78]">
+            <p className="text-xs text-ink-soft">
               {formatBirthInfo(birthdate, birthtime, birthplace)}
             </p>
           )}
@@ -139,12 +139,12 @@ export function SectionView({
         </div>
 
         {/* Post-section CTA */}
-        <div className="bg-gradient-to-br from-[#2D2640] to-[#3D3D3D] rounded-2xl p-6 md:p-8 text-center mb-8">
-          <p className="text-[#F0EBF8]/60 text-xs uppercase tracking-wider mb-2">Go deeper</p>
-          <h3 className="font-serif text-xl text-[#F0EBF8] mb-3">
+        <div className="bg-gradient-to-br from-ink to-[#3D3D3D] rounded-2xl p-6 md:p-8 text-center mb-8">
+          <p className="text-paper/60 text-xs uppercase tracking-wider mb-2">Go deeper</p>
+          <h3 className="font-serif text-xl text-paper mb-3">
             Unlock all 9 sections of your natal chart
           </h3>
-          <p className="text-[#F0EBF8]/70 text-sm mb-5 max-w-md mx-auto">
+          <p className="text-paper/70 text-sm mb-5 max-w-md mx-auto">
             Get your decision-making style, emotional patterns, relationship blueprint, and more in a comprehensive personalized reading.
           </p>
           <div className="max-w-xs mx-auto">
@@ -156,7 +156,7 @@ export function SectionView({
         <div className="text-center">
           <button
             onClick={onBack}
-            className="text-sm text-[#655E78] hover:text-[#2D2640] transition-colors"
+            className="text-sm text-ink-soft hover:text-ink transition-colors"
           >
             Explore another section &rarr;
           </button>

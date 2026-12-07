@@ -154,7 +154,7 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       <div>
-        <label htmlFor="client" className="block text-sm text-[#655E78] mb-2">
+        <label htmlFor="client" className="block text-sm text-ink-soft mb-2">
           What name should we use for you?
         </label>
         <input
@@ -164,13 +164,13 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
           value={client}
           onChange={(e) => setClient(e.target.value)}
           placeholder="Your name"
-          className="w-full px-4 py-3 border border-[#2D2640]/10 rounded-lg bg-transparent focus:outline-none focus:border-[#2D2640]/30 transition-colors text-[#2D2640] placeholder:text-[#655E78]"
+          className="w-full px-4 py-3 border border-ink/10 rounded-lg bg-transparent focus:outline-none focus:border-ink/30 transition-colors text-ink placeholder:text-ink-soft"
         />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label htmlFor="birthdate" className="block text-sm text-[#655E78] mb-2">
+          <label htmlFor="birthdate" className="block text-sm text-ink-soft mb-2">
             Date of birth
           </label>
           <input
@@ -182,14 +182,14 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
               setBirthdate(e.target.value);
               setDateError(null);
             }}
-            className={`w-full px-4 py-3 border rounded-lg bg-transparent focus:outline-none transition-colors text-[#2D2640] ${
-              dateError ? 'border-red-400' : 'border-[#2D2640]/10 focus:border-[#2D2640]/30'
+            className={`w-full px-4 py-3 border rounded-lg bg-transparent focus:outline-none transition-colors text-ink ${
+              dateError ? 'border-red-400' : 'border-ink/10 focus:border-ink/30'
             }`}
           />
           {dateError && <p className="mt-2 text-sm text-red-500">{dateError}</p>}
         </div>
         <div>
-          <label htmlFor="birthtime" className="block text-sm text-[#655E78] mb-2">
+          <label htmlFor="birthtime" className="block text-sm text-ink-soft mb-2">
             Time of birth
           </label>
           <input
@@ -198,20 +198,20 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
             required
             value={birthtime}
             onChange={(e) => setBirthtime(e.target.value)}
-            className="w-full px-4 py-3 border border-[#2D2640]/10 rounded-lg bg-transparent focus:outline-none focus:border-[#2D2640]/30 transition-colors text-[#2D2640]"
+            className="w-full px-4 py-3 border border-ink/10 rounded-lg bg-transparent focus:outline-none focus:border-ink/30 transition-colors text-ink"
           />
-          <p className="mt-2 text-xs text-[#655E78]">Check your birth certificate. We need this to get your houses right.</p>
+          <p className="mt-2 text-xs text-ink-soft">Check your birth certificate. We need this to get your houses right.</p>
         </div>
       </div>
 
       <div>
-        <label className="block text-sm text-[#655E78] mb-2">Place of birth</label>
+        <label className="block text-sm text-ink-soft mb-2">Place of birth</label>
         <CitySelect value={selectedCity?.label || ''} onChange={setSelectedCity} placeholder="Search for a city..." />
       </div>
 
       {!isNatalOnly && (
         <div>
-          <label className="block text-sm text-[#655E78] mb-2">What do you want this reading to focus on? (up to {MAX_THEMES})</label>
+          <label className="block text-sm text-ink-soft mb-2">What do you want this reading to focus on? (up to {MAX_THEMES})</label>
           <div className="flex flex-wrap gap-2">
             {THEME_OPTIONS.map((theme) => (
               <button
@@ -220,8 +220,8 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
                 onClick={() => toggleTheme(theme)}
                 className={`px-4 py-2 rounded-full text-sm border transition-colors ${
                   themes.includes(theme)
-                    ? 'bg-[#2D2640] text-[#F0EBF8] border-[#2D2640]'
-                    : 'border-[#2D2640]/15 text-[#655E78] hover:border-[#2D2640]/30'
+                    ? 'bg-ink text-paper border-ink'
+                    : 'border-ink/15 text-ink-soft hover:border-ink/30'
                 }`}
               >
                 {THEME_LABELS[theme]}
@@ -232,8 +232,8 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
       )}
 
       <div>
-        <label className="block text-sm text-[#655E78] mb-2">
-          What&apos;s bringing you to this? <span className="text-[#655E78]">(optional, up to {MAX_MOTIVATIONS})</span>
+        <label className="block text-sm text-ink-soft mb-2">
+          What&apos;s bringing you to this? <span className="text-ink-soft">(optional, up to {MAX_MOTIVATIONS})</span>
         </label>
         <div className="flex flex-wrap gap-2">
           {isNatalOnly
@@ -244,8 +244,8 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
                   onClick={() => toggleNatalMotivation(motivation)}
                   className={`px-4 py-2 rounded-full text-sm border transition-colors ${
                     natalMotivations.includes(motivation)
-                      ? 'bg-[#2D2640] text-[#F0EBF8] border-[#2D2640]'
-                      : 'border-[#2D2640]/15 text-[#655E78] hover:border-[#2D2640]/30'
+                      ? 'bg-ink text-paper border-ink'
+                      : 'border-ink/15 text-ink-soft hover:border-ink/30'
                   }`}
                 >
                   {capitalize(NATAL_MOTIVATION_LABELS[motivation])}
@@ -258,8 +258,8 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
                   onClick={() => toggleMotivation(motivation)}
                   className={`px-4 py-2 rounded-full text-sm border transition-colors ${
                     motivations.includes(motivation)
-                      ? 'bg-[#2D2640] text-[#F0EBF8] border-[#2D2640]'
-                      : 'border-[#2D2640]/15 text-[#655E78] hover:border-[#2D2640]/30'
+                      ? 'bg-ink text-paper border-ink'
+                      : 'border-ink/15 text-ink-soft hover:border-ink/30'
                   }`}
                 >
                   {capitalize(MOTIVATION_LABELS[motivation])}
@@ -270,12 +270,12 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
 
       {!isNatalOnly && (
         <div>
-          <label className="flex items-center gap-2 text-sm text-[#655E78] mb-3">
+          <label className="flex items-center gap-2 text-sm text-ink-soft mb-3">
             <input type="checkbox" checked={knowsCities} onChange={(e) => setKnowsCities(e.target.checked)} className="rounded" />
             I already have specific cities in mind
           </label>
           {!knowsCities && (
-            <p className="text-xs text-[#655E78]">
+            <p className="text-xs text-ink-soft">
               Leave this off and we&apos;ll rank the best-matching cities for you based on what you picked above.
             </p>
           )}
@@ -290,7 +290,7 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
                     <button
                       type="button"
                       onClick={() => removeDestinationCity(i)}
-                      className="px-3 py-3 text-[#655E78] hover:text-[#2D2640]"
+                      className="px-3 py-3 text-ink-soft hover:text-ink"
                       aria-label="Remove city"
                     >
                       &times;
@@ -299,7 +299,7 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
                 </div>
               ))}
               {destinationCities.length < MAX_DESTINATION_CITIES && (
-                <button type="button" onClick={addDestinationCity} className="text-sm text-[#2D2640] underline">
+                <button type="button" onClick={addDestinationCity} className="text-sm text-ink underline">
                   + Add another city
                 </button>
               )}
@@ -313,7 +313,7 @@ export function OrderIntakeForm({ sessionId, reportTier }: OrderIntakeFormProps)
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full px-8 py-4 rounded-lg bg-[#2D2640] text-[#F0EBF8] text-sm tracking-wide hover:bg-[#1E1835] transition-colors disabled:opacity-50"
+        className="w-full px-8 py-4 rounded-lg bg-ink text-paper text-sm tracking-wide hover:bg-night-soft transition-colors disabled:opacity-50"
       >
         {isSubmitting ? 'Submitting...' : 'Start my reading'}
       </button>

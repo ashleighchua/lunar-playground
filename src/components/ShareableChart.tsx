@@ -11,24 +11,24 @@ interface ShareableChartProps {
 }
 
 const zodiacSymbols: Record<string, string> = {
-  Aries: '♈',
-  Taurus: '♉',
-  Gemini: '♊',
-  Cancer: '♋',
-  Leo: '♌',
-  Virgo: '♍',
-  Libra: '♎',
-  Scorpio: '♏',
-  Sagittarius: '♐',
-  Capricorn: '♑',
-  Aquarius: '♒',
-  Pisces: '♓',
+  Aries: '♈︎',
+  Taurus: '♉︎',
+  Gemini: '♊︎',
+  Cancer: '♋︎',
+  Leo: '♌︎',
+  Virgo: '♍︎',
+  Libra: '♎︎',
+  Scorpio: '♏︎',
+  Sagittarius: '♐︎',
+  Capricorn: '♑︎',
+  Aquarius: '♒︎',
+  Pisces: '♓︎',
 };
 
 const elementColors: Record<string, { bg: string; accent: string }> = {
-  Fire: { bg: '#FEF3E8', accent: '#FF8FA3' },    // Aries, Leo, Sagittarius
-  Earth: { bg: '#F0EBE3', accent: '#7A746C' },   // Taurus, Virgo, Capricorn
-  Air: { bg: '#F5F8FA', accent: '#6B8DAB' },     // Gemini, Libra, Aquarius
+  Fire: { bg: '#FEF3E8', accent: '#C7765A' },    // Aries, Leo, Sagittarius
+  Earth: { bg: '#F0EBE3', accent: '#6A6C78' },   // Taurus, Virgo, Capricorn
+  Air: { bg: '#F5F8FA', accent: '#4A5D6E' },     // Gemini, Libra, Aquarius
   Water: { bg: '#EEF3F7', accent: '#5B7B9A' },   // Cancer, Scorpio, Pisces
 };
 
@@ -114,17 +114,17 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div className="relative bg-card rounded-2xl p-6 max-w-lg w-full shadow-2xl max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-[#655E78] hover:text-[#2D2640] transition-colors z-10"
+          className="absolute top-4 right-4 text-ink-soft hover:text-ink transition-colors z-10"
           aria-label="Close"
         >
           ✕
         </button>
 
-        <h3 className="font-serif text-xl text-[#2D2640] mb-4 text-center">Share your chart</h3>
-        <p className="text-sm text-[#655E78] text-center mb-6">Download or share your birth chart summary</p>
+        <h3 className="font-serif text-xl text-ink mb-4 text-center">Share your chart</h3>
+        <p className="text-sm text-ink-soft text-center mb-6">Download or share your birth chart summary</p>
 
         {/* The shareable card */}
         <div
@@ -138,7 +138,7 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
               <p className="text-xs tracking-[0.2em] uppercase mb-2" style={{ color: colors.accent }}>
                 My Birth Chart
               </p>
-              <h2 className="font-serif text-2xl text-[#2D2640]">
+              <h2 className="font-serif text-2xl text-ink">
                 The Big Three
               </h2>
             </div>
@@ -146,7 +146,7 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
             {/* The three signs */}
             <div className="space-y-4">
               {/* Sun */}
-              <div className="flex items-center gap-4 bg-white/60 rounded-xl p-4">
+              <div className="flex items-center gap-4 bg-card/60 rounded-xl p-4">
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center text-2xl"
                   style={{ backgroundColor: `${colors.accent}20` }}
@@ -154,8 +154,8 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
                   {zodiacSymbols[sunSign]}
                 </div>
                 <div>
-                  <p className="text-xs tracking-wider uppercase text-[#655E78]">Sun</p>
-                  <p className="font-serif text-lg text-[#2D2640]">{sunSign}</p>
+                  <p className="text-xs tracking-wider uppercase text-ink-soft">Sun</p>
+                  <p className="font-serif text-lg text-ink">{sunSign}</p>
                 </div>
                 <div className="ml-auto">
                   <span className="text-2xl">☀️</span>
@@ -163,7 +163,7 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
               </div>
 
               {/* Moon */}
-              <div className="flex items-center gap-4 bg-white/60 rounded-xl p-4">
+              <div className="flex items-center gap-4 bg-card/60 rounded-xl p-4">
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center text-2xl"
                   style={{ backgroundColor: `${colors.accent}20` }}
@@ -171,8 +171,8 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
                   {zodiacSymbols[moonSign]}
                 </div>
                 <div>
-                  <p className="text-xs tracking-wider uppercase text-[#655E78]">Moon</p>
-                  <p className="font-serif text-lg text-[#2D2640]">{moonSign}</p>
+                  <p className="text-xs tracking-wider uppercase text-ink-soft">Moon</p>
+                  <p className="font-serif text-lg text-ink">{moonSign}</p>
                 </div>
                 <div className="ml-auto">
                   <span className="text-2xl">🌙</span>
@@ -180,7 +180,7 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
               </div>
 
               {/* Rising */}
-              <div className="flex items-center gap-4 bg-white/60 rounded-xl p-4">
+              <div className="flex items-center gap-4 bg-card/60 rounded-xl p-4">
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center text-2xl"
                   style={{ backgroundColor: `${colors.accent}20` }}
@@ -188,8 +188,8 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
                   {zodiacSymbols[risingSign]}
                 </div>
                 <div>
-                  <p className="text-xs tracking-wider uppercase text-[#655E78]">Rising</p>
-                  <p className="font-serif text-lg text-[#2D2640]">{risingSign}</p>
+                  <p className="text-xs tracking-wider uppercase text-ink-soft">Rising</p>
+                  <p className="font-serif text-lg text-ink">{risingSign}</p>
                 </div>
                 <div className="ml-auto">
                   <span className="text-2xl">⬆️</span>
@@ -198,8 +198,8 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
             </div>
 
             {/* Footer */}
-            <div className="mt-8 pt-4 border-t border-[#2D2640]/10 text-center">
-              <p className="text-xs text-[#655E78]">
+            <div className="mt-8 pt-4 border-t border-ink/10 text-center">
+              <p className="text-xs text-ink-soft">
                 Get your birth chart at
               </p>
               <p className="text-sm font-medium" style={{ color: colors.accent }}>
@@ -214,7 +214,7 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
           <button
             onClick={downloadImage}
             disabled={downloading}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#2D2640] text-[#F0EBF8] hover:bg-[#1E1835] transition-colors text-sm disabled:opacity-50"
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-ink text-paper hover:bg-night-soft transition-colors text-sm disabled:opacity-50"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -225,7 +225,7 @@ export function ShareableChart({ sunSign, moonSign, risingSign, birthDate, onClo
             <button
               onClick={shareImage}
               disabled={downloading}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#FF8FA3]/10 text-[#C4365A] hover:bg-[#FF8FA3]/20 transition-colors text-sm disabled:opacity-50"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-clay/10 text-clay-deep hover:bg-clay/20 transition-colors text-sm disabled:opacity-50"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
