@@ -358,7 +358,9 @@ export function scoreCitiesForTheme(
   cities: CityData[],
   allLines: AstroLine[],
   themeWeights: ThemeWeight[],
-  limit: number = 5
+  limit: number = 5,
+  /** Spread the picks out geographically (pickSpreadCities). Off by default so existing callers keep plain top-N. */
+  spread?: SpreadOptions | true
 ): ScoredCity[] {
   const scored: ScoredCity[] = [];
 
@@ -371,7 +373,62 @@ export function scoreCitiesForTheme(
   }
 
   scored.sort((a, b) => b.totalScore - a.totalScore);
+  if (spread) return pickSpreadCities(scored, limit, spread === true ? {} : spread);
   return scored.slice(0, limit);
+}
+
+/** Great-circle distance in km between two cities. */
+export function kmBetween(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
+  const R = 6371;
+  const dLat = (b.lat - a.lat) * DEG_TO_RAD;
+  const dLon = (b.lon - a.lon) * DEG_TO_RAD;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * DEG_TO_RAD) * Math.cos(b.lat * DEG_TO_RAD) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+export interface SpreadOptions {
+  /** Minimum distance between picks, in km. */
+  minKm?: number;
+  /** A pick must score at least this fraction of the top city's score to count as good enough to spread to. */
+  minScoreRatio?: number;
+  /** When too few cities clear the bar, fill the gap keeping at least this far apart before falling back to plain score. */
+  fallbackMinKm?: number;
+}
+
+/**
+ * Picks `limit` cities from a best-first list while keeping them apart, so a
+ * report doesn't hand someone three neighbours on the same stretch of one
+ * line. Found on a real chart: plain top-3 for career was Manchester,
+ * Birmingham and Edinburgh, 113 km apart.
+ *
+ * Greedy in score order: take a city only if it is at least `minKm` from
+ * every city already taken and scores at least `minScoreRatio` of the best.
+ * If that leaves gaps (a chart whose good lines only cross one region), fill
+ * with the best remaining cities above the floor that are `fallbackMinKm`
+ * apart, then by score alone,
+ * so the customer always gets their full count and never a weak city picked
+ * just for being far away.
+ */
+export function pickSpreadCities(ranked: ScoredCity[], limit: number, opts: SpreadOptions = {}): ScoredCity[] {
+  const { minKm = 1000, minScoreRatio = 0.4, fallbackMinKm = 500 } = opts;
+  if (ranked.length === 0) return [];
+  const floor = ranked[0].totalScore * minScoreRatio;
+  const picked: ScoredCity[] = [];
+  const farFromPicked = (c: ScoredCity, km: number) => picked.every((p) => kmBetween(p, c) >= km);
+
+  for (const c of ranked) {
+    if (picked.length >= limit) break;
+    if (c.totalScore >= floor && farFromPicked(c, minKm)) picked.push(c);
+  }
+  for (const c of ranked) {
+    if (picked.length >= limit) break;
+    if (!picked.includes(c) && c.totalScore >= floor && farFromPicked(c, fallbackMinKm)) picked.push(c);
+  }
+  for (const c of ranked) {
+    if (picked.length >= limit) break;
+    if (!picked.includes(c)) picked.push(c);
+  }
+  return picked.sort((a, b) => b.totalScore - a.totalScore);
 }
 
 /**
@@ -384,8 +441,9 @@ export function scoreCitiesForCombinedThemes(
   cities: CityData[],
   allLines: AstroLine[],
   themeWeightSets: ThemeWeight[][],
-  limit: number = 5
+  limit: number = 5,
+  spread?: SpreadOptions | true
 ): ScoredCity[] {
   const combinedWeights = themeWeightSets.flat();
-  return scoreCitiesForTheme(cities, allLines, combinedWeights, limit);
+  return scoreCitiesForTheme(cities, allLines, combinedWeights, limit, spread);
 }
