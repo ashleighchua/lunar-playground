@@ -27,9 +27,9 @@ import {
 
 // Moon sign symbols for display
 const moonSignSymbols: Record<string, string> = {
-  Aries: '♈', Taurus: '♉', Gemini: '♊', Cancer: '♋',
-  Leo: '♌', Virgo: '♍', Libra: '♎', Scorpio: '♏',
-  Sagittarius: '♐', Capricorn: '♑', Aquarius: '♒', Pisces: '♓',
+  Aries: '♈︎', Taurus: '♉︎', Gemini: '♊︎', Cancer: '♋︎',
+  Leo: '♌︎', Virgo: '♍︎', Libra: '♎︎', Scorpio: '♏︎',
+  Sagittarius: '♐︎', Capricorn: '♑︎', Aquarius: '♒︎', Pisces: '♓︎',
 };
 
 // Legacy data for week view (keeping element/activities for that context)
@@ -48,7 +48,7 @@ const moonSignTransits: Record<string, {
   Aries: {
     element: 'Fire',
     quality: 'Cardinal',
-    symbol: '♈',
+    symbol: '♈︎',
     energy: 'The moon in Aries brings a surge of initiative and directness. Emotions run hot and fast, wanting immediate expression rather than patient processing. This is action-oriented energy that pushes you to start things, speak up, and move forward.',
     emotionalTone: 'Impatient, bold, honest. You may feel more easily frustrated but also more courageous. Quick reactions, quick recovery. The need for independence feels stronger.',
     bestFor: [
@@ -85,7 +85,7 @@ const moonSignTransits: Record<string, {
   Taurus: {
     element: 'Earth',
     quality: 'Fixed',
-    symbol: '♉',
+    symbol: '♉︎',
     energy: 'The moon in Taurus slows everything down in the best way. This is grounding, stabilising energy that asks you to pause and appreciate what you have. Comfort matters. Beauty matters. Taking your time matters.',
     emotionalTone: 'Calm, steady, perhaps stubborn. You may feel more resistant to change but also more content with simplicity. Sensory experiences hit differently. Patience comes easier.',
     bestFor: [
@@ -122,7 +122,7 @@ const moonSignTransits: Record<string, {
   Gemini: {
     element: 'Air',
     quality: 'Mutable',
-    symbol: '♊',
+    symbol: '♊︎',
     energy: 'The moon in Gemini quickens the mind. Ideas flow, conversations spark, and curiosity pulls you in multiple directions. This is mentally active energy that wants to learn, connect, and communicate.',
     emotionalTone: 'Curious, scattered, sociable. Feelings might be processed through talking or writing rather than sitting with them. You may feel restless if under-stimulated. Mood shifts quickly.',
     bestFor: [
@@ -159,7 +159,7 @@ const moonSignTransits: Record<string, {
   Cancer: {
     element: 'Water',
     quality: 'Cardinal',
-    symbol: '♋',
+    symbol: '♋︎',
     energy: 'The moon is at home in Cancer, amplifying emotional sensitivity and the need for security. This is nurturing energy that pulls you toward home, family, and whatever makes you feel safe. Feelings run deep.',
     emotionalTone: 'Sensitive, nurturing, possibly moody. You may feel things more intensely and need more comfort than usual. The past might surface. Intuition strengthens.',
     bestFor: [
@@ -196,7 +196,7 @@ const moonSignTransits: Record<string, {
   Leo: {
     element: 'Fire',
     quality: 'Fixed',
-    symbol: '♌',
+    symbol: '♌︎',
     energy: 'The moon in Leo wants to shine. This is warm, generous, expressive energy that craves recognition and creative outlet. Drama can amplify, but so does joy. The heart leads.',
     emotionalTone: 'Warm, proud, dramatic. You may need more attention and appreciation than usual. Generosity flows easily. Creative urges strengthen. Taking things personally is more likely.',
     bestFor: [
@@ -233,7 +233,7 @@ const moonSignTransits: Record<string, {
   Virgo: {
     element: 'Earth',
     quality: 'Mutable',
-    symbol: '♍',
+    symbol: '♍︎',
     energy: 'The moon in Virgo brings attention to detail and the desire to be useful. This is analytical, service-oriented energy that finds satisfaction in improvement and practical help. Order feels good.',
     emotionalTone: 'Analytical, helpful, possibly anxious. You may feel more critical of yourself and others. The urge to fix, organise, or improve strengthens. Perfectionism can spike.',
     bestFor: [
@@ -270,7 +270,7 @@ const moonSignTransits: Record<string, {
   Libra: {
     element: 'Air',
     quality: 'Cardinal',
-    symbol: '♎',
+    symbol: '♎︎',
     energy: 'The moon in Libra craves harmony and connection. This is diplomatic, relationship-focused energy that seeks balance and beauty. Partnerships matter more. Conflict feels more distressing.',
     emotionalTone: 'Harmonious, indecisive, relationship-oriented. You may find it harder to know what you want independent of others. The desire for peace and fairness intensifies. Aesthetics affect mood.',
     bestFor: [
@@ -307,7 +307,7 @@ const moonSignTransits: Record<string, {
   Scorpio: {
     element: 'Water',
     quality: 'Fixed',
-    symbol: '♏',
+    symbol: '♏︎',
     energy: 'The moon in Scorpio intensifies everything. This is deep, transformative energy that pulls you toward truth, intimacy, and what lies beneath the surface. Nothing feels casual. Emotions have weight.',
     emotionalTone: 'Intense, perceptive, possibly suspicious. You may feel things more deeply and want to understand what is really going on. Privacy needs increase. Superficiality becomes intolerable.',
     bestFor: [
@@ -344,7 +344,7 @@ const moonSignTransits: Record<string, {
   Sagittarius: {
     element: 'Fire',
     quality: 'Mutable',
-    symbol: '♐',
+    symbol: '♐︎',
     energy: 'The moon in Sagittarius expands the emotional horizon. This is optimistic, adventure-seeking energy that wants meaning, freedom, and new experiences. Restlessness can set in if you feel confined.',
     emotionalTone: 'Optimistic, restless, philosophical. You may feel the urge to escape routine or seek bigger meaning. Honesty feels more important than diplomacy. The future calls louder than the present.',
     bestFor: [
@@ -381,7 +381,7 @@ const moonSignTransits: Record<string, {
   Capricorn: {
     element: 'Earth',
     quality: 'Cardinal',
-    symbol: '♑',
+    symbol: '♑︎',
     energy: 'The moon in Capricorn brings a serious, goal-oriented tone. This is disciplined, ambitious energy focused on achievement and responsibility. Emotions may feel restrained, but determination strengthens.',
     emotionalTone: 'Reserved, ambitious, responsible. You may feel more focused on duties and long-term goals. Emotional expression can feel harder. The need to be productive intensifies.',
     bestFor: [
@@ -418,7 +418,7 @@ const moonSignTransits: Record<string, {
   Aquarius: {
     element: 'Air',
     quality: 'Fixed',
-    symbol: '♒',
+    symbol: '♒︎',
     energy: 'The moon in Aquarius creates emotional distance that can be either liberating or detaching. This is unconventional, humanitarian energy that values independence and thinks about the bigger picture.',
     emotionalTone: 'Detached, independent, idealistic. You may feel more comfortable observing emotions than being swept up in them. The need for space increases. Conventional expectations feel constraining.',
     bestFor: [
@@ -455,7 +455,7 @@ const moonSignTransits: Record<string, {
   Pisces: {
     element: 'Water',
     quality: 'Mutable',
-    symbol: '♓',
+    symbol: '♓︎',
     energy: 'The moon in Pisces dissolves boundaries. This is dreamy, intuitive, deeply empathic energy that connects you to the collective unconscious. Sensitivity heightens. The veil between worlds thins.',
     emotionalTone: 'Sensitive, intuitive, possibly escapist. You may absorb others emotions more easily. Dreams may be vivid. The desire to transcend ordinary reality strengthens.',
     bestFor: [
@@ -546,7 +546,7 @@ export default function TransitPage() {
   const tomorrowTransitData = moonSignTransits[tomorrowMoonSign];
 
   return (
-    <div className="min-h-screen bg-[#F0EBF8] flex flex-col">
+    <div className="min-h-screen bg-paper flex flex-col">
       <Navigation currentPage="transit" />
 
       <main className="flex-1 flex flex-col">
@@ -557,8 +557,8 @@ export default function TransitPage() {
               onClick={() => setActiveTab('today')}
               className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 activeTab === 'today'
-                  ? 'bg-[#2D2640] text-white'
-                  : 'bg-transparent border border-[#2D2640]/20 text-[#2D2640] hover:border-[#2D2640]/40'
+                  ? 'bg-ink text-white'
+                  : 'bg-transparent border border-ink/20 text-ink hover:border-ink/40'
               }`}
             >
               Today
@@ -567,8 +567,8 @@ export default function TransitPage() {
               onClick={() => setActiveTab('week')}
               className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 activeTab === 'week'
-                  ? 'bg-[#2D2640] text-white'
-                  : 'bg-transparent border border-[#2D2640]/20 text-[#2D2640] hover:border-[#2D2640]/40'
+                  ? 'bg-ink text-white'
+                  : 'bg-transparent border border-ink/20 text-ink hover:border-ink/40'
               }`}
             >
               This Week
@@ -578,7 +578,7 @@ export default function TransitPage() {
 
         {/* Divider */}
         <div className="container-editorial">
-          <div className="h-px bg-[#2D2640]/10" />
+          <div className="h-px bg-ink/10" />
         </div>
 
         {activeTab === 'today' && (
@@ -586,7 +586,7 @@ export default function TransitPage() {
             {/* Hero - Moon Phase Centered */}
             <section className="container-editorial pt-6 pb-6 md:pt-8 md:pb-8">
               <div className="text-center">
-                <p className="text-sm text-[#655E78] tracking-wide mb-4">
+                <p className="text-sm text-ink-soft tracking-wide mb-4">
                   {today.toLocaleDateString('en-GB', {
                     weekday: 'long',
                     day: 'numeric',
@@ -599,10 +599,10 @@ export default function TransitPage() {
                     {moonPhase.emoji}
                   </span>
                 </div>
-                <h1 className="font-serif text-3xl md:text-4xl text-[#2D2640] mb-2">
+                <h1 className="font-serif text-3xl md:text-4xl text-ink mb-2">
                   {getMoonPhaseFelt(moonPhase.name).name}
                 </h1>
-                <p className="text-[#655E78] leading-relaxed max-w-lg mx-auto">
+                <p className="text-ink-soft leading-relaxed max-w-lg mx-auto">
                   {getMoonPhaseFelt(moonPhase.name).feeling}
                 </p>
               </div>
@@ -610,46 +610,46 @@ export default function TransitPage() {
 
             {/* Divider */}
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* How Today Feels */}
             <section className="container-editorial py-6">
               <div className="flex items-center gap-3 mb-4">
-                <span className="text-2xl text-[#655E78]">{moonSignSymbols[currentMoonSign]}</span>
-                <h2 className="font-serif text-xl text-[#2D2640]">Moon in {currentMoonSign}</h2>
+                <span className="text-2xl text-ink-soft">{moonSignSymbols[currentMoonSign]}</span>
+                <h2 className="font-serif text-xl text-ink">Moon in {currentMoonSign}</h2>
               </div>
-              <p className="text-[#2D2640] leading-relaxed whitespace-pre-line">
+              <p className="text-ink leading-relaxed whitespace-pre-line">
                 {feltExperience[currentMoonSign]}
               </p>
             </section>
 
             {/* Divider */}
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* More Likely / Watch For - Equal height boxes */}
             <section className="container-editorial py-6">
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white rounded-xl p-5 border border-[#2D2640]/5 flex flex-col">
-                  <h3 className="font-serif text-lg text-[#2D2640] mb-4">More likely today</h3>
+                <div className="bg-card rounded-xl p-5 border border-ink/5 flex flex-col">
+                  <h3 className="font-serif text-lg text-ink mb-4">More likely today</h3>
                   <ul className="space-y-2.5 flex-1">
                     {morelikelyToday[currentMoonSign].map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5">
-                        <span className="text-[#9CB896] mt-0.5">+</span>
-                        <span className="text-[#655E78] text-sm leading-relaxed">{item}</span>
+                        <span className="text-sage mt-0.5">+</span>
+                        <span className="text-ink-soft text-sm leading-relaxed">{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="bg-white rounded-xl p-5 border border-[#2D2640]/5 flex flex-col">
-                  <h3 className="font-serif text-lg text-[#2D2640] mb-4">Watch for</h3>
+                <div className="bg-card rounded-xl p-5 border border-ink/5 flex flex-col">
+                  <h3 className="font-serif text-lg text-ink mb-4">Watch for</h3>
                   <ul className="space-y-2.5 flex-1">
                     {watchForToday[currentMoonSign].map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5">
-                        <span className="text-[#8A8099] mt-0.5">·</span>
-                        <span className="text-[#655E78] text-sm leading-relaxed">{item}</span>
+                        <span className="text-ink-muted mt-0.5">·</span>
+                        <span className="text-ink-soft text-sm leading-relaxed">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -659,43 +659,43 @@ export default function TransitPage() {
 
             {/* Divider */}
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* Single Anchor */}
             <section className="container-editorial py-6 md:py-8">
-              <h2 className="font-serif text-2xl text-[#2D2640] mb-6">One thing today</h2>
-              <p className="text-[#2D2640] leading-relaxed whitespace-pre-line">
+              <h2 className="font-serif text-2xl text-ink mb-6">One thing today</h2>
+              <p className="text-ink leading-relaxed whitespace-pre-line">
                 {todayAnchor[currentMoonSign]}
               </p>
-              <p className="text-[#655E78] text-sm mt-6 italic">
+              <p className="text-ink-soft text-sm mt-6 italic">
                 {notYourFault[currentMoonSign]}
               </p>
             </section>
 
             {/* Divider */}
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* Question + Tomorrow - Equal boxes side by side */}
             <section className="container-editorial py-6">
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white rounded-xl p-6 border border-[#2D2640]/5 flex flex-col">
-                  <h3 className="font-serif text-lg text-[#2D2640] mb-4">Question for today</h3>
-                  <p className="text-[#2D2640] leading-relaxed italic flex-1">
+                <div className="bg-card rounded-xl p-6 border border-ink/5 flex flex-col">
+                  <h3 className="font-serif text-lg text-ink mb-4">Question for today</h3>
+                  <p className="text-ink leading-relaxed italic flex-1">
                     &ldquo;{todayQuestion[currentMoonSign]}&rdquo;
                   </p>
                 </div>
-                <div className="bg-[#F5F0EB] rounded-xl p-6 flex flex-col">
-                  <h3 className="font-serif text-lg text-[#2D2640] mb-4">Tomorrow</h3>
+                <div className="bg-paper-warm rounded-xl p-6 flex flex-col">
+                  <h3 className="font-serif text-lg text-ink mb-4">Tomorrow</h3>
                   {tomorrowMoonSign !== currentMoonSign && (
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-xl text-[#655E78]">{moonSignSymbols[tomorrowMoonSign]}</span>
-                      <span className="text-sm text-[#2D2640]">Moon in {tomorrowMoonSign}</span>
+                      <span className="text-xl text-ink-soft">{moonSignSymbols[tomorrowMoonSign]}</span>
+                      <span className="text-sm text-ink">Moon in {tomorrowMoonSign}</span>
                     </div>
                   )}
-                  <p className="text-[#655E78] leading-relaxed flex-1">
+                  <p className="text-ink-soft leading-relaxed flex-1">
                     {getTomorrowContrast(currentMoonSign, tomorrowMoonSign)}
                   </p>
                 </div>
@@ -708,10 +708,10 @@ export default function TransitPage() {
           <>
             {/* Weekly Orientation */}
             <section className="container-editorial py-6 md:py-8">
-              <h2 className="font-serif text-2xl text-[#2D2640] mb-4">This week&apos;s moon journey</h2>
-              <div className="bg-[#F5F0EB] rounded-xl p-6 mb-8">
-                <h3 className="font-serif text-lg text-[#2D2640] mb-3">This week at a glance</h3>
-                <p className="text-[#655E78] leading-relaxed">
+              <h2 className="font-serif text-2xl text-ink mb-4">This week&apos;s moon journey</h2>
+              <div className="bg-paper-warm rounded-xl p-6 mb-8">
+                <h3 className="font-serif text-lg text-ink mb-3">This week at a glance</h3>
+                <p className="text-ink-soft leading-relaxed">
                   {generateWeeklyOrientation(weekTransits.map(t => t.sign))}
                 </p>
               </div>
@@ -728,41 +728,41 @@ export default function TransitPage() {
                       key={i}
                       className={`rounded-xl p-6 border ${
                         isToday
-                          ? 'bg-white border-[#8A8099]'
-                          : 'bg-white border-[#2D2640]/5'
+                          ? 'bg-card border-sage-deep'
+                          : 'bg-card border-ink/5'
                       }`}
                     >
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-3">
-                          <span className="text-2xl text-[#655E78]">{moonSignSymbols[transit.sign]}</span>
+                          <span className="text-2xl text-ink-soft">{moonSignSymbols[transit.sign]}</span>
                           <div>
-                            <h3 className="font-serif text-lg text-[#2D2640]">
+                            <h3 className="font-serif text-lg text-ink">
                               Moon in {transit.sign}
-                              {isToday && <span className="text-[#8A8099] text-sm ml-2">(Today)</span>}
+                              {isToday && <span className="text-ink-muted text-sm ml-2">(Today)</span>}
                             </h3>
-                            <p className="text-sm text-[#655E78]">
+                            <p className="text-sm text-ink-soft">
                               {transit.dayName}, {transit.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
                             </p>
                           </div>
                         </div>
-                        <span className="text-xs text-[#655E78] bg-[#F5F0EB] px-3 py-1 rounded-full">
+                        <span className="text-xs text-ink-soft bg-paper-warm px-3 py-1 rounded-full">
                           {signData.element}
                         </span>
                       </div>
 
                       {/* Purpose */}
-                      <p className="text-[#2D2640] text-sm leading-relaxed mb-3">
+                      <p className="text-ink text-sm leading-relaxed mb-3">
                         {roleData?.purpose || signData.energy.split('.')[0] + '.'}
                       </p>
 
                       {/* Misfire warning */}
-                      <p className="text-[#655E78] text-sm leading-relaxed mb-3">
+                      <p className="text-ink-soft text-sm leading-relaxed mb-3">
                         {roleData?.misfire || ''}
                       </p>
 
                       {/* Takeaway */}
                       {roleData?.takeaway && (
-                        <p className="text-[#2D2640] text-sm font-medium mb-4 italic">
+                        <p className="text-ink text-sm font-medium mb-4 italic">
                           {roleData.takeaway}
                         </p>
                       )}
@@ -772,7 +772,7 @@ export default function TransitPage() {
                         {(activities || signData.activities.slice(0, 3)).map((activity, j) => (
                           <span
                             key={j}
-                            className="px-3 py-1 bg-[#F5F0EB] text-[#655E78] text-xs rounded-full"
+                            className="px-3 py-1 bg-paper-warm text-ink-soft text-xs rounded-full"
                           >
                             {activity}
                           </span>
@@ -786,20 +786,20 @@ export default function TransitPage() {
 
             {/* Weekly Themes as Guidance */}
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
             <section className="container-editorial py-6 md:py-8">
-              <h2 className="font-serif text-2xl text-[#2D2640] mb-6">Weekly themes</h2>
+              <h2 className="font-serif text-2xl text-ink mb-6">Weekly themes</h2>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white rounded-xl p-6 border border-[#2D2640]/5">
-                  <h3 className="font-serif text-lg text-[#2D2640] mb-3">Elements in focus</h3>
-                  <p className="text-[#655E78] text-sm leading-relaxed">
+                <div className="bg-card rounded-xl p-6 border border-ink/5">
+                  <h3 className="font-serif text-lg text-ink mb-3">Elements in focus</h3>
+                  <p className="text-ink-soft text-sm leading-relaxed">
                     {generateElementFocus(weekTransits.map(t => t.sign))}
                   </p>
                 </div>
-                <div className="bg-white rounded-xl p-6 border border-[#2D2640]/5">
-                  <h3 className="font-serif text-lg text-[#2D2640] mb-3">Moon phase arc</h3>
-                  <p className="text-[#655E78] text-sm leading-relaxed">
+                <div className="bg-card rounded-xl p-6 border border-ink/5">
+                  <h3 className="font-serif text-lg text-ink mb-3">Moon phase arc</h3>
+                  <p className="text-ink-soft text-sm leading-relaxed">
                     {getPhaseArcGuidance(moonPhase.name)}
                   </p>
                 </div>
@@ -808,12 +808,12 @@ export default function TransitPage() {
 
             {/* Weekly Anchor Question */}
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
             <section className="container-editorial py-6 md:py-8">
-              <h2 className="font-serif text-2xl text-[#2D2640] mb-4">A question to carry this week</h2>
-              <div className="bg-white rounded-xl p-8 border border-[#2D2640]/5">
-                <p className="text-[#2D2640] text-lg leading-relaxed italic">
+              <h2 className="font-serif text-2xl text-ink mb-4">A question to carry this week</h2>
+              <div className="bg-card rounded-xl p-8 border border-ink/5">
+                <p className="text-ink text-lg leading-relaxed italic">
                   &ldquo;{getWeeklyQuestion(weekTransits.map(t => t.sign))}&rdquo;
                 </p>
               </div>
@@ -823,41 +823,41 @@ export default function TransitPage() {
 
         {/* The Moon in Each Sign (static, always visible) */}
         <div className="container-editorial">
-          <div className="h-px bg-[#2D2640]/10" />
+          <div className="h-px bg-ink/10" />
         </div>
 
         <section className="container-editorial py-12 md:py-16">
           <div className="max-w-2xl mb-10">
-            <h2 className="font-serif text-2xl md:text-3xl text-[#2D2640] mb-4">The Moon in Each Sign</h2>
-            <p className="text-[#655E78] leading-relaxed">
+            <h2 className="font-serif text-2xl md:text-3xl text-ink mb-4">The Moon in Each Sign</h2>
+            <p className="text-ink-soft leading-relaxed">
               The Moon moves through a new sign roughly every 2 to 2.5 days, coloring the day&rsquo;s general emotional tone. Here&rsquo;s what each placement tends to bring.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             {Object.entries(moonSignTransits).map(([sign, data]) => (
-              <div key={sign} className="border-b border-[#2D2640]/10 pb-6 md:pb-8">
-                <p className="font-serif text-lg text-[#2D2640] mb-2">
+              <div key={sign} className="border-b border-ink/10 pb-6 md:pb-8">
+                <p className="font-serif text-lg text-ink mb-2">
                   <span className="mr-2">{data.symbol}</span>
                   Moon in {sign}
                 </p>
-                <p className="text-sm text-[#655E78] leading-relaxed">{data.energy}</p>
+                <p className="text-sm text-ink-soft leading-relaxed">{data.energy}</p>
               </div>
             ))}
           </div>
         </section>
 
         <div className="container-editorial">
-          <div className="h-px bg-[#2D2640]/10" />
+          <div className="h-px bg-ink/10" />
         </div>
 
         <section className="container-editorial py-12 md:py-16">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-2xl md:text-3xl text-[#2D2640] mb-8">Common Questions</h2>
+            <h2 className="font-serif text-2xl md:text-3xl text-ink mb-8">Common Questions</h2>
             <div className="space-y-8">
               {transitFaqs.map((item, i) => (
                 <div key={i}>
-                  <h3 className="font-serif text-lg text-[#2D2640] mb-2">{item.q}</h3>
-                  <p className="text-[#655E78] leading-relaxed">{item.a}</p>
+                  <h3 className="font-serif text-lg text-ink mb-2">{item.q}</h3>
+                  <p className="text-ink-soft leading-relaxed">{item.a}</p>
                 </div>
               ))}
             </div>
@@ -869,8 +869,8 @@ export default function TransitPage() {
 
         {/* Share Section */}
         <section className="container-editorial py-6">
-          <div className="bg-white rounded-2xl p-5 border border-[#2D2640]/5 text-center">
-            <p className="text-sm text-[#655E78] mb-4">Share today&apos;s moon energy</p>
+          <div className="bg-card rounded-2xl p-5 border border-ink/5 text-center">
+            <p className="text-sm text-ink-soft mb-4">Share today&apos;s moon energy</p>
             <ShareButtons
               title={`Moon in ${currentMoonSign} - ${moonPhase.name}`}
               text={`Today the Moon is in ${currentMoonSign} ${moonSignSymbols[currentMoonSign]} during the ${moonPhase.name} ${moonPhase.emoji}. Get your daily moon guidance at`}
@@ -880,7 +880,7 @@ export default function TransitPage() {
 
         {/* Disclaimer */}
         <section className="container-editorial py-6">
-          <p className="text-xs text-[#655E78] text-center">
+          <p className="text-xs text-ink-soft text-center">
             This is for reflection, not prediction. Take what resonates and leave what doesn&apos;t.
           </p>
         </section>

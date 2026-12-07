@@ -61,28 +61,28 @@ function SectionCard({
 
   if (locked) {
     return (
-      <div className="text-left bg-white/60 rounded-2xl border border-[#2D2640]/5 overflow-hidden relative">
+      <div className="text-left bg-card/60 rounded-2xl border border-ink/5 overflow-hidden relative">
         <div className="flex">
           <div className="w-1 flex-shrink-0" style={{ backgroundColor: section.accentColor, opacity: 0.3 }} />
           <div className="flex-1 p-5">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <span className="text-lg text-[#2D2640]/25">
+                <span className="text-lg text-ink/25">
                   {section.planetSymbol}
                 </span>
-                <span className="font-serif text-lg text-[#2D2640]/40">{section.title}</span>
+                <span className="font-serif text-lg text-ink/40">{section.title}</span>
               </div>
-              <svg className="w-4 h-4 text-[#2D2640]/25 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-4 h-4 text-ink/25 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
             </div>
-            <p className="text-xs text-[#655E78] mb-1">{section.subtitle}</p>
-            <p className="text-sm text-[#2D2640]/30 leading-relaxed mb-3">{section.description}</p>
+            <p className="text-xs text-ink-soft mb-1">{section.subtitle}</p>
+            <p className="text-sm text-ink/30 leading-relaxed mb-3">{section.description}</p>
             <button
               onClick={handleUnlock}
               disabled={unlocking}
-              className="text-xs text-[#FF8FA3] hover:text-[#C4365A] transition-colors disabled:opacity-50"
+              className="text-xs text-clay-deep hover:text-clay-deep transition-colors disabled:opacity-50"
             >
               {unlocking ? 'Redirecting...' : 'Unlock with full reading \u2192'}
             </button>
@@ -95,7 +95,7 @@ function SectionCard({
   return (
     <button
       onClick={onSelect}
-      className="text-left bg-white rounded-2xl border border-[#2D2640]/5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all overflow-hidden group cursor-pointer"
+      className="text-left bg-card rounded-2xl border border-ink/5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all overflow-hidden group cursor-pointer"
     >
       <div className="flex">
         <div className="w-1 flex-shrink-0" style={{ backgroundColor: section.accentColor }} />
@@ -105,15 +105,15 @@ function SectionCard({
               <span className="text-lg" style={{ color: section.accentColor }}>
                 {section.planetSymbol}
               </span>
-              <span className="font-serif text-lg text-[#2D2640]">{section.title}</span>
+              <span className="font-serif text-lg text-ink">{section.title}</span>
             </div>
             {viewed && (
-              <span className="text-[#9CB896] text-sm flex-shrink-0 ml-2">{'\u2713'}</span>
+              <span className="text-sage text-sm flex-shrink-0 ml-2">{'\u2713'}</span>
             )}
           </div>
-          <p className="text-xs text-[#655E78] mb-1">{section.subtitle}</p>
-          <p className="text-sm text-[#2D2640]/70 leading-relaxed mb-3">{section.description}</p>
-          <span className="text-xs text-[#FF8FA3] group-hover:text-[#C4365A] transition-colors">
+          <p className="text-xs text-ink-soft mb-1">{section.subtitle}</p>
+          <p className="text-sm text-ink/70 leading-relaxed mb-3">{section.description}</p>
+          <span className="text-xs text-clay-deep group-hover:text-clay-deep transition-colors">
             Read more &rarr;
           </span>
         </div>

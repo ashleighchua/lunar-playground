@@ -20,10 +20,10 @@ import { getCityCharacter } from '@/data/cityCharacters';
 type Category = 'sun' | 'jupiter' | 'venus' | 'moon' | 'mercury' | 'mars';
 
 const CATEGORY_BG: Record<string, string> = {
-  venus: '#F2D1DC',   // soft pink
-  jupiter: '#D4E8CB',  // soft green
-  sun: '#F0E6CE',     // warm sand
-  moon: '#C9DAF0',    // soft blue
+  venus: '#F6E4DB',   // clay fill
+  jupiter: '#E6ECE2',  // sage fill
+  sun: '#F5EEDC',     // moon fill
+  moon: '#EEF2F4',    // mist fill
 };
 
 // SVG Planet Icons with consistent stroke width
@@ -245,7 +245,7 @@ export default function TravelPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0EBF8] flex flex-col">
+    <div className="min-h-screen bg-paper flex flex-col">
       <Navigation currentPage="astrocartography" />
 
       <style jsx>{`
@@ -274,10 +274,10 @@ export default function TravelPage() {
         {step === 'category' && (
           <section className="container-editorial py-12 md:py-20">
             <div className="max-w-xl mx-auto text-center">
-              <h1 className="font-serif text-3xl md:text-4xl text-[#2D2640] mb-3">
+              <h1 className="font-serif text-3xl md:text-4xl text-ink mb-3">
                 What do you want to <span className="text-gradient-gold">transform</span>?
               </h1>
-              <p className="text-[#655E78] mb-10">
+              <p className="text-ink-soft mb-10">
                 Choose your priority and we&apos;ll find the city where it happens.
               </p>
 
@@ -292,10 +292,10 @@ export default function TravelPage() {
                     key={key}
                     onClick={() => handleCategorySelect(key)}
                     className="group flex flex-col items-center p-6 text-center rounded-2xl hover:scale-105 transition-all"
-                    style={{ backgroundColor: CATEGORY_BG[key] || '#F0EBF8' }}
+                    style={{ backgroundColor: CATEGORY_BG[key] || '#F3EEE4' }}
                   >
-                    <PlanetIcon planet={key} className="w-7 h-7 mb-3 text-[#2D2640]" />
-                    <h3 className="text-base font-medium text-[#2D2640]">
+                    <PlanetIcon planet={key} className="w-7 h-7 mb-3 text-ink" />
+                    <h3 className="text-base font-medium text-ink">
                       {info.title}
                     </h3>
                   </button>
@@ -309,13 +309,13 @@ export default function TravelPage() {
         {step === 'category' && (
           <>
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             <section className="container-editorial py-12 md:py-16">
               <div className="max-w-2xl mx-auto mb-10">
-                <h2 className="font-serif text-2xl md:text-3xl text-[#2D2640] mb-4">What is Astrocartography?</h2>
-                <p className="text-[#655E78] leading-relaxed">
+                <h2 className="font-serif text-2xl md:text-3xl text-ink mb-4">What is Astrocartography?</h2>
+                <p className="text-ink-soft leading-relaxed">
                   Astrocartography maps your birth chart onto the globe. Wherever a planet was rising, setting, culminating overhead, or at its lowest point at the moment you were born, that creates a line running across the map, and everywhere that line passes, that planet&rsquo;s energy is especially active for you.
                 </p>
               </div>
@@ -326,19 +326,19 @@ export default function TravelPage() {
                   const planetName = planetKey.charAt(0).toUpperCase() + planetKey.slice(1);
                   return (
                     <div key={planetKey}>
-                      <p className="font-serif text-lg text-[#2D2640] mb-1">
+                      <p className="font-serif text-lg text-ink mb-1">
                         <span className="mr-2">{info.symbol}</span>
                         {info.name} &mdash; {info.title}
                       </p>
-                      <p className="text-sm text-[#655E78] leading-relaxed mb-4">{info.description}</p>
+                      <p className="text-sm text-ink-soft leading-relaxed mb-4">{info.description}</p>
                       <div className="grid sm:grid-cols-2 gap-4">
                         {(['MC', 'IC', 'AC', 'DC'] as const).map((angle) => {
                           const interp = getInterpretation(planetName, angle);
                           if (!interp) return null;
                           return (
-                            <div key={angle} className="border border-[#2D2640]/10 rounded-lg p-4">
-                              <p className="text-xs uppercase tracking-widest text-[#655E78] mb-1">{angle} Line</p>
-                              <p className="text-sm text-[#2D2640]/80 leading-relaxed">{interp.short}</p>
+                            <div key={angle} className="border border-ink/10 rounded-lg p-4">
+                              <p className="text-xs uppercase tracking-widest text-ink-soft mb-1">{angle} Line</p>
+                              <p className="text-sm text-ink/80 leading-relaxed">{interp.short}</p>
                             </div>
                           );
                         })}
@@ -350,17 +350,17 @@ export default function TravelPage() {
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             <section className="container-editorial py-12 md:py-16">
               <div className="max-w-2xl mx-auto">
-                <h2 className="font-serif text-2xl md:text-3xl text-[#2D2640] mb-8">Common Questions</h2>
+                <h2 className="font-serif text-2xl md:text-3xl text-ink mb-8">Common Questions</h2>
                 <div className="space-y-8">
                   {astrocartographyFaqs.map((item, i) => (
                     <div key={i}>
-                      <h3 className="font-serif text-lg text-[#2D2640] mb-2">{item.q}</h3>
-                      <p className="text-[#655E78] leading-relaxed">{item.a}</p>
+                      <h3 className="font-serif text-lg text-ink mb-2">{item.q}</h3>
+                      <p className="text-ink-soft leading-relaxed">{item.a}</p>
                     </div>
                   ))}
                 </div>
@@ -374,22 +374,22 @@ export default function TravelPage() {
           <section className="container-editorial pt-8 pb-16 md:pt-12 md:pb-24">
             <button
               onClick={() => setStep('category')}
-              className="text-sm text-[#655E78] hover:text-[#2D2640] transition-colors mb-12"
+              className="text-sm text-ink-soft hover:text-ink transition-colors mb-12"
             >
               ← Back to categories
             </button>
 
             <div className="max-w-md mx-auto text-center">
               <div className="flex items-center justify-center gap-4 mb-8">
-                <PlanetIcon planet={selectedCategory} className="w-8 h-8 text-[#2D2640]" />
-                <h2 className="font-serif text-2xl text-[#2D2640]">
+                <PlanetIcon planet={selectedCategory} className="w-8 h-8 text-ink" />
+                <h2 className="font-serif text-2xl text-ink">
                   {categoryInfo[selectedCategory].title}
                 </h2>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6 text-left">
                 <div>
-                  <label htmlFor="birthdate" className="block text-sm text-[#655E78] mb-2">
+                  <label htmlFor="birthdate" className="block text-sm text-ink-soft mb-2">
                     Date of birth
                   </label>
                   <input
@@ -399,25 +399,25 @@ export default function TravelPage() {
                     onChange={(e) => setBirthdate(e.target.value)}
                     max={new Date().toISOString().split('T')[0]}
                     required
-                    className={`w-full px-4 py-3 border border-[#2D2640]/10 rounded-lg bg-white focus:outline-none focus:border-[#FF8FA3]/50 transition-colors ${birthdate ? 'text-[#2D2640]' : 'text-[#655E78]'}`}
+                    className={`w-full px-4 py-3 border border-ink/10 rounded-lg bg-card focus:outline-none focus:border-clay/50 transition-colors ${birthdate ? 'text-ink' : 'text-ink-soft'}`}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="birthtime" className="block text-sm text-[#655E78] mb-2">
-                    Time of birth <span className="text-[#655E78]">(optional)</span>
+                  <label htmlFor="birthtime" className="block text-sm text-ink-soft mb-2">
+                    Time of birth <span className="text-ink-soft">(optional)</span>
                   </label>
                   <input
                     type="time"
                     id="birthtime"
                     value={birthtime}
                     onChange={(e) => setBirthtime(e.target.value)}
-                    className={`w-full px-4 py-3 border border-[#2D2640]/10 rounded-lg bg-white focus:outline-none focus:border-[#FF8FA3]/50 transition-colors ${birthtime ? 'text-[#2D2640]' : 'text-[#655E78]'}`}
+                    className={`w-full px-4 py-3 border border-ink/10 rounded-lg bg-card focus:outline-none focus:border-clay/50 transition-colors ${birthtime ? 'text-ink' : 'text-ink-soft'}`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm text-[#655E78] mb-2">
+                  <label className="block text-sm text-ink-soft mb-2">
                     Place of birth
                   </label>
                   <CitySelect
@@ -425,14 +425,14 @@ export default function TravelPage() {
                     onChange={(city) => setBirthplace(city)}
                     placeholder="Search for a city..."
                   />
-                  <p className="mt-2 text-xs text-[#655E78]">
+                  <p className="mt-2 text-xs text-ink-soft">
                     Your birth location helps map your planetary lines accurately.
                   </p>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full px-8 py-4 rounded-lg bg-[#2D2640] text-[#F0EBF8] text-sm tracking-wide hover:bg-[#1E1835] transition-colors mt-4"
+                  className="w-full px-8 py-4 rounded-lg bg-ink text-paper text-sm tracking-wide hover:bg-night-soft transition-colors mt-4"
                 >
                   Find my city
                 </button>
@@ -453,8 +453,8 @@ export default function TravelPage() {
                   viewBox="0 0 160 160"
                   style={{ animation: 'spinSlow 8s linear infinite' }}
                 >
-                  <circle cx="80" cy="80" r="70" fill="none" stroke="#FF8FA3" strokeWidth="0.5" opacity="0.3" />
-                  <circle cx="80" cy="10" r="3" fill="#FF8FA3" opacity="0.8" />
+                  <circle cx="80" cy="80" r="70" fill="none" stroke="#C7765A" strokeWidth="0.5" opacity="0.3" />
+                  <circle cx="80" cy="10" r="3" fill="#C7765A" opacity="0.8" />
                 </svg>
                 {/* Inner orbital ring (counter) */}
                 <svg
@@ -462,15 +462,15 @@ export default function TravelPage() {
                   viewBox="0 0 160 160"
                   style={{ animation: 'spinSlow 12s linear infinite reverse' }}
                 >
-                  <circle cx="80" cy="80" r="50" fill="none" stroke="#FFB88C" strokeWidth="0.5" opacity="0.2" />
-                  <circle cx="80" cy="30" r="2" fill="#FFB88C" opacity="0.6" />
+                  <circle cx="80" cy="80" r="50" fill="none" stroke="#E8B9A6" strokeWidth="0.5" opacity="0.2" />
+                  <circle cx="80" cy="30" r="2" fill="#E8B9A6" opacity="0.6" />
                 </svg>
                 {/* Planetary line being drawn */}
                 <svg className="absolute inset-0 w-full h-full" viewBox="0 0 160 160">
                   <path
                     d="M 20 120 Q 80 40 140 100"
                     fill="none"
-                    stroke="#FF8FA3"
+                    stroke="#C7765A"
                     strokeWidth="1.5"
                     strokeDasharray="600"
                     opacity="0.4"
@@ -479,8 +479,8 @@ export default function TravelPage() {
                 </svg>
                 {/* Center globe */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full border border-[#2D2640]/10 bg-[#F0EBF8] flex items-center justify-center">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#2D2640" strokeWidth="0.8" className="w-10 h-10 opacity-30">
+                  <div className="w-16 h-16 rounded-full border border-ink/10 bg-paper flex items-center justify-center">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#23263A" strokeWidth="0.8" className="w-10 h-10 opacity-30">
                       <circle cx="12" cy="12" r="10" />
                       <path d="M2 12h20" />
                       <path d="M12 2a15 15 0 0 1 0 20" />
@@ -492,7 +492,7 @@ export default function TravelPage() {
                 {[0, 1, 2, 3].map((i) => (
                   <div
                     key={i}
-                    className="absolute w-1.5 h-1.5 rounded-full bg-[#FF8FA3]"
+                    className="absolute w-1.5 h-1.5 rounded-full bg-clay-deep"
                     style={{
                       top: `${50 + 42 * Math.sin((i * Math.PI) / 2)}%`,
                       left: `${50 + 42 * Math.cos((i * Math.PI) / 2)}%`,
@@ -507,7 +507,7 @@ export default function TravelPage() {
               <div className="h-16 flex items-center justify-center px-4">
                 <p
                   key={loadingStep}
-                  className="font-serif text-base md:text-lg text-[#2D2640] text-center"
+                  className="font-serif text-base md:text-lg text-ink text-center"
                   style={{ animation: 'fadeMessage 2.5s ease-in-out' }}
                 >
                   {loadingSteps[loadingStep]}
@@ -515,9 +515,9 @@ export default function TravelPage() {
               </div>
 
               {/* Progress bar */}
-              <div className="w-48 h-px bg-[#2D2640]/10 rounded-full overflow-hidden mt-3">
+              <div className="w-48 h-px bg-ink/10 rounded-full overflow-hidden mt-3">
                 <div
-                  className="h-full bg-[#FF8FA3]/50 transition-all duration-1000 ease-out"
+                  className="h-full bg-clay/50 transition-all duration-1000 ease-out"
                   style={{ width: `${((loadingStep + 1) / loadingSteps.length) * 100}%` }}
                 />
               </div>
@@ -532,22 +532,22 @@ export default function TravelPage() {
               {/* Left-aligned: Try another category - closer to top */}
               <button
                 onClick={handleReset}
-                className="text-sm text-[#655E78] hover:text-[#2D2640] transition-colors mb-6"
+                className="text-sm text-ink-soft hover:text-ink transition-colors mb-6"
               >
                 ← Try another category
               </button>
 
               {/* Result liner */}
               <div className="text-center mb-6">
-                <p className="text-[#655E78] leading-relaxed">
-                  For <span className="text-[#2D2640] font-medium">{categoryInfo[selectedCategory].title}</span>, the city that resonates with your chart is
+                <p className="text-ink-soft leading-relaxed">
+                  For <span className="text-ink font-medium">{categoryInfo[selectedCategory].title}</span>, the city that resonates with your chart is
                 </p>
-                <h2 className={`font-serif text-3xl md:text-4xl text-[#2D2640] mt-2 ${revealed ? '' : 'blur-[7px] select-none'}`} aria-hidden={!revealed}>
+                <h2 className={`font-serif text-3xl md:text-4xl text-ink mt-2 ${revealed ? '' : 'blur-[7px] select-none'}`} aria-hidden={!revealed}>
                   {destination.city}, {destination.country}
                 </h2>
                 <div className="flex items-center justify-center gap-2 mt-3">
-                  <PlanetIcon planet={selectedCategory} className="w-5 h-5 text-[#FF8FA3]" />
-                  <p className="text-sm text-[#655E78]">
+                  <PlanetIcon planet={selectedCategory} className="w-5 h-5 text-clay-deep" />
+                  <p className="text-sm text-ink-soft">
                     {categoryInfo[selectedCategory].name}
                   </p>
                 </div>
@@ -557,10 +557,10 @@ export default function TravelPage() {
                   <div className="mt-4">
                     <span className={`inline-block px-3 py-1 rounded-full text-xs tracking-wide ${
                       astroResult.strength === 'exact'
-                        ? 'bg-[#FF8FA3]/20 text-[#C4365A]'
+                        ? 'bg-clay/20 text-clay-deep'
                         : astroResult.strength === 'strong'
-                        ? 'bg-[#FF8FA3]/15 text-[#C4365A]'
-                        : 'bg-[#2D2640]/5 text-[#655E78]'
+                        ? 'bg-clay/15 text-clay-deep'
+                        : 'bg-ink/5 text-ink-soft'
                     }`}>
                       {astroResult.strength === 'exact'
                         ? 'Very strong alignment'
@@ -592,23 +592,23 @@ export default function TravelPage() {
                   <div className="max-w-3xl mx-auto space-y-6 pb-4 md:pb-6">
                     {/* Interpretation + themes */}
                     {astroResult?.interpretationShort && (
-                      <div className="bg-white rounded-2xl border border-[#2D2640]/5 p-6 shadow-glow-gold">
-                        <h3 className="text-xs tracking-[0.15em] uppercase text-[#FF8FA3] mb-3">
+                      <div className="bg-card rounded-2xl border border-ink/5 p-6 shadow-glow-gold">
+                        <h3 className="text-xs tracking-[0.15em] uppercase text-clay-deep mb-3">
                           What this means
                         </h3>
-                        <p className="font-serif text-lg text-[#2D2640] leading-relaxed mb-3">
+                        <p className="font-serif text-lg text-ink leading-relaxed mb-3">
                           {astroResult.interpretationShort}
                         </p>
                         {astroResult.themes.length > 0 && (
                           <div className="flex flex-wrap gap-2 mb-4">
                             {astroResult.themes.map((theme) => (
-                              <span key={theme} className="px-3 py-1.5 rounded-full border border-[#FF8FA3]/20 text-xs text-[#C4365A] bg-[#FF8FA3]/5">
+                              <span key={theme} className="px-3 py-1.5 rounded-full border border-clay/20 text-xs text-clay-deep bg-clay/5">
                                 {theme}
                               </span>
                             ))}
                           </div>
                         )}
-                        <p className="text-sm text-[#655E78] leading-relaxed">
+                        <p className="text-sm text-ink-soft leading-relaxed">
                           {destination.description}
                         </p>
                       </div>
@@ -616,11 +616,11 @@ export default function TravelPage() {
 
                     {/* Vision narrative */}
                     {astroResult?.vision && (
-                      <div className="bg-white rounded-2xl border border-[#2D2640]/5 p-6 shadow-glow-gold">
-                        <h3 className="text-xs tracking-[0.15em] uppercase text-[#FF8FA3] mb-3">
+                      <div className="bg-card rounded-2xl border border-ink/5 p-6 shadow-glow-gold">
+                        <h3 className="text-xs tracking-[0.15em] uppercase text-clay-deep mb-3">
                           What life here could look like
                         </h3>
-                        <p className="font-serif text-lg text-[#2D2640] leading-relaxed">
+                        <p className="font-serif text-lg text-ink leading-relaxed">
                           {astroResult.vision}
                         </p>
                       </div>
@@ -628,8 +628,8 @@ export default function TravelPage() {
 
                     {/* Life area snapshot */}
                     {astroResult?.lifeAreas && astroResult.lifeAreas.length > 0 && (
-                      <div className="bg-white rounded-2xl border border-[#2D2640]/5 p-6 shadow-glow-gold">
-                        <h3 className="text-xs tracking-[0.15em] uppercase text-[#FF8FA3] mb-4">
+                      <div className="bg-card rounded-2xl border border-ink/5 p-6 shadow-glow-gold">
+                        <h3 className="text-xs tracking-[0.15em] uppercase text-clay-deep mb-4">
                           Your alignment in {destination.city}
                         </h3>
                         <div className="space-y-3">
@@ -637,7 +637,7 @@ export default function TravelPage() {
                             <div key={area.category} className="relative">
                               {area.active ? (
                                 <div className="flex items-center justify-between py-2">
-                                  <span className="text-sm text-[#2D2640] font-medium">{area.label}</span>
+                                  <span className="text-sm text-ink font-medium">{area.label}</span>
                                   <div className="flex items-center gap-2">
                                     <div className="flex gap-1">
                                       {[0, 1, 2].map((i) => (
@@ -647,27 +647,27 @@ export default function TravelPage() {
                                             (area.strength === 'strong' && i <= 2) ||
                                             (area.strength === 'active' && i <= 1) ||
                                             (area.strength === 'present' && i === 0)
-                                              ? 'bg-[#FF8FA3]'
-                                              : 'bg-[#2D2640]/10'
+                                              ? 'bg-clay-deep'
+                                              : 'bg-ink/10'
                                           }`}
                                         />
                                       ))}
                                     </div>
-                                    <span className="text-xs text-[#655E78] w-16 text-right capitalize">
+                                    <span className="text-xs text-ink-soft w-16 text-right capitalize">
                                       {area.strength}
                                     </span>
                                   </div>
                                 </div>
                               ) : (
                                 <div className="flex items-center justify-between py-2 opacity-40">
-                                  <span className="text-sm text-[#2D2640]">{area.label}</span>
+                                  <span className="text-sm text-ink">{area.label}</span>
                                   <div className="flex items-center gap-2">
                                     <div className="flex gap-1">
                                       {[0, 1, 2].map((i) => (
-                                        <div key={i} className="w-2.5 h-2.5 rounded-full bg-[#2D2640]/10" />
+                                        <div key={i} className="w-2.5 h-2.5 rounded-full bg-ink/10" />
                                       ))}
                                     </div>
-                                    <span className="text-xs text-[#655E78] w-16 text-right">
+                                    <span className="text-xs text-ink-soft w-16 text-right">
                                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-3.5 h-3.5 inline">
                                         <rect x="3" y="7" width="10" height="7" rx="1.5" />
                                         <path d="M5 7V5a3 3 0 0 1 6 0v2" />
@@ -679,7 +679,7 @@ export default function TravelPage() {
                             </div>
                           ))}
                         </div>
-                        <p className="text-xs text-[#655E78] mt-4 text-center">
+                        <p className="text-xs text-ink-soft mt-4 text-center">
                           Full report reveals all life areas for your top cities
                         </p>
                       </div>
@@ -690,11 +690,11 @@ export default function TravelPage() {
                       const character = getCityCharacter(destination.city);
                       if (!character) return null;
                       return (
-                        <div className="bg-white rounded-2xl border border-[#2D2640]/5 p-6 shadow-glow-gold">
-                          <h3 className="text-xs tracking-[0.15em] uppercase text-[#FF8FA3] mb-3">
+                        <div className="bg-card rounded-2xl border border-ink/5 p-6 shadow-glow-gold">
+                          <h3 className="text-xs tracking-[0.15em] uppercase text-clay-deep mb-3">
                             About {destination.city}
                           </h3>
-                          <p className="text-sm text-[#655E78] leading-relaxed">
+                          <p className="text-sm text-ink-soft leading-relaxed">
                             {character}
                           </p>
                         </div>
@@ -702,11 +702,11 @@ export default function TravelPage() {
                     })()}
 
                     {/* Try your other lines */}
-                    <div className="bg-white rounded-2xl border border-[#2D2640]/5 p-6 shadow-glow-gold">
-                      <h3 className="text-xs tracking-[0.15em] uppercase text-[#FF8FA3] mb-3">
+                    <div className="bg-card rounded-2xl border border-ink/5 p-6 shadow-glow-gold">
+                      <h3 className="text-xs tracking-[0.15em] uppercase text-clay-deep mb-3">
                         Try your other lines
                       </h3>
-                      <p className="text-sm text-[#655E78] mb-4">
+                      <p className="text-sm text-ink-soft mb-4">
                         Each planetary line points to a different city. See where else your chart takes you.
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -724,7 +724,7 @@ export default function TravelPage() {
                               setAstroResult(null);
                               setStep('loading');
                             }}
-                            className="flex items-center gap-2 px-4 py-2 border border-[#2D2640]/10 rounded-full text-sm text-[#2D2640] hover:border-[#FF8FA3]/40 hover:bg-[#FF8FA3]/5 transition-colors"
+                            className="flex items-center gap-2 px-4 py-2 border border-ink/10 rounded-full text-sm text-ink hover:border-clay/40 hover:bg-clay/5 transition-colors"
                           >
                             <PlanetIcon planet={key} className="w-4 h-4" />
                             {info.title}
@@ -733,7 +733,7 @@ export default function TravelPage() {
                       </div>
                     </div>
 
-                    <p className="text-xs text-[#655E78] text-center">
+                    <p className="text-xs text-ink-soft text-center">
                       This is meant for reflection, not professional guidance. Take what resonates, leave what doesn&apos;t.
                     </p>
                   </div>
@@ -741,7 +741,7 @@ export default function TravelPage() {
 
                 {/* Fade the blurred content into the unlock card below */}
                 {!revealed && (
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#F0EBF8]/50 to-[#F0EBF8]" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-paper/50 to-paper" />
                 )}
               </div>
             </section>
@@ -750,11 +750,11 @@ export default function TravelPage() {
             {!revealed && (
               <section className="container-editorial relative -mt-28 md:-mt-32 pb-12 md:pb-16">
                 <div className="max-w-md mx-auto">
-                  <div className="bg-white rounded-2xl border border-[#2D2640]/5 shadow-glow-gold p-8 md:p-10 text-center">
-                    <h2 className="font-serif text-2xl text-[#2D2640] mb-2">
+                  <div className="bg-card rounded-2xl border border-ink/5 shadow-glow-gold p-8 md:p-10 text-center">
+                    <h2 className="font-serif text-2xl text-ink mb-2">
                       Reveal your city
                     </h2>
-                    <p className="text-[#655E78] mb-6">
+                    <p className="text-ink-soft mb-6">
                       We&apos;ve matched your chart to a city for {categoryInfo[selectedCategory].title.toLowerCase()}. Tell us where to send it.
                     </p>
                     <form onSubmit={handleReveal} className="space-y-3 text-left">
@@ -766,7 +766,7 @@ export default function TravelPage() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Your name"
-                          className="w-full px-5 py-4 rounded-lg border border-[#2D2640]/10 bg-white text-[#2D2640] placeholder-[#655E78]/50 focus:outline-none focus:ring-2 focus:ring-[#8A8099]/30 focus:border-[#8A8099]/50 transition-colors"
+                          className="w-full px-5 py-4 rounded-lg border border-ink/10 bg-card text-ink placeholder-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep/50 transition-colors"
                         />
                       </div>
                       <div>
@@ -777,12 +777,12 @@ export default function TravelPage() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="your@email.com"
-                          className="w-full px-5 py-4 rounded-lg border border-[#2D2640]/10 bg-white text-[#2D2640] placeholder-[#655E78]/50 focus:outline-none focus:ring-2 focus:ring-[#8A8099]/30 focus:border-[#8A8099]/50 transition-colors"
+                          className="w-full px-5 py-4 rounded-lg border border-ink/10 bg-card text-ink placeholder-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep/50 transition-colors"
                         />
                       </div>
                       <button
                         type="submit"
-                        className="w-full px-8 py-4 rounded-lg bg-[#2D2640] text-[#F0EBF8] text-sm tracking-wide hover:bg-[#1E1835] transition-colors"
+                        className="w-full px-8 py-4 rounded-lg bg-ink text-paper text-sm tracking-wide hover:bg-night-soft transition-colors"
                       >
                         Reveal my city
                       </button>
@@ -790,7 +790,7 @@ export default function TravelPage() {
                         <p className="text-sm text-red-600 text-center">{revealError}</p>
                       )}
                     </form>
-                    <p className="text-xs text-[#655E78] mt-4">
+                    <p className="text-xs text-ink-soft mt-4">
                       We&apos;ll also send you occasional astrology finds and new tools. Unsubscribe anytime.
                     </p>
                   </div>
@@ -803,32 +803,32 @@ export default function TravelPage() {
                 {/* Paid Reading CTA */}
                 <section className="container-editorial py-12 md:py-16">
                   <div className="max-w-3xl mx-auto">
-                    <div className="bg-[#F0E6D6] rounded-2xl p-8 md:p-12">
+                    <div className="bg-moon-fill rounded-2xl p-8 md:p-12">
                       <div className="text-center mb-8">
-                        <span className="text-xs tracking-[0.15em] uppercase text-[#C4365A]">Go deeper</span>
-                        <h2 className="font-serif text-3xl md:text-4xl text-[#2D2640] mt-4 mb-4">
+                        <span className="text-xs tracking-[0.15em] uppercase text-clay-deep">Go deeper</span>
+                        <h2 className="font-serif text-3xl md:text-4xl text-ink mt-4 mb-4">
                           Get your full relocation report
                         </h2>
-                        <p className="text-lg text-[#655E78] leading-relaxed max-w-lg mx-auto">
+                        <p className="text-lg text-ink-soft leading-relaxed max-w-lg mx-auto">
                           This free tool shows one city. Your full relocation report maps all your planetary lines, cross-references them with your natal chart, and reveals the cities where everything clicks.
                         </p>
                       </div>
 
                       <ul className="max-w-sm mx-auto mb-6 space-y-3">
-                        <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                          <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                        <li className="flex items-start gap-2 text-ink/70 text-sm">
+                          <span className="text-clay-deep mt-0.5">&#183;</span>
                           All major planetary lines mapped and interpreted
                         </li>
-                        <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                          <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                        <li className="flex items-start gap-2 text-ink/70 text-sm">
+                          <span className="text-clay-deep mt-0.5">&#183;</span>
                           Top 3 cities personalised to your chart
                         </li>
-                        <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                          <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                        <li className="flex items-start gap-2 text-ink/70 text-sm">
+                          <span className="text-clay-deep mt-0.5">&#183;</span>
                           Line crossings and power zones identified
                         </li>
-                        <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                          <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                        <li className="flex items-start gap-2 text-ink/70 text-sm">
+                          <span className="text-clay-deep mt-0.5">&#183;</span>
                           Delivered as a detailed PDF report
                         </li>
                       </ul>
@@ -837,12 +837,12 @@ export default function TravelPage() {
                       <div className="text-center">
                         <a
                           href="/shop"
-                          className="inline-block px-8 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-lg text-sm font-medium hover:bg-[#1E1835] transition-colors"
+                          className="inline-block px-8 py-3.5 bg-ink text-paper rounded-lg text-sm font-medium hover:bg-night-soft transition-colors"
                         >
                           Get your relocation report &mdash; $15
                         </a>
-                        <p className="text-xs text-[#655E78] mt-4">Delivered instantly</p>
-                        <p className="text-xs text-[#655E78] mt-1">Calculated with Swiss Ephemeris, true to your exact chart</p>
+                        <p className="text-xs text-ink-soft mt-4">Delivered instantly</p>
+                        <p className="text-xs text-ink-soft mt-1">Calculated with Swiss Ephemeris, true to your exact chart</p>
                       </div>
                     </div>
                   </div>
@@ -850,14 +850,14 @@ export default function TravelPage() {
 
                 {/* Full-width divider */}
                 <div className="container-editorial">
-                  <div className="h-px bg-[#2D2640]/10" />
+                  <div className="h-px bg-ink/10" />
                 </div>
 
                 {/* Quiet email-delivery status — the reveal above already happened */}
                 {(emailSending || emailSent || emailSendFailed) && (
                   <section className="container-editorial py-10 md:py-12">
                     <div className="max-w-xl mx-auto text-center">
-                      <p className="text-sm text-[#655E78]">
+                      <p className="text-sm text-ink-soft">
                         {emailSending
                           ? 'Sending your copy…'
                           : emailSent

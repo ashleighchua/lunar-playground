@@ -311,7 +311,7 @@ function BirthReportContent() {
   const saturnSignName = ephemerisChart?.saturn?.sign || null;
 
   return (
-    <div className="min-h-screen bg-[#F0EBF8] flex flex-col">
+    <div className="min-h-screen bg-paper flex flex-col">
       <Navigation currentPage="your-chart" />
 
       <style jsx>{`
@@ -340,21 +340,21 @@ function BirthReportContent() {
                   </span>
                 ))}
               </div>
-              <p className="font-serif text-2xl text-[#2D2640] mb-6">Mapping your cosmos</p>
+              <p className="font-serif text-2xl text-ink mb-6">Mapping your cosmos</p>
 
               {/* Single rotating message */}
               <p
                 key={loadingStep}
-                className="text-sm text-[#2D2640] mb-4"
+                className="text-sm text-ink mb-4"
                 style={{ animation: 'fadeMessage 2.5s ease-in-out' }}
               >
                 {reportLoadingSteps[loadingStep]}
               </p>
 
               {/* Progress bar */}
-              <div className="w-48 h-px bg-[#2D2640]/10 rounded-full overflow-hidden mx-auto">
+              <div className="w-48 h-px bg-ink/10 rounded-full overflow-hidden mx-auto">
                 <div
-                  className="h-full bg-[#FF8FA3]/50 transition-all duration-1000 ease-out"
+                  className="h-full bg-clay/50 transition-all duration-1000 ease-out"
                   style={{ width: `${((loadingStep + 1) / reportLoadingSteps.length) * 100}%` }}
                 />
               </div>
@@ -368,41 +368,41 @@ function BirthReportContent() {
             {/* Hero */}
             <section className="container-editorial pt-8 pb-12 md:pt-12 md:pb-16">
               <div className="max-w-2xl">
-                <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#2D2640] leading-[1.1] tracking-tight">
+                <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-ink leading-[1.1] tracking-tight">
                   Your Birth Chart
                 </h1>
-                <p className="mt-6 text-lg text-[#655E78] leading-relaxed">
+                <p className="mt-6 text-lg text-ink-soft leading-relaxed">
                   A comprehensive exploration of your personality, patterns, and potential.
                 </p>
               </div>
             </section>
 
-            <div className="container-editorial"><div className="h-px bg-[#2D2640]/10" /></div>
+            <div className="container-editorial"><div className="h-px bg-ink/10" /></div>
 
             {/* Form */}
             <section className="container-editorial py-12 md:py-16 min-h-[60vh] flex items-center justify-center">
               <div className="max-w-md w-full text-center">
-                <h2 className="font-serif text-2xl text-[#2D2640] mb-8">Enter your birth details</h2>
+                <h2 className="font-serif text-2xl text-ink mb-8">Enter your birth details</h2>
                 <form onSubmit={handleSubmit} className="space-y-6 text-left">
                   <div className="grid grid-cols-2 gap-4 items-end">
                     <div>
-                      <label htmlFor="birthdate" className="block text-sm text-[#655E78] mb-2">Date of birth</label>
+                      <label htmlFor="birthdate" className="block text-sm text-ink-soft mb-2">Date of birth</label>
                       <input
                         type="date"
                         id="birthdate"
                         required
                         value={formData.birthdate}
                         onChange={(e) => { setFormData({ ...formData, birthdate: e.target.value }); setDateError(null); }}
-                        className={`w-full px-4 py-3 border rounded-lg bg-white focus:outline-none transition-colors ${
-                          formData.birthdate ? 'text-[#2D2640]' : 'text-[#655E78]'
-                        } ${dateError ? 'border-red-400' : 'border-[#2D2640]/10 focus:border-[#2D2640]/30'}`}
+                        className={`w-full px-4 py-3 border rounded-lg bg-card focus:outline-none transition-colors ${
+                          formData.birthdate ? 'text-ink' : 'text-ink-soft'
+                        } ${dateError ? 'border-red-400' : 'border-ink/10 focus:border-ink/30'}`}
                       />
                       {dateError && <p className="mt-2 text-sm text-red-500">{dateError}</p>}
                     </div>
 
                     <div>
-                      <label htmlFor="birthtime" className="block text-sm text-[#655E78] mb-2">
-                        Time of birth <span className="text-[#655E78]">(optional)</span>
+                      <label htmlFor="birthtime" className="block text-sm text-ink-soft mb-2">
+                        Time of birth <span className="text-ink-soft">(optional)</span>
                       </label>
                       <div className="relative">
                         <input
@@ -410,15 +410,15 @@ function BirthReportContent() {
                           id="birthtime"
                           value={formData.birthtime}
                           onChange={(e) => setFormData({ ...formData, birthtime: e.target.value })}
-                          className={`w-full px-4 py-3 border border-[#2D2640]/10 rounded-lg bg-white focus:outline-none focus:border-[#2D2640]/30 transition-colors ${
-                            formData.birthtime ? 'text-[#2D2640] pr-10' : 'text-[#655E78]'
+                          className={`w-full px-4 py-3 border border-ink/10 rounded-lg bg-card focus:outline-none focus:border-ink/30 transition-colors ${
+                            formData.birthtime ? 'text-ink pr-10' : 'text-ink-soft'
                           }`}
                         />
                         {formData.birthtime && (
                           <button
                             type="button"
                             onClick={() => setFormData({ ...formData, birthtime: '' })}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#655E78] hover:text-[#2D2640] transition-colors"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink transition-colors"
                             aria-label="Clear time"
                           >
                             {'\u2715'}
@@ -427,10 +427,10 @@ function BirthReportContent() {
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs text-[#655E78] -mt-4">Time of birth gives more accurate results. If unknown, some sections will be limited.</p>
+                  <p className="text-xs text-ink-soft -mt-4">Time of birth gives more accurate results. If unknown, some sections will be limited.</p>
 
                   <div>
-                    <label className="block text-sm text-[#655E78] mb-2">Place of birth</label>
+                    <label className="block text-sm text-ink-soft mb-2">Place of birth</label>
                     <CitySelect
                       value={selectedCity?.label || ''}
                       onChange={(city) => setSelectedCity(city)}
@@ -439,8 +439,8 @@ function BirthReportContent() {
                   </div>
 
                   <div className="pt-2">
-                    <label htmlFor="email" className="block text-sm text-[#655E78] mb-2">
-                      Email <span className="text-[#655E78]">(optional)</span>
+                    <label htmlFor="email" className="block text-sm text-ink-soft mb-2">
+                      Email <span className="text-ink-soft">(optional)</span>
                     </label>
                     <input
                       type="email"
@@ -448,15 +448,15 @@ function BirthReportContent() {
                       value={userEmail}
                       onChange={(e) => setUserEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full px-4 py-3 border border-[#2D2640]/10 rounded-lg bg-white focus:outline-none focus:border-[#2D2640]/30 transition-colors text-[#2D2640] placeholder:text-[#655E78]"
+                      className="w-full px-4 py-3 border border-ink/10 rounded-lg bg-card focus:outline-none focus:border-ink/30 transition-colors text-ink placeholder:text-ink-soft"
                     />
-                    <p className="mt-2 text-xs text-[#655E78]">We&apos;ll email you a copy of your report</p>
+                    <p className="mt-2 text-xs text-ink-soft">We&apos;ll email you a copy of your report</p>
                   </div>
 
                   <button
                     type="submit"
                     disabled={isCalculating}
-                    className="w-full px-8 py-4 rounded-lg bg-[#2D2640] text-[#F0EBF8] text-sm tracking-wide hover:bg-[#1E1835] transition-colors mt-8 disabled:opacity-50"
+                    className="w-full px-8 py-4 rounded-lg bg-ink text-paper text-sm tracking-wide hover:bg-night-soft transition-colors mt-8 disabled:opacity-50"
                   >
                     {isCalculating ? 'Calculating...' : 'Generate my report'}
                   </button>
@@ -517,10 +517,10 @@ function BirthReportContent() {
             className="absolute inset-0 bg-black/50 backdrop-blur-sm"
             onClick={() => setShowEmailModal(false)}
           />
-          <div className="relative bg-[#F0EBF8] rounded-2xl p-8 max-w-md w-full shadow-2xl">
+          <div className="relative bg-paper rounded-2xl p-8 max-w-md w-full shadow-2xl">
             <button
               onClick={() => setShowEmailModal(false)}
-              className="absolute top-4 right-4 text-[#655E78] hover:text-[#2D2640] transition-colors"
+              className="absolute top-4 right-4 text-ink-soft hover:text-ink transition-colors"
               aria-label="Close"
             >
               {'\u2715'}
@@ -529,13 +529,13 @@ function BirthReportContent() {
             {modalEmailSent ? (
               <div className="text-center py-4">
                 <div className="text-4xl mb-4">{'\u2713'}</div>
-                <h3 className="font-serif text-xl text-[#2D2640] mb-2">Sent!</h3>
-                <p className="text-[#655E78]">Check your inbox for your birth chart summary.</p>
+                <h3 className="font-serif text-xl text-ink mb-2">Sent!</h3>
+                <p className="text-ink-soft">Check your inbox for your birth chart summary.</p>
               </div>
             ) : (
               <>
-                <h3 className="font-serif text-2xl text-[#2D2640] mb-2 text-center">Save your report</h3>
-                <p className="text-[#655E78] text-center mb-6">Get a summary of your birth chart sent to your inbox.</p>
+                <h3 className="font-serif text-2xl text-ink mb-2 text-center">Save your report</h3>
+                <p className="text-ink-soft text-center mb-6">Get a summary of your birth chart sent to your inbox.</p>
 
                 <div className="space-y-4">
                   <input
@@ -543,13 +543,13 @@ function BirthReportContent() {
                     value={modalEmail}
                     onChange={(e) => setModalEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-4 py-3 border border-[#2D2640]/10 rounded-lg bg-white focus:outline-none focus:border-[#2D2640]/30 transition-colors text-[#2D2640] placeholder:text-[#655E78]"
+                    className="w-full px-4 py-3 border border-ink/10 rounded-lg bg-card focus:outline-none focus:border-ink/30 transition-colors text-ink placeholder:text-ink-soft"
                     onKeyDown={(e) => e.key === 'Enter' && handleModalEmailSubmit()}
                   />
                   <button
                     onClick={handleModalEmailSubmit}
                     disabled={!modalEmail || modalEmailSending}
-                    className="w-full px-6 py-3 rounded-lg bg-[#2D2640] text-[#F0EBF8] text-sm hover:bg-[#1E1835] transition-colors disabled:opacity-50"
+                    className="w-full px-6 py-3 rounded-lg bg-ink text-paper text-sm hover:bg-night-soft transition-colors disabled:opacity-50"
                   >
                     {modalEmailSending ? 'Sending...' : 'Send to my email'}
                   </button>
@@ -557,7 +557,7 @@ function BirthReportContent() {
 
                 <button
                   onClick={() => setShowEmailModal(false)}
-                  className="w-full mt-4 text-sm text-[#655E78] hover:text-[#2D2640] transition-colors"
+                  className="w-full mt-4 text-sm text-ink-soft hover:text-ink transition-colors"
                 >
                   Maybe later
                 </button>
@@ -575,8 +575,8 @@ function BirthReportContent() {
 export default function BirthReportPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#F0EBF8] flex items-center justify-center">
-        <p className="text-[#655E78]">Loading...</p>
+      <div className="min-h-screen bg-paper flex items-center justify-center">
+        <p className="text-ink-soft">Loading...</p>
       </div>
     }>
       <BirthReportContent />

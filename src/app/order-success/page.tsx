@@ -71,32 +71,32 @@ export default async function OrderSuccessPage({ searchParams }: { searchParams:
   const body = await getStatusBody(sessionId);
 
   return (
-    <div className="min-h-screen bg-[#F0EBF8]">
+    <div className="min-h-screen bg-paper">
       <Navigation />
 
       <main className="container-editorial py-24 md:py-32">
         <div className="max-w-lg mx-auto text-center">
-          <div className="w-16 h-16 rounded-full bg-[#FF8FA3]/15 flex items-center justify-center mx-auto mb-6">
+          <div className="w-16 h-16 rounded-full bg-clay/15 flex items-center justify-center mx-auto mb-6">
             <span className="text-3xl">&#10003;</span>
           </div>
-          <h1 className="font-serif text-3xl md:text-4xl text-[#2D2640] mb-4">
+          <h1 className="font-serif text-3xl md:text-4xl text-ink mb-4">
             Thank you for your order
           </h1>
           {body.map((paragraph, i) => (
-            <p key={i} className={`text-[#655E78] leading-relaxed ${i === body.length - 1 ? 'mb-8' : 'mb-3'}`}>
+            <p key={i} className={`text-ink-soft leading-relaxed ${i === body.length - 1 ? 'mb-8' : 'mb-3'}`}>
               {paragraph}
             </p>
           ))}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/"
-              className="inline-block px-6 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-lg hover:bg-[#1E1835] transition-colors font-medium text-sm"
+              className="inline-block px-6 py-3.5 bg-ink text-paper rounded-lg hover:bg-night-soft transition-colors font-medium text-sm"
             >
               Back to home
             </Link>
             <a
               href="mailto:thelunarplayground@gmail.com"
-              className="inline-block px-6 py-3.5 border border-[#2D2640]/20 text-[#2D2640] rounded-lg hover:bg-[#2D2640] hover:text-[#F0EBF8] transition-colors text-sm"
+              className="inline-block px-6 py-3.5 border border-ink/20 text-ink rounded-lg hover:bg-ink hover:text-paper transition-colors text-sm"
             >
               Questions? Email me
             </a>

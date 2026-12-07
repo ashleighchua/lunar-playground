@@ -25,15 +25,15 @@ async function findOrderWithRetry(sessionId: string) {
 
 function StatusPage({ title, body }: { title: string; body: string }) {
   return (
-    <div className="min-h-screen bg-[#F0EBF8]">
+    <div className="min-h-screen bg-paper">
       <Navigation />
       <main className="container-editorial py-24 md:py-32">
         <div className="max-w-lg mx-auto text-center">
-          <h1 className="font-serif text-3xl md:text-4xl text-[#2D2640] mb-4">{title}</h1>
-          <p className="text-[#655E78] leading-relaxed mb-8">{body}</p>
+          <h1 className="font-serif text-3xl md:text-4xl text-ink mb-4">{title}</h1>
+          <p className="text-ink-soft leading-relaxed mb-8">{body}</p>
           <Link
             href="/"
-            className="inline-block px-6 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-lg hover:bg-[#1E1835] transition-colors font-medium text-sm"
+            className="inline-block px-6 py-3.5 bg-ink text-paper rounded-lg hover:bg-night-soft transition-colors font-medium text-sm"
           >
             Back to home
           </Link>
@@ -75,12 +75,12 @@ export default async function OrderIntakePage({ searchParams }: { searchParams: 
   const product = products.find((p) => p.id === order.productType);
 
   return (
-    <div className="min-h-screen bg-[#F0EBF8]">
+    <div className="min-h-screen bg-paper">
       <Navigation />
       <main className="container-editorial py-16 md:py-24">
         <div className="max-w-xl mx-auto">
-          <h1 className="font-serif text-3xl md:text-4xl text-[#2D2640] mb-3">Tell us about you</h1>
-          <p className="text-[#655E78] leading-relaxed mb-10">A few details and we&apos;ll get started on your {product?.title ?? 'reading'}.</p>
+          <h1 className="font-serif text-3xl md:text-4xl text-ink mb-3">Tell us about you</h1>
+          <p className="text-ink-soft leading-relaxed mb-10">A few details and we&apos;ll get started on your {product?.title ?? 'reading'}.</p>
           <OrderIntakeForm sessionId={sessionId} reportTier={product?.reportTier} />
         </div>
       </main>

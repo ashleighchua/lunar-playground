@@ -37,14 +37,14 @@ function PointList({ text, icon = '·' }: { text: string; icon?: string }) {
     .filter((s) => s.length > 0);
 
   if (points.length <= 1) {
-    return <p className="text-sm text-[#655E78] leading-relaxed">{text}</p>;
+    return <p className="text-sm text-ink-soft leading-relaxed">{text}</p>;
   }
 
   return (
     <ul className="space-y-2.5">
       {points.map((point, i) => (
-        <li key={i} className="flex gap-2.5 text-sm text-[#655E78] leading-relaxed">
-          <span className="text-[#B8903A] mt-0.5 flex-shrink-0 text-xs">{icon}</span>
+        <li key={i} className="flex gap-2.5 text-sm text-ink-soft leading-relaxed">
+          <span className="text-moon-deep mt-0.5 flex-shrink-0 text-xs">{icon}</span>
           <span>{point}</span>
         </li>
       ))}
@@ -134,8 +134,8 @@ function CenterShape({
   size: number;
   shape: string;
 }) {
-  const fill = defined ? '#FF8FA3' : 'none';
-  const stroke = defined ? '#B8903A' : '#2D2640';
+  const fill = defined ? '#C7765A' : 'none';
+  const stroke = defined ? '#8C6D35' : '#23263A';
   const strokeOpacity = defined ? 1 : 0.3;
   const strokeWidth = defined ? 1.5 : 1;
 
@@ -265,7 +265,7 @@ function BodyGraph({ profile }: { profile: HumanDesignProfile }) {
             y1={posA.cy}
             x2={posB.cx}
             y2={posB.cy}
-            stroke="#FF8FA3"
+            stroke="#C7765A"
             strokeWidth={3}
             strokeOpacity={0.6}
             strokeLinecap="round"
@@ -293,7 +293,7 @@ function BodyGraph({ profile }: { profile: HumanDesignProfile }) {
               textAnchor="middle"
               dominantBaseline="middle"
               fontSize="7.5"
-              fill={defined ? '#5C3D0A' : '#655E78'}
+              fill={defined ? '#5C3D0A' : '#4A4D5E'}
               fontWeight={defined ? '600' : '400'}
               style={{ fontFamily: 'system-ui, sans-serif' }}
             >
@@ -403,7 +403,7 @@ export default function HumanDesignPage() {
   const tc = profile ? typeContent[profile.type] : null;
 
   const pageContent = (
-    <div className="min-h-screen bg-[#F0EBF8] flex flex-col">
+    <div className="min-h-screen bg-paper flex flex-col">
       <Navigation />
 
       <main className="flex-1">
@@ -425,10 +425,10 @@ export default function HumanDesignPage() {
                   </span>
                 ))}
               </div>
-              <p className="font-serif text-2xl text-[#2D2640] mb-3">
+              <p className="font-serif text-2xl text-ink mb-3">
                 Mapping your design...
               </p>
-              <p className="text-sm text-[#655E78]">
+              <p className="text-sm text-ink-soft">
                 Calculating your type, authority, and body graph centers
               </p>
             </div>
@@ -438,29 +438,29 @@ export default function HumanDesignPage() {
           <>
             <section className="container-editorial pt-8 pb-12 md:pt-12 md:pb-16">
               <div className="max-w-2xl">
-                <p className="text-xs uppercase tracking-widest text-[#655E78] mb-4">Free Tool</p>
-                <h1 className="font-serif text-4xl md:text-5xl text-[#2D2640] leading-[1.1] tracking-tight">
+                <p className="text-xs uppercase tracking-widest text-ink-soft mb-4">Free Tool</p>
+                <h1 className="font-serif text-4xl md:text-5xl text-ink leading-[1.1] tracking-tight">
                   Human Design
                 </h1>
-                <p className="mt-5 text-lg text-[#655E78] leading-relaxed">
+                <p className="mt-5 text-lg text-ink-soft leading-relaxed">
                   A framework for noticing how you&apos;re wired to make decisions, what drains you, and what lights you up. Based on your exact birth time.
                 </p>
               </div>
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             <section className="container-editorial py-12 md:py-16 min-h-[55vh] flex items-center justify-center">
               <div className="max-w-md w-full">
-                <h2 className="font-serif text-2xl text-[#2D2640] mb-8 text-center">
+                <h2 className="font-serif text-2xl text-ink mb-8 text-center">
                   Enter your birth details
                 </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <label htmlFor="hd-birthdate" className="block text-sm text-[#655E78] mb-2">
+                    <label htmlFor="hd-birthdate" className="block text-sm text-ink-soft mb-2">
                       Date of birth
                     </label>
                     <input
@@ -472,14 +472,14 @@ export default function HumanDesignPage() {
                         setFormData({ ...formData, birthdate: e.target.value });
                         setDateError(null);
                       }}
-                      className={`w-full px-4 py-3 border rounded-lg bg-white focus:outline-none transition-colors ${
+                      className={`w-full px-4 py-3 border rounded-lg bg-card focus:outline-none transition-colors ${
                         formData.birthdate
-                          ? 'text-[#2D2640] [&::-webkit-datetime-edit]:text-[#2D2640]'
-                          : 'text-[#655E78] [&::-webkit-datetime-edit]:text-[#655E78]'
+                          ? 'text-ink [&::-webkit-datetime-edit]:text-ink'
+                          : 'text-ink-soft [&::-webkit-datetime-edit]:text-ink-soft'
                       } ${
                         dateError
                           ? 'border-red-400 focus:border-red-500'
-                          : 'border-[#2D2640]/10 focus:border-[#2D2640]/30'
+                          : 'border-ink/10 focus:border-ink/30'
                       }`}
                     />
                     {dateError && (
@@ -488,7 +488,7 @@ export default function HumanDesignPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="hd-birthtime" className="block text-sm text-[#655E78] mb-2">
+                    <label htmlFor="hd-birthtime" className="block text-sm text-ink-soft mb-2">
                       Time of birth
                     </label>
                     <input
@@ -497,19 +497,19 @@ export default function HumanDesignPage() {
                       required
                       value={formData.birthtime}
                       onChange={(e) => setFormData({ ...formData, birthtime: e.target.value })}
-                      className={`w-full px-4 py-3 border border-[#2D2640]/10 rounded-lg bg-white focus:outline-none focus:border-[#2D2640]/30 transition-colors ${
+                      className={`w-full px-4 py-3 border border-ink/10 rounded-lg bg-card focus:outline-none focus:border-ink/30 transition-colors ${
                         formData.birthtime
-                          ? 'text-[#2D2640] [&::-webkit-datetime-edit]:text-[#2D2640]'
-                          : 'text-[#655E78] [&::-webkit-datetime-edit]:text-[#655E78]'
+                          ? 'text-ink [&::-webkit-datetime-edit]:text-ink'
+                          : 'text-ink-soft [&::-webkit-datetime-edit]:text-ink-soft'
                       }`}
                     />
-                    <p className="mt-2 text-xs text-[#655E78]">
+                    <p className="mt-2 text-xs text-ink-soft">
                       Exact birth time affects your type and authority. Noon is a reasonable estimate if unknown.
                     </p>
                   </div>
 
                   <div>
-                    <label className="block text-sm text-[#655E78] mb-2">
+                    <label className="block text-sm text-ink-soft mb-2">
                       Place of birth
                     </label>
                     <CitySelect
@@ -521,14 +521,14 @@ export default function HumanDesignPage() {
                       placeholder="Type a city name..."
                       className="w-full"
                     />
-                    <p className="mt-2 text-xs text-[#655E78]">
+                    <p className="mt-2 text-xs text-ink-soft">
                       Birth location improves accuracy, especially for Moon placement.
                     </p>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full px-8 py-4 rounded-lg bg-[#2D2640] text-[#F0EBF8] text-sm tracking-wide hover:bg-[#1E1835] transition-colors mt-4"
+                    className="w-full px-8 py-4 rounded-lg bg-ink text-paper text-sm tracking-wide hover:bg-night-soft transition-colors mt-4"
                   >
                     Map my design
                   </button>
@@ -537,28 +537,28 @@ export default function HumanDesignPage() {
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* What is Human Design? (static, always visible) */}
             <section className="container-editorial py-12 md:py-16">
               <div className="max-w-2xl mb-10">
-                <h2 className="font-serif text-2xl md:text-3xl text-[#2D2640] mb-4">What is Human Design?</h2>
-                <p className="text-[#655E78] leading-relaxed">
+                <h2 className="font-serif text-2xl md:text-3xl text-ink mb-4">What is Human Design?</h2>
+                <p className="text-ink-soft leading-relaxed">
                   Human Design combines astrology, the I Ching, the Kabbalah Tree of Life, and the chakra system into one framework. It maps your exact birth data onto a &ldquo;body graph&rdquo; that shows your Type, Strategy, Authority, and Profile, patterns worth noticing in how you&apos;re wired to make decisions, use your energy, and interact with the world.
                 </p>
               </div>
 
-              <h3 className="font-serif text-xl text-[#2D2640] mb-6">The Five Types</h3>
+              <h3 className="font-serif text-xl text-ink mb-6">The Five Types</h3>
               <div className="grid md:grid-cols-2 gap-6 md:gap-8">
                 {Object.values(typeContent).map((t) => (
-                  <div key={t.type} className="border-b border-[#2D2640]/10 pb-6 md:pb-8">
-                    <p className="font-serif text-lg text-[#2D2640] mb-1">{t.type}</p>
-                    <p className="text-sm text-[#655E78] mb-3">
+                  <div key={t.type} className="border-b border-ink/10 pb-6 md:pb-8">
+                    <p className="font-serif text-lg text-ink mb-1">{t.type}</p>
+                    <p className="text-sm text-ink-soft mb-3">
                       Strategy: {t.strategy} &middot; {t.percentage}
                     </p>
                     {t.overview.split('\n\n').map((para, i) => (
-                      <p key={i} className="text-sm text-[#655E78] leading-relaxed mb-2 last:mb-0">
+                      <p key={i} className="text-sm text-ink-soft leading-relaxed mb-2 last:mb-0">
                         {para}
                       </p>
                     ))}
@@ -568,18 +568,18 @@ export default function HumanDesignPage() {
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* FAQ (static, always visible) */}
             <section className="container-editorial py-12 md:py-16">
               <div className="max-w-2xl">
-                <h2 className="font-serif text-2xl md:text-3xl text-[#2D2640] mb-8">Common Questions</h2>
+                <h2 className="font-serif text-2xl md:text-3xl text-ink mb-8">Common Questions</h2>
                 <div className="space-y-8">
                   {humanDesignFaqs.map((item, i) => (
                     <div key={i}>
-                      <h3 className="font-serif text-lg text-[#2D2640] mb-2">{item.q}</h3>
-                      <p className="text-[#655E78] leading-relaxed">{item.a}</p>
+                      <h3 className="font-serif text-lg text-ink mb-2">{item.q}</h3>
+                      <p className="text-ink-soft leading-relaxed">{item.a}</p>
                     </div>
                   ))}
                 </div>
@@ -593,34 +593,34 @@ export default function HumanDesignPage() {
             <section className="container-editorial pt-8 pb-10 md:pt-12">
               <button
                 onClick={handleBack}
-                className="text-sm text-[#655E78] hover:text-[#2D2640] transition-colors mb-6 flex items-center gap-2"
+                className="text-sm text-ink-soft hover:text-ink transition-colors mb-6 flex items-center gap-2"
               >
                 <span>←</span> Enter different details
               </button>
 
               <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#655E78] mb-3">Your Human Design</p>
-                  <h1 className="font-serif text-4xl md:text-5xl text-[#2D2640] leading-[1.1] tracking-tight">
+                  <p className="text-xs uppercase tracking-widest text-ink-soft mb-3">Your Human Design</p>
+                  <h1 className="font-serif text-4xl md:text-5xl text-ink leading-[1.1] tracking-tight">
                     {profile.type}
                   </h1>
 
                   <div className="mt-6 grid grid-cols-2 gap-3">
                     <div className="p-4 rounded-lg bg-[#C9DAF0]">
-                      <p className="text-[10px] uppercase tracking-widest text-[#2D2640] mb-1">Strategy</p>
-                      <p className="text-sm font-medium text-[#2D2640]">{profile.strategy}</p>
+                      <p className="text-[10px] uppercase tracking-widest text-ink mb-1">Strategy</p>
+                      <p className="text-sm font-medium text-ink">{profile.strategy}</p>
                     </div>
                     <div className="p-4 rounded-lg bg-[#F2D1DC]">
-                      <p className="text-[10px] uppercase tracking-widest text-[#2D2640] mb-1">Authority</p>
-                      <p className="text-sm font-medium text-[#2D2640]">{profile.authority}</p>
+                      <p className="text-[10px] uppercase tracking-widest text-ink mb-1">Authority</p>
+                      <p className="text-sm font-medium text-ink">{profile.authority}</p>
                     </div>
                     <div className="p-4 rounded-lg bg-[#D4E8CB]">
-                      <p className="text-[10px] uppercase tracking-widest text-[#2D2640] mb-1">Signature</p>
-                      <p className="text-sm font-medium text-[#2D2640]">{tc.signature}</p>
+                      <p className="text-[10px] uppercase tracking-widest text-ink mb-1">Signature</p>
+                      <p className="text-sm font-medium text-ink">{tc.signature}</p>
                     </div>
                     <div className="p-4 rounded-lg bg-[#F9DFC9]">
-                      <p className="text-[10px] uppercase tracking-widest text-[#2D2640] mb-1">When You&apos;re Off Track</p>
-                      <p className="text-sm font-medium text-[#2D2640]">{tc.theme}</p>
+                      <p className="text-[10px] uppercase tracking-widest text-ink mb-1">When You&apos;re Off Track</p>
+                      <p className="text-sm font-medium text-ink">{tc.theme}</p>
                     </div>
                   </div>
 
@@ -631,22 +631,22 @@ export default function HumanDesignPage() {
 
                 {/* Body Graph */}
                 <div className="flex flex-col items-center">
-                  <div className="w-full rounded-2xl bg-[#E8E3F0] p-6 pt-5">
-                    <p className="text-xs uppercase tracking-widest text-[#655E78] mb-4 text-center">Body Graph</p>
+                  <div className="w-full rounded-2xl bg-mist-fill p-6 pt-5">
+                    <p className="text-xs uppercase tracking-widest text-ink-soft mb-4 text-center">Body Graph</p>
                     <div className="w-full max-w-[260px] mx-auto">
                       <BodyGraph profile={profile} />
                     </div>
-                    <div className="mt-4 flex items-center justify-center gap-5 text-xs text-[#655E78]">
+                    <div className="mt-4 flex items-center justify-center gap-5 text-xs text-ink-soft">
                       <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-3 rounded-sm bg-[#FF8FA3]" />
+                        <div className="w-3 h-3 rounded-sm bg-clay-deep" />
                         <span>Defined</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-3 rounded-sm border border-[#2D2640]/30 bg-transparent" />
+                        <div className="w-3 h-3 rounded-sm border border-ink/30 bg-transparent" />
                         <span>Undefined</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <div className="w-4 h-0.5 bg-[#FF8FA3] opacity-60" />
+                        <div className="w-4 h-0.5 bg-clay-deep opacity-60" />
                         <span>Channel</span>
                       </div>
                     </div>
@@ -656,33 +656,33 @@ export default function HumanDesignPage() {
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* Profile */}
             <section className="container-editorial py-12 md:py-14">
-              <h2 className="font-serif text-2xl text-[#2D2640] mb-8 flex items-center gap-3">
-                <span className="text-[#B8903A]">{SECTION_ICONS.profile}</span> Your Profile
+              <h2 className="font-serif text-2xl text-ink mb-8 flex items-center gap-3">
+                <span className="text-moon-deep">{SECTION_ICONS.profile}</span> Your Profile
               </h2>
 
-              <div className="rounded-lg p-6 md:p-8 max-w-2xl bg-[#E0D8EE]">
+              <div className="rounded-lg p-6 md:p-8 max-w-2xl bg-mist-fill">
                 <div className="flex items-baseline gap-4">
-                  <span className="font-serif text-4xl text-[#2D2640]">{profile.profile}</span>
-                  <span className="text-base text-[#655E78]">{profile.profileName}</span>
+                  <span className="font-serif text-4xl text-ink">{profile.profile}</span>
+                  <span className="text-base text-ink-soft">{profile.profileName}</span>
                 </div>
               </div>
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* Centers */}
             <section className="container-editorial py-12 md:py-14">
-              <h2 className="font-serif text-2xl text-[#2D2640] mb-2 flex items-center gap-3">
-                <span className="text-[#B8903A]">{SECTION_ICONS.centers}</span> Your Centers
+              <h2 className="font-serif text-2xl text-ink mb-2 flex items-center gap-3">
+                <span className="text-moon-deep">{SECTION_ICONS.centers}</span> Your Centers
               </h2>
-              <p className="text-sm text-[#655E78] mb-8">
+              <p className="text-sm text-ink-soft mb-8">
                 Defined centers are fixed sources of energy. Undefined centers are open to amplifying the energies of others.
               </p>
 
@@ -695,17 +695,17 @@ export default function HumanDesignPage() {
                       key={center.name}
                       className={`border rounded-lg px-4 py-3 transition-colors ${
                         center.defined
-                          ? 'border-[#FF8FA3]/40 bg-[#FF8FA3]/5'
-                          : 'border-[#2D2640]/10'
+                          ? 'border-clay/40 bg-clay/5'
+                          : 'border-ink/10'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-medium text-[#2D2640]">{cc.name.replace(' Center', '').replace(' (Self/Identity)', '').replace(' (Will/Ego)', '').replace(' (Emotional)', '')}</p>
+                        <p className="text-sm font-medium text-ink">{cc.name.replace(' Center', '').replace(' (Self/Identity)', '').replace(' (Will/Ego)', '').replace(' (Emotional)', '')}</p>
                         <span
                           className={`text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full flex-shrink-0 ${
                             center.defined
-                              ? 'bg-[#FF8FA3]/20 text-[#C4365A]'
-                              : 'bg-[#2D2640]/8 text-[#655E78]'
+                              ? 'bg-clay/20 text-clay-deep'
+                              : 'bg-ink/8 text-ink-soft'
                           }`}
                         >
                           {center.defined ? 'Defined' : 'Open'}
@@ -718,7 +718,7 @@ export default function HumanDesignPage() {
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
 
@@ -726,10 +726,10 @@ export default function HumanDesignPage() {
             {profile.channels.length > 0 && (
               <>
                 <section className="container-editorial py-12 md:py-14">
-                  <h2 className="font-serif text-2xl text-[#2D2640] mb-2 flex items-center gap-3">
-                    <span className="text-[#B8903A]">{SECTION_ICONS.channels}</span> Active Channels
+                  <h2 className="font-serif text-2xl text-ink mb-2 flex items-center gap-3">
+                    <span className="text-moon-deep">{SECTION_ICONS.channels}</span> Active Channels
                   </h2>
-                  <p className="text-sm text-[#655E78] mb-8">
+                  <p className="text-sm text-ink-soft mb-8">
                     Channels are formed when two connected gates are both active, creating a defined circuit between centers.
                   </p>
 
@@ -737,29 +737,29 @@ export default function HumanDesignPage() {
                     {profile.channels.map((channel) => (
                       <div
                         key={channel}
-                        className="border border-[#2D2640]/10 rounded-lg px-4 py-3 flex items-center gap-3"
+                        className="border border-ink/10 rounded-lg px-4 py-3 flex items-center gap-3"
                       >
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#FF8FA3] flex-shrink-0" />
-                        <span className="text-sm text-[#2D2640]">{channel}</span>
+                        <div className="w-1.5 h-1.5 rounded-full bg-clay-deep flex-shrink-0" />
+                        <span className="text-sm text-ink">{channel}</span>
                       </div>
                     ))}
                   </div>
                 </section>
 
                 <div className="container-editorial">
-                  <div className="h-px bg-[#2D2640]/10" />
+                  <div className="h-px bg-ink/10" />
                 </div>
               </>
             )}
 
             {/* Incarnation Cross */}
             <section className="container-editorial py-12 md:py-14">
-              <h2 className="font-serif text-2xl text-[#2D2640] mb-8 flex items-center gap-3">
-                <span className="text-[#B8903A]">{SECTION_ICONS.cross}</span> Incarnation Cross
+              <h2 className="font-serif text-2xl text-ink mb-8 flex items-center gap-3">
+                <span className="text-moon-deep">{SECTION_ICONS.cross}</span> Incarnation Cross
               </h2>
 
               <div className="rounded-lg p-6 md:p-8 max-w-xl bg-[#FBF0C4]">
-                <p className="font-serif text-xl text-[#2D2640] mb-4">{profile.incarnationCross}</p>
+                <p className="font-serif text-xl text-ink mb-4">{profile.incarnationCross}</p>
                 <PointList
                   text="Your Incarnation Cross represents the overarching theme of your life purpose. The larger story you are here to live and embody. It is derived from the four gates active at the Sun and Earth positions at the time of your birth and the moment 88 days prior."
                   icon="✦"
@@ -768,43 +768,43 @@ export default function HumanDesignPage() {
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
 
             {/* Paid Reading CTA */}
             <section className="container-editorial py-12 md:py-16">
               <div className="max-w-3xl mx-auto">
-                <div className="bg-[#F0E6D6] rounded-2xl p-8 md:p-12">
+                <div className="bg-moon-fill rounded-2xl p-8 md:p-12">
                   <div className="text-center mb-8">
-                    <span className="text-xs tracking-[0.15em] uppercase text-[#C4365A]">Go deeper</span>
-                    <h2 className="font-serif text-3xl md:text-4xl text-[#2D2640] mt-4 mb-4">
+                    <span className="text-xs tracking-[0.15em] uppercase text-clay-deep">Go deeper</span>
+                    <h2 className="font-serif text-3xl md:text-4xl text-ink mt-4 mb-4">
                       Understand what your design actually means
                     </h2>
-                    <p className="text-lg text-[#655E78] leading-relaxed max-w-lg mx-auto">
+                    <p className="text-lg text-ink-soft leading-relaxed max-w-lg mx-auto">
                       Human Design shows how you&apos;re wired. Your natal chart shows why. The full reading connects both systems so you can actually use your design in real life.
                     </p>
                   </div>
 
                   <ul className="max-w-sm mx-auto mb-6 space-y-3">
-                    <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                      <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                    <li className="flex items-start gap-2 text-ink/70 text-sm">
+                      <span className="text-clay-deep mt-0.5">&#183;</span>
                       How your authority shapes decision-making
                     </li>
-                    <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                      <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                    <li className="flex items-start gap-2 text-ink/70 text-sm">
+                      <span className="text-clay-deep mt-0.5">&#183;</span>
                       What each defined and open center means for you
                     </li>
-                    <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                      <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                    <li className="flex items-start gap-2 text-ink/70 text-sm">
+                      <span className="text-clay-deep mt-0.5">&#183;</span>
                       Gate and channel interpretations
                     </li>
-                    <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                      <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                    <li className="flex items-start gap-2 text-ink/70 text-sm">
+                      <span className="text-clay-deep mt-0.5">&#183;</span>
                       Strengths, challenges, career, and relationships
                     </li>
-                    <li className="flex items-start gap-2 text-[#2D2640]/70 text-sm">
-                      <span className="text-[#FF8FA3] mt-0.5">&#183;</span>
+                    <li className="flex items-start gap-2 text-ink/70 text-sm">
+                      <span className="text-clay-deep mt-0.5">&#183;</span>
                       Incarnation cross and life purpose deep dive
                     </li>
                   </ul>
@@ -812,38 +812,38 @@ export default function HumanDesignPage() {
                   <div className="text-center">
                     <Link
                       href="/shop"
-                      className="inline-block px-8 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-lg text-sm font-medium hover:bg-[#1E1835] transition-colors"
+                      className="inline-block px-8 py-3.5 bg-ink text-paper rounded-lg text-sm font-medium hover:bg-night-soft transition-colors"
                     >
                       Get your Human Design reading &mdash; $35
                     </Link>
-                    <p className="text-xs text-[#655E78] mt-4">Personalised report delivered within 48 hours</p>
+                    <p className="text-xs text-ink-soft mt-4">Personalised report delivered within 48 hours</p>
                   </div>
                 </div>
               </div>
             </section>
 
             <div className="container-editorial">
-              <div className="h-px bg-[#2D2640]/10" />
+              <div className="h-px bg-ink/10" />
             </div>
 
             {/* Save Results */}
             <section className="container-editorial py-12 md:py-16">
               <div className="max-w-xl mx-auto text-center">
-                <h2 className="font-serif text-2xl text-[#2D2640] mb-4">Save your results</h2>
-                <p className="text-[#655E78] mb-8">Get your Human Design profile sent to your inbox.</p>
+                <h2 className="font-serif text-2xl text-ink mb-4">Save your results</h2>
+                <p className="text-ink-soft mb-8">Get your Human Design profile sent to your inbox.</p>
                 <SendResultsEmail type="human-design" data={profile} />
               </div>
             </section>
 
             {/* Also Explore */}
             <section className="container-editorial pb-12">
-              <p className="text-center text-sm text-[#655E78]">
+              <p className="text-center text-sm text-ink-soft">
                 Also explore:{' '}
-                <a href="/your-chart" className="text-[#2D2640] underline underline-offset-2 hover:text-[#FF8FA3] transition-colors">Birth Chart</a>
+                <a href="/your-chart" className="text-ink underline underline-offset-2 hover:text-clay-deep transition-colors">Birth Chart</a>
                 {' · '}
-                <a href="/bazi" className="text-[#2D2640] underline underline-offset-2 hover:text-[#FF8FA3] transition-colors">BaZi</a>
+                <a href="/bazi" className="text-ink underline underline-offset-2 hover:text-clay-deep transition-colors">BaZi</a>
                 {' · '}
-                <a href="/numerology" className="text-[#2D2640] underline underline-offset-2 hover:text-[#FF8FA3] transition-colors">Numerology</a>
+                <a href="/numerology" className="text-ink underline underline-offset-2 hover:text-clay-deep transition-colors">Numerology</a>
               </p>
             </section>
           </>

@@ -56,13 +56,13 @@ export function SendResultsEmail({ type, data, className, defaultEmail = '' }: S
   if (status === 'success') {
     return (
       <div className={cn('text-center py-6 animate-fade-in-up', className)}>
-        <div className="w-12 h-12 rounded-full bg-[#8A8099]/20 flex items-center justify-center mx-auto mb-4">
-          <svg className="w-6 h-6 text-[#8A8099]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="w-12 h-12 rounded-full bg-sage-deep/20 flex items-center justify-center mx-auto mb-4">
+          <svg className="w-6 h-6 text-ink-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <p className="text-[#2D2640] font-medium mb-1">Sent!</p>
-        <p className="text-[#655E78] text-sm">Check your inbox for your results.</p>
+        <p className="text-ink font-medium mb-1">Sent!</p>
+        <p className="text-ink-soft text-sm">Check your inbox for your results.</p>
       </div>
     );
   }
@@ -79,17 +79,17 @@ export function SendResultsEmail({ type, data, className, defaultEmail = '' }: S
             onChange={(e) => setEmail(e.target.value)}
             placeholder="your@email.com"
             className={cn(
-              'flex-1 px-5 py-4 rounded-lg border bg-white text-[#2D2640] placeholder:text-[#655E78]',
-              'focus:outline-none focus:ring-2 focus:ring-[#8A8099]/30 focus:border-[#8A8099]/50',
+              'flex-1 px-5 py-4 rounded-lg border bg-card text-ink placeholder:text-ink-soft',
+              'focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep/50',
               'transition-colors duration-200',
-              status === 'error' ? 'border-red-300' : 'border-[#2D2640]/10'
+              status === 'error' ? 'border-red-300' : 'border-ink/10'
             )}
             disabled={status === 'loading'}
           />
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="px-8 py-4 bg-[#8A8099] hover:bg-[#A89080] text-white rounded-lg whitespace-nowrap transition-colors disabled:opacity-50"
+            className="px-8 py-4 bg-sage-deep hover:bg-[#A89080] text-white rounded-lg whitespace-nowrap transition-colors disabled:opacity-50"
           >
             {status === 'loading' ? 'Sending...' : 'Email my results'}
           </button>
@@ -100,9 +100,9 @@ export function SendResultsEmail({ type, data, className, defaultEmail = '' }: S
             type="checkbox"
             checked={subscribeToNewsletter}
             onChange={(e) => setSubscribeToNewsletter(e.target.checked)}
-            className="w-4 h-4 rounded border-[#2D2640]/20 accent-[#8A8099]"
+            className="w-4 h-4 rounded border-ink/20 accent-sage-deep"
           />
-          <span className="text-sm text-[#655E78]">
+          <span className="text-sm text-ink-soft">
             Also receive occasional notes from Lunar Playground
           </span>
         </label>
