@@ -20,12 +20,12 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'birth-chart-meaning',
     title: 'Birth Chart Meaning: What It Is and What It Reveals About You',
-    description: 'Discover the true meaning of your birth chart. Learn what it reveals about your personality, life themes, and timing cycles in astrology.',
+    description: 'What your birth chart actually says about you: your personality, the themes that keep repeating, and when things tend to shift.',
     readingTime: '8 min',
     category: 'birth chart',
     publishedDate: '2026-03-02',
     metaTitle: 'Birth Chart Meaning: What It Reveals About You',
-    metaDescription: 'Discover the true meaning of your birth chart. Learn what it reveals about your personality, life themes, and timing cycles in astrology.',
+    metaDescription: 'What your birth chart actually says about you: your personality, the themes that keep repeating, and when things tend to shift.',
     faq: [
       {
         question: 'What is a birth chart in astrology?',
@@ -150,12 +150,12 @@ And self-understanding changes decisions.
   {
     slug: 'sun-moon-rising-meaning',
     title: 'Sun, Moon, Rising Meaning: The Big Three in Astrology Explained',
-    description: 'Learn what your Sun, Moon, and Rising signs mean in astrology. Discover how the Big Three shape your personality and emotional world.',
+    description: 'What your Sun, Moon and Rising signs mean, and why the three together explain you better than your Sun sign alone.',
     readingTime: '7 min',
     category: 'birth chart',
     publishedDate: '2026-03-02',
     metaTitle: 'Sun, Moon, Rising Meaning: The Big Three Explained',
-    metaDescription: 'Learn what your Sun, Moon, and Rising signs mean in astrology. Discover how the Big Three shape your personality and emotional world.',
+    metaDescription: 'What your Sun, Moon and Rising signs mean, and why the three together explain you better than your Sun sign alone.',
     faq: [
       {
         question: 'What does Sun, Moon, and Rising mean?',
@@ -163,11 +163,11 @@ And self-understanding changes decisions.
       },
       {
         question: 'Why is Rising sign important?',
-        answer: 'Your Rising sign determines your house placements and structures your entire chart. It also shapes first impressions and how you instinctively navigate the world.',
+        answer: 'Your Rising sign determines your house placements and structures your entire chart. It also shapes first impressions and how you instinctively move through the world.',
       },
       {
         question: 'Is Moon sign more accurate than Sun sign?',
-        answer: 'Many people find their Moon sign resonates more emotionally because it describes their inner needs, reactions, and comfort patterns rather than their outward identity.',
+        answer: 'Many people relate to their Moon sign more emotionally because it describes their inner needs, reactions, and comfort patterns rather than their outward identity.',
       },
       {
         question: 'Can I find my Rising sign without birth time?',
@@ -217,7 +217,7 @@ This is the part of you that shows up in private. It governs your reactions, you
 
 Two people with the same Sun sign can feel completely different if their Moon signs differ.
 
-Your Moon is often the reason relationships either feel deeply aligned or subtly off.
+Your Moon is often the reason relationships either feel right or slightly off.
 
 ## Your Rising Sign: Your First Impression and Life Lens
 
@@ -237,7 +237,7 @@ Most daily horoscopes are written based on Sun signs alone.
 
 But your lived experience is shaped by your Moon and Rising just as much, if not more.
 
-For example, if you are a bold Aries Sun but have a sensitive Cancer Moon, you may appear confident but feel deeply protective and emotional underneath. If you are a practical Virgo Sun with a Leo Rising, people may experience you as expressive and charismatic even if you feel analytical internally.
+For example, if you are a bold Aries Sun but have a sensitive Cancer Moon, you may appear confident but feel protective and emotional underneath. If you are a practical Virgo Sun with a Leo Rising, people may experience you as expressive and charismatic even if you feel analytical internally.
 
 The Big Three explain the contradictions.
 
@@ -271,12 +271,12 @@ And your system makes sense.
   {
     slug: 'saturn-return-meaning',
     title: 'Saturn Return Meaning: The Cycle That Grows You Up',
-    description: 'Discover what Saturn return means, what age it happens, and how this powerful astrology cycle reshapes your identity, career, and relationships.',
+    description: 'What a Saturn return is, the age it hits, and why it shakes up your identity, work and relationships for a couple of years.',
     readingTime: '8 min',
     category: 'practical',
     publishedDate: '2026-03-02',
     metaTitle: 'Saturn Return Meaning: What Happens at 27 to 30',
-    metaDescription: 'Discover what Saturn return means, what age it happens, and how this powerful astrology cycle reshapes your identity, career, and relationships.',
+    metaDescription: 'What a Saturn return is, the age it hits, and why it shakes up your identity, work and relationships for a couple of years.',
     faq: [
       {
         question: 'What age does Saturn return happen?',
@@ -376,7 +376,7 @@ After your Saturn return, most people feel clearer. More stable. Less interested
 
 You stop trying to be impressive. You start trying to be solid.
 
-## How to Navigate Your Saturn Return Well
+## How to Handle Your Saturn Return Well
 
 First, stop catastrophizing it.
 
@@ -412,12 +412,12 @@ And that changes everything.
   {
     slug: 'mercury-retrograde-meaning',
     title: 'Mercury Retrograde Meaning: What Actually Happens and Why It Is Not the Villain',
-    description: 'Discover the true meaning of Mercury retrograde, how often it happens, and how to navigate communication, travel, and contracts with clarity.',
+    description: 'What Mercury retrograde actually is, how often it happens, and how to handle messages, travel and contracts while it lasts.',
     readingTime: '7 min',
     category: 'practical',
     publishedDate: '2026-03-02',
     metaTitle: 'Mercury Retrograde Meaning: What Really Happens',
-    metaDescription: 'Discover the true meaning of Mercury retrograde, how often it happens, and how to navigate communication, travel, and contracts with clarity.',
+    metaDescription: 'What Mercury retrograde actually is, how often it happens, and how to handle messages, travel and contracts while it lasts.',
     faq: [
       {
         question: 'What does Mercury retrograde mean in astrology?',
@@ -519,18 +519,18 @@ Revisit unfinished projects. Edit what you rushed. Organize what feels scattered
 
 This period is excellent for refinement. When Mercury moves direct again, decisions often feel clearer and more stable.
 
-It is not a cosmic punishment. It is a scheduled recalibration.
+It is not a punishment from the universe. It is a scheduled recalibration.
     `,
   },
   {
     slug: 'astrocartography-meaning',
     title: 'Astrocartography Meaning: How Location Changes Your Destiny',
-    description: 'Discover how astrocartography maps your birth chart onto the world and reveals where love, career, and growth are most activated.',
+    description: 'How astrocartography lays your birth chart over a map of the world, and how to spot where love, work and growth come easier for you.',
     readingTime: '8 min',
     category: 'astrocartography',
     publishedDate: '2026-03-02',
     metaTitle: 'Astrocartography Meaning: Where You Thrive in the World',
-    metaDescription: 'Discover how astrocartography maps your birth chart onto the world and reveals where love, career, and growth are most activated.',
+    metaDescription: 'How astrocartography lays your birth chart over a map of the world, and how to spot where love, work and growth come easier for you.',
     faq: [
       {
         question: 'What is astrocartography in astrology?',
@@ -552,7 +552,7 @@ It is not a cosmic punishment. It is a scheduled recalibration.
     body: `
 Have you ever traveled somewhere and felt instantly alive?
 
-Or moved to a city that looked perfect on paper but quietly drained you?
+Or moved to a city that looked perfect on paper but slowly drained you?
 
 Sometimes it is not the job. Not the relationship. Not your mindset.
 
@@ -560,7 +560,7 @@ Sometimes it is the location.
 
 Astrocartography is the branch of astrology that maps your birth chart onto the world. It shows where your planetary energies are strongest and how different places activate different parts of you.
 
-In other words, your chart does not just describe who you are. It describes where you thrive.
+In other words, your chart can describe where you thrive as well as who you are.
 
 ## What Is Astrocartography?
 
@@ -646,7 +646,7 @@ Strategy is everything.
 
 Generate your free astrocartography map to see where your planetary lines fall across the globe.
 
-For a full interpretation, a Relocation Report ($15) maps all your major planetary lines and reveals your top three cities matched to your goals. If you want to understand the system deeply enough to evaluate any city yourself, the Read Your Own Chart Course ($5) teaches you the framework.
+For a full interpretation, a Relocation Report ($15) maps all your major planetary lines and reveals your top three cities matched to your goals. If you want to understand it well enough to size up any city yourself, the Read Your Own Chart Course ($5) teaches you the framework.
 
 Because the place calling you is not always accidental.
 
@@ -656,12 +656,12 @@ And sometimes moving is the most strategic decision you can make.
   {
     slug: 'bazi-explained',
     title: 'BaZi Explained: The Chinese Astrology System That Maps Your Destiny Blueprint',
-    description: 'BaZi explained in clear terms. Discover how Chinese astrology and the Four Pillars of Destiny reveal wealth cycles, career alignment, relationships, and 10-year luck timing.',
+    description: 'BaZi in plain English: how the Four Pillars of Destiny describe your wealth cycles, career, relationships and 10-year luck periods.',
     readingTime: '10 min',
     category: 'bazi',
     publishedDate: '2026-03-02',
     metaTitle: 'BaZi Explained: Chinese Astrology & The Four Pillars of Destiny',
-    metaDescription: 'BaZi explained in clear terms. Discover how Chinese astrology and the Four Pillars of Destiny reveal wealth cycles, career alignment, relationships, and 10-year luck timing.',
+    metaDescription: 'BaZi in plain English: how the Four Pillars of Destiny describe your wealth cycles, career, relationships and 10-year luck periods.',
     faq: [
       {
         question: 'What does BaZi mean?',
@@ -687,7 +687,7 @@ And sometimes moving is the most strategic decision you can make.
     body: `
 If you have ever spiralled at 2am wondering why certain patterns in your life repeat with suspicious consistency, this is for you.
 
-You might think astrology begins and ends with your birth chart, your Sun sign, or whatever Mercury is doing this week. But there is another system that operates differently. Older. Structured. Mathematical. Quietly precise.
+You might think astrology begins and ends with your birth chart, your Sun sign, or whatever Mercury is doing this week. But there is another system that operates differently. Older. Structured. Mathematical. Precise, without the fuss.
 
 It is called BaZi.
 
@@ -739,7 +739,7 @@ Grounded. Structural. And yes, still mystical.
 
 ## How BaZi Is Different From Western Astrology
 
-Western astrology is deeply psychological and symbolic. It interprets planetary placements through archetypes and houses, offering insight into personality and life themes.
+Western astrology is psychological and symbolic at heart. It interprets planetary placements through archetypes and houses, offering insight into personality and life themes.
 
 BaZi, on the other hand, is elemental and strategic. It examines how energy flows through your chart and how external cycles activate or challenge that structure over time.
 
@@ -765,7 +765,7 @@ That is not fatalism. That is strategy.
 
 Generate your free BaZi chart to see your Day Master, Five Elements balance, and elemental patterns.
 
-For a full interpretation with timing insights and practical guidance, a BaZi Reading ($50) breaks down your Four Pillars, Luck Cycles, and strategic direction. Or if you want the complete picture across systems, The Complete Architecture ($139) integrates your natal chart, BaZi, Human Design, and relocation report into one unified reading.
+I don't offer paid BaZi readings right now, so the free chart is the place to start. If you want a full written reading, the Natal Chart Reading ($15) goes through your Western chart in depth and ends with a 30-day plan to put it to use.
 
 Because understanding your structure is not limiting.
 
@@ -862,7 +862,7 @@ That is not superstition. That is timing awareness.
 
 Not all Luck Cycles feel gentle.
 
-Some introduce elements that directly clash with your core Day Master. These phases can feel disruptive, demanding, or deeply transformative.
+Some introduce elements that directly clash with your core Day Master. These phases can feel disruptive, demanding, or life-changing.
 
 People often describe these decades as identity shifts, career collapses that lead to reinvention, major relocations, power struggles, spiritual awakenings, or unexpected financial volatility.
 
@@ -876,7 +876,7 @@ Intensity is not punishment. It is recalibration.
 
 Generate your free BaZi chart to see your Day Master and elemental balance.
 
-A BaZi Reading ($50) reveals your full Luck Cycle timeline and shows which decades support expansion and which demand consolidation. For the complete cross-system view, The Complete Architecture ($139) layers your Luck Cycles with natal astrology, Human Design, and relocation data.
+The free chart shows your Luck Cycles too. I don't offer paid BaZi readings right now, but if a move is part of what you're weighing up, the Relocation Report ($15) shows where in the world your chart works best.
 
 Because life is cyclical.
 
@@ -888,12 +888,12 @@ You start working with it.
   {
     slug: 'why-i-combine-western-astrology-bazi-human-design',
     title: 'Why I Combine Western Astrology, BaZi and Human Design',
-    description: 'Discover why combining Western astrology, BaZi, and Human Design creates deeper clarity. Learn how cross-system readings reveal identity, timing, and life direction.',
+    description: 'Why I look at Western astrology, BaZi and Human Design side by side, and what it means when all three point the same way.',
     readingTime: '7 min',
     category: 'cross-system',
     publishedDate: '2026-03-02',
     metaTitle: 'Western Astrology vs BaZi vs Human Design: Why I Combine All Three',
-    metaDescription: 'Discover why combining Western astrology, BaZi, and Human Design creates deeper clarity. Learn how cross-system readings reveal identity, timing, and life direction.',
+    metaDescription: 'Why I look at Western astrology, BaZi and Human Design side by side, and what it means when all three point the same way.',
     faq: [
       {
         question: 'Can you combine Western astrology with BaZi?',
@@ -947,7 +947,7 @@ It reveals your energetic structure. Your strengths. Your pressure points. Your 
 
 BaZi is less psychological and more structural. It explains why one decade feels expansive and another feels demanding. It tracks cycles in a way that is strategic and grounded.
 
-But it does not focus deeply on emotional processing or shadow integration in the same symbolic way Western astrology does.
+But it spends less time on emotional processing or shadow integration in the same symbolic way Western astrology does.
 
 It tells you the architecture.
 
@@ -987,42 +987,26 @@ That is confirmation.
 
 ## What Cross-System Clarity Actually Does
 
-When you receive a cross-system reading, you stop asking surface-level questions and start seeing your core identity, your repeating karmic themes, your wealth cycles, your relationship patterns, your correct decision-making strategy, and your ideal environments for growth.
+Put the three side by side and the same themes keep coming up: how you make decisions, what you keep repeating in love, where you do your best work. The overlap is the useful part. When three different methods point at the same thing, it's worth paying attention to.
 
-Instead of fragmented insight, you get alignment.
+## Why I Narrowed It Down
 
-And alignment feels calm.
+After years of studying these one at a time, I realised something simple. Most people don't need more information about themselves. They need to know what to do with what they already know.
 
-## Why I Created The Complete Architecture
+So the paid readings now focus on the two questions people actually bring me: who am I, and where should I be? The Natal Chart Reading ($15) covers the first and the Relocation Report ($15) covers the second, or you can get both for $20. Each one ends with a 30-day plan.
 
-After years of studying these systems individually, I realized something simple.
-
-Most people do not need more information.
-
-They need integration.
-
-That is why I created two core synthesis readings.
-
-The Integrated Profile ($99) blends natal astrology, BaZi, and Human Design into cross-system personality clarity.
-
-The Complete Architecture ($139) adds relocation astrology and deeper timing analysis for those navigating major life decisions.
-
-For those who want to start with a single system, individual readings are available: Natal Chart Reading ($15), BaZi Reading ($50), or Human Design Reading ($35).
-
-Because destiny is multi-dimensional.
-
-And you deserve to see the whole picture.
+BaZi, Human Design and numerology are still here as free tools, so you can see what each one says about you and compare.
     `,
   },
   {
     slug: 'karmic-relationships-astrology',
     title: 'Karmic Relationships in Astrology: Why Some Connections Feel Fated',
-    description: 'Explore what karmic relationships mean in astrology. Learn the chart indicators of fated connections and how to navigate intense bonds with awareness.',
+    description: 'Explore what karmic relationships mean in astrology. Learn the chart indicators of fated connections and how to handle intense bonds with your eyes open.',
     readingTime: '8 min',
     category: 'compatibility',
     publishedDate: '2026-03-02',
     metaTitle: 'Karmic Relationships in Astrology: Why Some Connections Feel Fated',
-    metaDescription: 'Explore what karmic relationships mean in astrology. Learn the chart indicators of fated connections and how to navigate intense bonds with awareness.',
+    metaDescription: 'Explore what karmic relationships mean in astrology. Learn the chart indicators of fated connections and how to handle intense bonds with your eyes open.',
     faq: [
       {
         question: 'What is a karmic relationship in astrology?',
@@ -1080,7 +1064,7 @@ Certain placements in synastry tend to show karmic themes.
 
 **Pluto connections.** Pluto contacts create intensity. Power dynamics surface. Emotional depth increases. These connections often feel obsessive or magnetic because Pluto reveals what is hidden beneath the surface.
 
-**12th house overlays.** When someone's planets fall in your 12th house, the connection can feel spiritual, elusive, or deeply private. It often carries an undercurrent of something unfinished.
+**12th house overlays.** When someone's planets fall in your 12th house, the connection can feel spiritual, elusive, or very private. It often carries an undercurrent of something unfinished.
 
 ## Why Karmic Relationships Feel So Intense
 
@@ -1100,13 +1084,13 @@ Some are. Some are not.
 
 The purpose of a karmic relationship is evolution, not necessarily permanence.
 
-Some karmic bonds transform into stable, deeply aligned partnerships. Others serve their purpose and dissolve once the lesson integrates.
+Some karmic bonds transform into stable, well-matched partnerships. Others serve their purpose and dissolve once the lesson integrates.
 
 Neither outcome is failure.
 
 The question is not "Will this last?" but "Am I growing?"
 
-## How to Navigate Karmic Relationships
+## How to Handle Karmic Relationships
 
 First, stop romanticizing pain as proof of depth.
 
@@ -1130,12 +1114,12 @@ And that pattern lives in your chart.
   {
     slug: 'human-design-types-explained',
     title: 'Human Design Types Explained: How You Are Designed to Move Through Life',
-    description: 'Discover the five Human Design types and learn your Strategy, Authority, and how to make decisions with less resistance and more alignment.',
+    description: 'The five Human Design types, plus Strategy and Authority, and how each type makes decisions without forcing it.',
     readingTime: '9 min',
     category: 'human-design',
     publishedDate: '2026-03-02',
     metaTitle: 'Human Design Types Explained: Strategy, Authority & Your Type',
-    metaDescription: 'Discover the five Human Design types and learn your Strategy, Authority, and how to make decisions with less resistance and more alignment.',
+    metaDescription: 'The five Human Design types, plus Strategy and Authority, and how each type makes decisions without forcing it.',
     faq: [
       {
         question: 'What is Human Design?',
@@ -1143,7 +1127,7 @@ And that pattern lives in your chart.
       },
       {
         question: 'What are the five Human Design types?',
-        answer: 'The five types are Manifestor, Generator, Manifesting Generator, Projector, and Reflector. Each has a distinct strategy for navigating life with less resistance.',
+        answer: 'The five types are Manifestor, Generator, Manifesting Generator, Projector, and Reflector. Each has a distinct strategy for moving through life with less resistance.',
       },
       {
         question: 'Do I need my birth time for Human Design?',
@@ -1219,7 +1203,7 @@ Projectors make up about 20% of the population. Their challenge is recognizing t
 
 ### Reflector
 
-Reflectors are rare and deeply sensitive to their environment. They sample and mirror the energy around them, making them powerful indicators of collective health.
+Reflectors are rare and highly sensitive to their environment. They sample and mirror the energy around them, making them powerful indicators of collective health.
 
 **Strategy:** Wait a full lunar cycle before major decisions.
 **Signature:** Surprise.
@@ -1267,16 +1251,16 @@ And flow has a very specific structure.
   {
     slug: 'numerology-life-path-meaning',
     title: 'Numerology and Life Path Numbers: What Your Numbers Reveal About You',
-    description: 'Discover what numerology reveals about your life purpose, talents, and growth areas. Learn how Life Path numbers and missing numbers shape your experience.',
+    description: 'What numerology says about your purpose, talents and growth areas, from your Life Path number to the numbers missing from your birthday.',
     readingTime: '8 min',
     category: 'numerology',
     publishedDate: '2026-03-02',
     metaTitle: 'Numerology Life Path Numbers: What Your Numbers Reveal',
-    metaDescription: 'Discover what numerology reveals about your life purpose, talents, and growth areas. Learn how Life Path numbers and missing numbers shape your experience.',
+    metaDescription: 'What numerology says about your purpose, talents and growth areas, from your Life Path number to the numbers missing from your birthday.',
     faq: [
       {
         question: 'What is a Life Path number?',
-        answer: 'Your Life Path number is calculated from your full date of birth and represents your core life purpose, natural strengths, and the themes that shape your journey.',
+        answer: 'Your Life Path number is calculated from your full date of birth and represents your core life purpose, natural strengths, and the themes that keep showing up in your life.',
       },
       {
         question: 'How do I calculate my Life Path number?',
@@ -1292,7 +1276,7 @@ And flow has a very specific structure.
       },
     ],
     body: `
-Numbers are not just counting tools. They carry frequency.
+In numerology, numbers carry meaning as well as quantity.
 
 If that sounds abstract, consider this: your date of birth is not arbitrary. The specific combination of digits you were born under creates patterns that repeat throughout your life.
 
@@ -1328,7 +1312,7 @@ Each Life Path carries distinct qualities:
 
 **Life Path 4: The Builder.** Disciplined, reliable, methodical. Here to create lasting structures and bring vision into tangible form.
 
-**Life Path 5: The Explorer.** Adventurous, adaptable, freedom-seeking. Here to experience variety and help others embrace change.
+**Life Path 5: The Explorer.** Adventurous, adaptable, freedom-seeking. Here to experience variety and help others welcome change.
 
 **Life Path 6: The Nurturer.** Responsible, caring, community-oriented. Here to support, heal, and create beauty in your environment.
 
@@ -1346,7 +1330,7 @@ One of the most insightful aspects of numerology is the concept of missing numbe
 
 When certain digits do not appear anywhere in your birth date, those numbers represent qualities you are here to develop consciously.
 
-For example, if you are missing the number 1, self-reliance and independent initiative may feel uncomfortable but necessary for your growth. If you are missing the number 5, embracing change and flexibility may be a recurring life lesson.
+For example, if you are missing the number 1, self-reliance and independent initiative may feel uncomfortable but necessary for your growth. If you are missing the number 5, learning to welcome change may be a recurring life lesson.
 
 Missing numbers are not weaknesses. They are growth invitations.
 
@@ -1378,7 +1362,7 @@ Generate your free numerology profile to see your Life Path, Birthday number, Ta
 
 For a deeper interpretation of how your numbers connect with your full chart, The Integrated Profile ($99) integrates numerology themes alongside your natal chart, BaZi, and Human Design.
 
-Because numbers are not just math.
+Because in numerology, numbers mean more than their value.
 
 They are messages.
 
@@ -1388,12 +1372,12 @@ And yours have been waiting for you to read them.
   {
     slug: 'chinese-zodiac-explained',
     title: 'Chinese Zodiac Explained: Your Animal Sign, Element, and What It Actually Means',
-    description: 'Discover what your Chinese zodiac animal sign and element reveal about your personality, strengths, compatibility, and career tendencies.',
+    description: 'What your Chinese zodiac animal and element say about your personality, strengths, love matches and work.',
     readingTime: '8 min',
     category: 'chinese-zodiac',
     publishedDate: '2026-03-02',
     metaTitle: 'Chinese Zodiac Explained: Your Animal Sign & Element',
-    metaDescription: 'Discover what your Chinese zodiac animal sign and element reveal about your personality, strengths, compatibility, and career tendencies.',
+    metaDescription: 'What your Chinese zodiac animal and element say about your personality, strengths, love matches and work.',
     faq: [
       {
         question: 'What is the Chinese zodiac?',
@@ -1445,7 +1429,7 @@ The layers matter.
 
 **Tiger.** Bold, magnetic, unpredictable. The force of nature who commands attention without trying.
 
-**Rabbit.** Graceful, diplomatic, perceptive. The quiet observer who navigates complexity with elegance.
+**Rabbit.** Graceful, diplomatic, perceptive. The quiet observer who handles complicated situations with elegance.
 
 **Dragon.** Charismatic, ambitious, visionary. The one who dreams large and has the energy to match.
 
@@ -1513,12 +1497,12 @@ Understanding your full elemental blueprint is where the real insight begins.
   {
     slug: 'astrology-compatibility-beyond-sun-signs',
     title: 'Astrology Compatibility: Why Sun Sign Matching Is Not Enough',
-    description: 'Learn why true astrological compatibility goes beyond Sun signs. Discover how Moon signs, Venus, Mars, and synastry reveal relationship dynamics.',
+    description: 'Why real compatibility goes beyond Sun signs, and what your Moon, Venus and Mars say about how you love.',
     readingTime: '7 min',
     category: 'compatibility',
     publishedDate: '2026-03-02',
     metaTitle: 'Astrology Compatibility: Beyond Sun Sign Matching',
-    metaDescription: 'Learn why true astrological compatibility goes beyond Sun signs. Discover how Moon signs, Venus, Mars, and synastry reveal relationship dynamics.',
+    metaDescription: 'Why real compatibility goes beyond Sun signs, and what your Moon, Venus and Mars say about how you love.',
     faq: [
       {
         question: 'Are Sun sign compatibility charts accurate?',
@@ -1554,7 +1538,7 @@ They are about emotional needs (Moon), love languages (Venus), physical chemistr
 
 Two people with "compatible" Sun signs can have wildly clashing Moon signs, creating emotional friction that Sun sign charts never predicted.
 
-Two people with "incompatible" Sun signs can have deeply harmonious Venus and Moon connections that make the relationship feel effortless.
+Two people with "incompatible" Sun signs can have very harmonious Venus and Moon connections that make the relationship feel effortless.
 
 The full picture matters.
 
@@ -1606,7 +1590,7 @@ Saturn compatibility answers the question: Can this relationship hold weight?
 
 ## Beyond Two Charts
 
-Compatibility is not just about matching placements. It is about understanding dynamics.
+Compatibility is about how two charts work together, more than whether the placements match.
 
 Every relationship has areas of harmony and areas of tension. The question is not "Are we compatible?" but "Do we understand how we work together?"
 

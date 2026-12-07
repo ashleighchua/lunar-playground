@@ -187,7 +187,7 @@ You step back mentally. You explain, rationalise, or reframe. You aim to restore
 Things stay calm. You feel composed. No one is overwhelmed.
 
 **Long-term cost**
-Distance quietly grows. Needs go unspoken. You may feel unseen despite being deeply thoughtful and considerate.
+Distance grows without anyone saying so. Needs go unspoken. You may feel unseen despite being thoughtful and considerate.
 
 This is not avoidance. It's self-protection through clarity.`,
 
@@ -243,7 +243,7 @@ You think about it instead of feeling it. You seek perspective rather than prese
 Things stay clear. You feel composed. Overwhelm is avoided.
 
 **Long-term cost**
-Intimacy stays shallow. Understanding replaces connection. You may be deeply thoughtful but emotionally absent.
+Intimacy stays shallow. Understanding replaces connection. You may be thoughtful but emotionally absent.
 
 This is not detachment. It's self-protection through objectivity.`,
 
@@ -301,7 +301,7 @@ To others, this can look like criticism or perfectionism.
 Internally, it feels like serving endlessly while hoping someone will finally serve you.`,
 
   Libra: `You want meaningful connection, but not at the cost of autonomy.
-You care deeply, but you need space to process before you can stay present.
+You care a lot, but you need space to process before you can stay present.
 
 To others, this can look like detachment.
 Internally, it feels like trying to hold two truths at once.`,
@@ -328,7 +328,7 @@ Internally, it feels like building constantly while wondering if any of it actua
 You care about humanity, but struggle with individual emotional demands.
 
 To others, this can look like coldness or aloofness.
-Internally, it feels like caring deeply while standing slightly apart.`,
+Internally, it feels like caring a lot while standing slightly apart.`,
 
   Pisces: `You want to merge, but you also need to exist as a separate self.
 You need connection, but you also fear losing yourself in it.

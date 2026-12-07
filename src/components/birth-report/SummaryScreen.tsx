@@ -176,14 +176,14 @@ export function SummaryScreen({
         <div className="bg-gradient-to-br from-ink to-[#3D3D3D] rounded-2xl p-6 md:p-8 text-center mb-8">
           <p className="text-paper/50 text-xs uppercase tracking-wider mb-2">Full natal chart reading</p>
           <h3 className="font-serif text-2xl md:text-3xl text-paper mb-3">
-            Unlock your complete chart
+            Get your complete chart
           </h3>
           <p className="text-paper/70 text-sm mb-2 max-w-md mx-auto">
             Get all 9 sections with personalized insights on your decision-making, emotional patterns, relationships, career, and more.
           </p>
           <p className="text-clay-deep text-2xl font-serif mb-5">$15</p>
           <div className="max-w-xs mx-auto">
-            <CheckoutButton productId="natal-chart" label="Unlock Now" />
+            <CheckoutButton productId="natal-chart" label="Get the full reading" />
           </div>
         </div>
 
@@ -226,7 +226,7 @@ export function SummaryScreen({
           <p className="text-xs text-ink-soft text-center max-w-xl mx-auto">
             This report uses astrology as a reflective framework, not prediction.
             It describes tendencies and patterns, not certainties.
-            Take what resonates. Leave what doesn&apos;t.
+            Keep what fits. Leave what doesn&apos;t.
           </p>
         </div>
       </div>

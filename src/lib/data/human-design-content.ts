@@ -80,15 +80,15 @@ export const typeContent: Record<string, HDTypeContent> = {
     signature: 'Satisfaction',
     percentage: '~37% of population',
     overview:
-      'Generators are the life force of the planet, the builders and sustainers of civilization. You have a defined Sacral center, which gives you a consistent, renewable source of energy. But only when that energy is engaged with work and activities that genuinely light you up. When you are doing what you love, your energy is virtually inexhaustible. When you are forcing yourself through tasks that do not resonate, you feel drained and frustrated.\n\nYour aura is open and enveloping, drawing life and opportunities toward you. This is why your strategy is to respond rather than initiate. The universe sends you things to respond to. People, situations, opportunities. And your Sacral center gives you a clear gut response: an enthusiastic "uh-huh" (yes) or a contracting "unh-unh" (no). Trusting this response is the key to living a satisfying life.',
+      'Generators are the life force of the planet, the builders and sustainers of civilization. You have a defined Sacral center, which gives you a consistent, renewable source of energy. But only when that energy is engaged with work and activities that genuinely light you up. When you are doing what you love, your energy is virtually inexhaustible. When you are forcing yourself through tasks that do not light you up, you feel drained and frustrated.\n\nYour aura is open and enveloping, drawing life and opportunities toward you. This is why your strategy is to respond rather than initiate. The universe sends you things to respond to. People, situations, opportunities. And your Sacral center gives you a clear gut response: an enthusiastic "uh-huh" (yes) or a contracting "unh-unh" (no). Trusting this response is the key to living a satisfying life.',
     strengths:
       'Your sustainable life force energy is your greatest gift. When engaged with the right work, you can produce at extraordinary levels for extended periods without burning out. You have a magnetic quality that draws the right opportunities to you. Your gut responses are remarkably accurate when you learn to trust them. You are the backbone of any team or community, bringing dedication, persistence, and a deep capacity for mastery.',
     challenges:
       'Your primary challenge is learning to wait to respond rather than initiating from the mind. Society conditions Generators to "go out and make it happen," but this leads to frustration and exhaustion. You may also struggle with quitting things that no longer serve you, staying in jobs or relationships out of obligation rather than genuine Sacral response. Learning to honor your gut feelings. Even when they contradict logic. Is essential to your wellbeing.',
     career:
-      'You thrive in work that you genuinely love and that engages your Sacral energy. Mastery is your path. You are designed to become deeply skilled in your chosen field through sustained, passionate engagement. The specific field matters less than your response to it. Pay attention to what makes your Sacral light up and pursue that, regardless of external expectations. You are at your best when your work feels like play.',
+      'You thrive in work that you genuinely love and that engages your Sacral energy. Mastery is your path. You are designed to become highly skilled in your chosen field through sustained, passionate engagement. The specific field matters less than your response to it. Pay attention to what makes your Sacral light up and pursue that, regardless of external expectations. You are at your best when your work feels like play.',
     relationships:
-      'In relationships, you are warm, loyal, and deeply committed. Your open aura naturally draws people to you, and your Sacral energy creates a warm, inviting presence. You need a partner who understands your need to follow your gut responses and who does not pressure you into commitments that do not feel right. The key to relationship satisfaction is the same as in all areas of your life: respond honestly to what feels right, and have the courage to say no to what does not.',
+      'In relationships, you are warm, loyal and committed. Your open aura naturally draws people to you, and your Sacral energy creates a warm, inviting presence. You need a partner who understands your need to follow your gut responses and who does not pressure you into commitments that do not feel right. The key to relationship satisfaction is the same as in all areas of your life: respond honestly to what feels right, and have the courage to say no to what does not.',
   },
   'Manifesting Generator': {
     type: 'Manifesting Generator',
@@ -116,7 +116,7 @@ export const typeContent: Record<string, HDTypeContent> = {
     signature: 'Success',
     percentage: '~20% of population',
     overview:
-      'Projectors are the guides, managers, and directors of the Human Design system. You do not have the consistent energy of Generators or the initiating power of Manifestors. Instead, you possess something equally valuable: the ability to see deeply into others, to understand how energy works, and to guide people and systems toward greater efficiency and alignment.\n\nYour aura is focused and absorbing. When you give someone your attention, you penetrate to their core. This is why you are so effective at guiding others: you can see what they cannot see about themselves. However, this focused attention must be invited. When you offer guidance without being asked, it is often met with resistance. When you wait for the invitation, your wisdom is received as the gift it truly is.',
+      'Projectors are the guides, managers, and directors of the Human Design system. You do not have the consistent energy of Generators or the initiating power of Manifestors. Instead, you possess something equally valuable: the ability to see right into people, to understand how energy works, and to guide people and systems toward greater efficiency and alignment.\n\nYour aura is focused and absorbing. When you give someone your attention, you penetrate to their core. This is why you are so effective at guiding others: you can see what they cannot see about themselves. However, this focused attention must be invited. When you offer guidance without being asked, it is often met with resistance. When you wait for the invitation, your wisdom is received as the gift it is.',
     strengths:
       'Your ability to see into the core of people and systems is your superpower. You are a natural strategist, advisor, and manager. You can identify inefficiencies and optimize processes in ways that others simply cannot. When recognized and invited, your guidance has the power to transform individuals, teams, and organizations. You possess a wisdom that comes from observation rather than doing, giving you a perspective that active types often lack.',
     challenges:
@@ -124,7 +124,7 @@ export const typeContent: Record<string, HDTypeContent> = {
     career:
       'You are designed for roles that involve guiding, managing, and advising rather than sustaining physical labor. Management, consulting, coaching, teaching, therapy, human resources, project management, and strategic planning are natural fits. You work best in shorter, focused bursts rather than long hours. The key is finding environments where your insights are recognized and valued. When you are in the right role, you achieve remarkable success with relatively little effort.',
     relationships:
-      'In relationships, you need to be truly seen and recognized for who you are. You thrive with partners who value your insights and who invite your guidance rather than dismissing it. You are deeply perceptive in relationships, often understanding your partner better than they understand themselves. Your challenge is patience. Waiting for the right relationship invitation rather than pursuing connections out of fear of being alone. The right partnership will feel like being truly recognized for the first time.',
+      'In relationships, you need to be seen and recognized for who you are. You thrive with partners who value your insights and who invite your guidance rather than dismissing it. You are perceptive in relationships, often understanding your partner better than they understand themselves. Your challenge is patience. Waiting for the right relationship invitation rather than pursuing connections out of fear of being alone. The right partnership will feel like being recognized for the first time.',
   },
   Reflector: {
     type: 'Reflector',
@@ -134,11 +134,11 @@ export const typeContent: Record<string, HDTypeContent> = {
     signature: 'Surprise',
     percentage: '~1% of population',
     overview:
-      'Reflectors are the rarest type in Human Design, with no defined centers at all. You are completely open to the energies around you, making you an extraordinarily sensitive mirror of your environment. You literally reflect the health and state of the communities and people around you. When your environment is healthy and aligned, you feel wonderful. When it is not, you absorb that dysfunction and feel it deeply.\n\nYour openness is not a weakness. It is a profound gift. You have the unique ability to sample and experience every type of energy, giving you a wisdom about human nature that no other type possesses. Your strategy of waiting a full lunar cycle before making major decisions honors the fact that you experience the world through constantly shifting energies. What feels right on Monday may feel completely different by Thursday, and you need the full cycle to gain clarity.',
+      'Reflectors are the rarest type in Human Design, with no defined centers at all. You are completely open to the energies around you, making you an extraordinarily sensitive mirror of your environment. You literally reflect the health and state of the communities and people around you. When your environment is healthy and aligned, you feel wonderful. When it is not, you absorb that dysfunction and feel it in your body.\n\nYour openness is not a weakness. It is a profound gift. You have the unique ability to sample and experience every type of energy, giving you a wisdom about human nature that no other type possesses. Your strategy of waiting a full lunar cycle before making major decisions honors the fact that you experience the world through constantly shifting energies. What feels right on Monday may feel completely different by Thursday, and you need the full cycle to gain clarity.',
     strengths:
-      'Your complete openness gives you an unparalleled ability to read people and environments. You can sense the health of a community, organization, or relationship with remarkable accuracy. You experience the full spectrum of human energy, giving you a wisdom and empathy that is truly rare. When you are in the right environment, you reflect its best qualities back and amplify them. You are the ultimate barometer of collective wellbeing.',
+      'Your complete openness gives you an unparalleled ability to read people and environments. You can sense the health of a community, organization, or relationship with remarkable accuracy. You experience the full spectrum of human energy, giving you a wisdom and empathy that is rare. When you are in the right environment, you reflect its best qualities back and amplify them. You are the ultimate barometer of collective wellbeing.',
     challenges:
-      'Your openness means you are profoundly affected by your environment. Being in the wrong place with the wrong people can be deeply damaging to your wellbeing. You may struggle with identity, as you experience so many different energies that it can be hard to know which ones are truly yours. Decision-making can be challenging because your experience changes constantly. Learning to wait the full lunar cycle and to prioritize your environment above all else is essential to your health and happiness.',
+      'Your openness means you are profoundly affected by your environment. Being in the wrong place with the wrong people can do real damage to your wellbeing. You may struggle with identity, as you experience so many different energies that it can be hard to know which ones are yours. Decision-making can be challenging because your experience changes constantly. Learning to wait the full lunar cycle and to prioritize your environment above all else is essential to your health and happiness.',
     career:
       'You need to be extremely selective about your work environment, as it will shape your entire experience. You excel in roles where you can evaluate, assess, and reflect. Quality assurance, organizational health consulting, community leadership, counseling, and mediation. You often serve as the "canary in the coal mine" for organizations, sensing dysfunction before others can articulate it. Your work environment matters more than your job title.',
     relationships:
@@ -155,7 +155,7 @@ export const centerContent: Record<string, HDCenterContent> = {
     definedMeaning:
       'You have a consistent source of mental inspiration and pressure to think about the big questions of life. You are naturally drawn to contemplation, philosophical inquiry, and the pursuit of understanding. Your mind generates questions and inspirations in a reliable, consistent way. You may feel a constant mental buzz that drives you to seek answers and understanding.',
     undefinedMeaning:
-      'You are open to being inspired by a wide variety of sources and may feel mental pressure from your environment to think about things that are not truly important to you. You can be easily distracted by other people\'s questions and mental preoccupations. Learning to discern which questions are truly yours and which you have absorbed from others is key. You do not need to answer every question that enters your mind.',
+      'You are open to being inspired by a wide variety of sources and may feel mental pressure from your environment to think about things that do not matter to you. You can be easily distracted by other people\'s questions and mental preoccupations. Learning to discern which questions are yours and which you have absorbed from others is key. You do not need to answer every question that enters your mind.',
   },
   Ajna: {
     name: 'Ajna Center',
@@ -163,7 +163,7 @@ export const centerContent: Record<string, HDCenterContent> = {
     definedMeaning:
       'You have a consistent way of processing and conceptualizing information. Your thinking style is fixed and reliable, giving you mental certainty about your perspectives. You process information through a particular lens. Whether logical, abstract, or experiential. And this consistency is your strength. Others may rely on you for your clear, consistent viewpoint.',
     undefinedMeaning:
-      'You have the gift of mental flexibility. You can see things from multiple perspectives and think in ways that are not fixed to any single approach. However, you may feel pressure to appear certain when you are not, or to hold onto opinions that are not truly yours. Embrace your ability to say "I\'m not sure" and to change your mind. Your open mind is a gift, not a weakness.',
+      'You have the gift of mental flexibility. You can see things from multiple perspectives and think in ways that are not fixed to any single approach. However, you may feel pressure to appear certain when you are not, or to hold onto opinions that are not yours. Give yourself permission to say "I\'m not sure" and to change your mind. Your open mind is a gift, not a weakness.',
   },
   Throat: {
     name: 'Throat Center',
@@ -179,7 +179,7 @@ export const centerContent: Record<string, HDCenterContent> = {
     definedMeaning:
       'You have a fixed sense of identity and direction in life. You know who you are and where you are going, even if you cannot always articulate it. Your sense of self remains stable regardless of your environment or the people around you. You naturally attract the right people and opportunities because your identity signal is clear and consistent. You are a reliable compass for others.',
     undefinedMeaning:
-      'Your sense of identity and direction is fluid, changing based on your environment and the people around you. This is not instability. It is a design feature that allows you to experience many different identities and life directions. You are deeply influenced by place, and finding the right physical environment is essential for your wellbeing. You may feel lost at times, but this openness gives you the ability to understand identity in ways that fixed types cannot.',
+      'Your sense of identity and direction is fluid, changing based on your environment and the people around you. This is not instability. It is a design feature that allows you to experience many different identities and life directions. Place affects you more than it affects most people, so finding the right physical environment is essential for your wellbeing. You may feel lost at times, but this openness gives you the ability to understand identity in ways that fixed types cannot.',
   },
   Heart: {
     name: 'Heart Center (Will/Ego)',
@@ -195,13 +195,13 @@ export const centerContent: Record<string, HDCenterContent> = {
     definedMeaning:
       'You have a powerful, sustainable life force energy that is designed for work and creation. Your Sacral center is like an internal generator that produces energy when engaged with the right activities. You have clear gut responses. An enthusiastic pull toward what is correct for you and a contraction away from what is not. Honor these responses. Your energy is designed to be used up each day, so engage fully with what lights you up.',
     undefinedMeaning:
-      'You do not have your own consistent life force energy and are not designed for sustained work in the traditional sense. You amplify the Sacral energy of others, which can feel exhilarating but also exhausting if you do not know when to step away. You may push past your natural limits because you are borrowing energy, leading to burnout. Learning to work in focused bursts and rest deeply is essential. You are not lazy. You are simply designed to work differently.',
+      'You do not have your own consistent life force energy and are not designed for sustained work in the traditional sense. You amplify the Sacral energy of others, which can feel exhilarating but also exhausting if you do not know when to step away. You may push past your natural limits because you are borrowing energy, leading to burnout. Learning to work in focused bursts and rest properly is essential. You are not lazy. You are simply designed to work differently.',
   },
   'Solar Plexus': {
     name: 'Solar Plexus Center (Emotional)',
     theme: 'Emotions, Feelings & Desire',
     definedMeaning:
-      'You experience a consistent emotional wave that moves between highs and lows. This is not mood disorder. It is your natural emotional rhythm. Your feelings are powerful and reliable sources of information, but clarity never comes in the moment. You must ride the full wave before making important decisions. When you learn to wait through your emotional cycle, your decisions are deeply wise and grounded in emotional truth.',
+      'You experience a consistent emotional wave that moves between highs and lows. This is not mood disorder. It is your natural emotional rhythm. Your feelings are powerful and reliable sources of information, but clarity never comes in the moment. You must ride the full wave before making important decisions. When you learn to wait through your emotional cycle, your decisions are wise and grounded in emotional truth.',
     undefinedMeaning:
       'You are emotionally open, absorbing and amplifying the feelings of those around you. You can experience others\' emotions more intensely than they do themselves, which gives you great empathy but can also be overwhelming. You may avoid confrontation or emotionally charged situations to avoid discomfort. Learning to recognize which emotions are yours and which you have absorbed is essential. Your openness is a gift of emotional wisdom when properly understood.',
   },
@@ -245,21 +245,21 @@ export const authorityContent: Record<string, HDAuthorityContent> = {
     description:
       'Your decision-making authority comes from your Spleen. Your body\'s survival intelligence and in-the-moment intuition. You have a defined Spleen without a defined Solar Plexus or Sacral, which means you receive spontaneous intuitive hits that are remarkably accurate but fleeting.',
     howToUse:
-      'Your Splenic awareness speaks only once, in the moment, and it speaks quietly. It is a subtle knowing, a physical sensation, or a quiet "yes" or "no" that arises spontaneously. The challenge is that your mind may try to override these intuitive hits with logic or analysis. Trust your first instinct. If something feels off, honor that feeling even if you cannot explain it. Your Splenic authority is designed for in-the-moment decisions. Do not wait or overthink, or you may lose the signal.',
+      'Your Splenic awareness speaks only once, in the moment, and it speaks softly. It is a subtle knowing, a physical sensation, or a quiet "yes" or "no" that arises spontaneously. The challenge is that your mind may try to override these intuitive hits with logic or analysis. Trust your first instinct. If something feels off, honor that feeling even if you cannot explain it. Your Splenic authority is designed for in-the-moment decisions. Do not wait or overthink, or you may lose the signal.',
   },
   'Ego Authority': {
     name: 'Ego Authority',
     description:
       'Your decision-making authority comes from your Heart (Will/Ego) center. This is a rare authority that is found only in certain Projectors and Manifestors. Your willpower and sense of personal desire are your most reliable decision-making tools.',
     howToUse:
-      'Ask yourself: "Do I really want this? Is my heart in it?" Your Ego authority makes decisions based on what you truly desire and what serves your self-interest in the highest sense. This is not selfishness. It is honoring that your will is your most reliable compass. If you can make and keep a promise about something, it is right for you. If your heart is not in it, no amount of logic will make it work. Listen to what you want, not what you think you should want.',
+      'Ask yourself: "Do I really want this? Is my heart in it?" Your Ego authority makes decisions based on what you actually want and what serves your self-interest in the highest sense. This is not selfishness. It is honoring that your will is your most reliable compass. If you can make and keep a promise about something, it is right for you. If your heart is not in it, no amount of logic will make it work. Listen to what you want, not what you think you should want.',
   },
   'Self-Projected Authority': {
     name: 'Self-Projected Authority',
     description:
       'Your decision-making authority comes from your G (Self/Identity) center. This authority is unique to Projectors and involves hearing your truth through your own voice. Your identity and sense of direction are your most reliable guides.',
     howToUse:
-      'Talk through your decisions with trusted friends or advisors. Not for their advice, but to hear yourself speak. As you discuss your options out loud, pay attention to which direction feels most aligned with your sense of identity and purpose. Your truth becomes clear through the act of self-expression. Ask yourself: "Does this feel like me? Does this align with my direction?" When a decision resonates with your core identity, you will feel a sense of recognition and rightness.',
+      'Talk through your decisions with trusted friends or advisors. Not for their advice, but to hear yourself speak. As you discuss your options out loud, pay attention to which direction feels most aligned with your sense of identity and purpose. Your truth becomes clear through the act of self-expression. Ask yourself: "Does this feel like me? Does this align with my direction?" When a decision fits who you are, you will feel a sense of recognition and rightness.',
   },
   'Mental/None Authority': {
     name: 'Mental/None Authority',
@@ -276,7 +276,7 @@ export const profileContent: Record<string, { name: string; description: string 
   '1/3': {
     name: 'Investigator / Martyr',
     description:
-      'You build your life on a foundation of deep investigation and hands-on trial and error. Line 1 drives you to research thoroughly and build a solid foundation of knowledge before committing to anything. Line 3 ensures that you learn through direct experience. Including experiences that do not work out. Your life is a process of discovering what is true through both study and lived experimentation. You are resilient, resourceful, and deeply knowledgeable, with a practical wisdom earned through real-world testing.',
+      'You build your life on a foundation of deep investigation and hands-on trial and error. Line 1 drives you to research thoroughly and build a solid foundation of knowledge before committing to anything. Line 3 ensures that you learn through direct experience. Including experiences that do not work out. Your life is a process of discovering what is true through both study and lived experimentation. You are resilient, resourceful, and knowledgeable, with a practical wisdom earned through real-world testing.',
   },
   '1/4': {
     name: 'Investigator / Opportunist',
@@ -326,11 +326,11 @@ export const profileContent: Record<string, { name: string; description: string 
   '6/2': {
     name: 'Role Model / Hermit',
     description:
-      'You are destined to become a living example for others, with natural talents that emerge most fully in your later years. Line 6 unfolds over three life phases: experimentation and trial-and-error (to about age 30), observation and reflection from the "rooftop" (30-50), and authentic role modeling (after 50). Line 2 gives you innate gifts that operate almost unconsciously. Others see your talent before you do. Your life is a journey toward becoming a natural, authentic example of how to live well.',
+      'You are destined to become a living example for others, with natural talents that emerge most fully in your later years. Line 6 unfolds over three life phases: experimentation and trial-and-error (to about age 30), observation and reflection from the "rooftop" (30-50), and authentic role modeling (after 50). Line 2 gives you innate gifts that operate almost unconsciously. Others see your talent before you do. Your life is a slow process of becoming a natural, authentic example of how to live well.',
   },
   '6/3': {
     name: 'Role Model / Martyr',
     description:
-      'You are an eternal experimenter whose life experiences eventually crystallize into profound wisdom and role model energy. Line 6 takes you through three phases of life, while Line 3 ensures that every phase involves direct, hands-on experimentation. Your early life is especially intense with trial-and-error experiences. Your middle years bring some respite as you climb onto the "roof" to observe, though Line 3 never lets you fully disengage from experimentation. In your later years, your hard-won wisdom makes you a deeply authentic and credible role model.',
+      'You are an eternal experimenter whose life experiences eventually crystallize into profound wisdom and role model energy. Line 6 takes you through three phases of life, while Line 3 ensures that every phase involves direct, hands-on experimentation. Your early life is especially intense with trial-and-error experiences. Your middle years bring some respite as you climb onto the "roof" to observe, though Line 3 never lets you fully disengage from experimentation. In your later years, your hard-won wisdom makes you an authentic, credible role model.',
   },
 };

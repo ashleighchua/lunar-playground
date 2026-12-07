@@ -70,7 +70,7 @@ export function TakeawaysSection({ sunSignName, moonSignName }: TakeawaysSection
           {watchFor[sunSignName] && (
             <div className="bg-paper-soft rounded-xl p-5">
               <p className="text-xs tracking-wider uppercase text-[#5A5E64] mb-1">Watch for</p>
-              <p className="text-xs text-ink-soft mb-4">Patterns that emerge quietly under strain</p>
+              <p className="text-xs text-ink-soft mb-4">Patterns that creep in under strain</p>
               <ul className="space-y-3">
                 {watchFor[sunSignName].map((item, i) => {
                   const words = item.split(' ');

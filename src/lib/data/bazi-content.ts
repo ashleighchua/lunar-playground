@@ -45,7 +45,7 @@ export const dayMasterContent: Record<string, DayMasterContent> = {
     yinYang: 'Yin',
     metaphor: 'Like a graceful vine winding around the trellis',
     overview:
-      'Yi Wood is the delicate flower and winding vine. Flexible, elegant, and deeply adaptive. Where Jia Wood stands rigid, you flow around obstacles with grace. Your beauty lies in your gentleness, creativity, and remarkable ability to connect with others. You may appear soft on the surface, but your roots run surprisingly deep.',
+      'Yi Wood is the delicate flower and winding vine. Flexible, elegant and very adaptable. Where Jia Wood stands rigid, you flow around obstacles with grace. Your beauty lies in your gentleness, creativity, and remarkable ability to connect with others. You may appear soft on the surface, but your roots run surprisingly deep.',
     personality:
       'You are kind, artistic, and emotionally perceptive. Your adaptability is your greatest gift. You can read a room in seconds and adjust accordingly. People feel at ease around you, drawn by your warmth and empathy. You have a keen aesthetic sense and appreciate beauty in all its forms. However, your desire to please can sometimes lead you to compromise too much. Learning to stand firm on your core values, even when it feels uncomfortable, is essential for your personal power.',
     career:
@@ -65,7 +65,7 @@ export const dayMasterContent: Record<string, DayMasterContent> = {
     career:
       'The spotlight suits you. Entertainment, media, marketing, public speaking, teaching, and politics are your natural stages. You thrive in roles where you can inspire and motivate others. Your enthusiasm makes you an excellent salesperson and brand ambassador. Leadership positions that involve vision-casting and team rallying play to your strengths. Avoid solitary or behind-the-scenes work that dims your light.',
     relationships:
-      'In love, you are passionate, romantic, and extraordinarily giving. You love grand gestures and making your partner feel special. Your warmth can make anyone feel like the center of the universe. However, your attention can be scattered. Like the sun, you shine on many, which can cause jealousy. A partner who is secure and confident will thrive with you. Learn to focus your warmth on those who truly matter rather than spreading it too thin.',
+      'In love, you are passionate, romantic, and extraordinarily giving. You love grand gestures and making your partner feel special. Your warmth can make anyone feel like the center of the universe. However, your attention can be scattered. Like the sun, you shine on many, which can cause jealousy. A partner who is secure and confident will thrive with you. Learn to focus your warmth on the people who really matter rather than spreading it too thin.',
   },
   Ding: {
     stem: 'Ding',
@@ -75,11 +75,11 @@ export const dayMasterContent: Record<string, DayMasterContent> = {
     overview:
       'Ding Fire is the candlelight, the hearth fire, the gentle flame that guides travelers home. Where Bing Fire blazes indiscriminately, you burn with focused intensity and quiet brilliance. You are the thinker, the strategist, the one who illuminates complex ideas with clarity. Your warmth is intimate rather than expansive.',
     personality:
-      'You are intelligent, perceptive, and quietly passionate. You have an inner fire that fuels deep focus and remarkable insight. People are often surprised by the intensity hidden beneath your calm exterior. You are thoughtful and considerate, preferring quality over quantity in all things. Relationships, work, and experiences. You can be moody and sensitive, and your emotions burn hot even when your surface appears cool. Learning to regulate your inner flame without extinguishing it is your lifelong journey.',
+      'You are intelligent, perceptive, and more passionate than you let on. You have an inner fire that fuels deep focus and remarkable insight. People are often surprised by the intensity hidden beneath your calm exterior. You are thoughtful and considerate, preferring quality over quantity in all things. Relationships, work, and experiences. You can be moody and sensitive, and your emotions burn hot even when your surface appears cool. Learning to regulate your inner flame without putting it out is your lifelong work.',
     career:
       'Intellectual and creative pursuits suit you perfectly. Research, writing, counseling, psychology, philosophy, fine arts, and technology are excellent paths. You excel at roles requiring deep analysis and emotional intelligence. Your ability to see through complexity makes you an outstanding advisor or consultant. You work best in calm, focused environments where you can go deep rather than wide.',
     relationships:
-      'You are devoted, intuitive, and deeply romantic in a quiet, meaningful way. You prefer intimate dinners over grand parties, handwritten letters over flashy gifts. Your emotional depth makes you an incredibly attentive and understanding partner. However, you can become possessive or anxious when you feel insecure. A partner who provides consistent reassurance and values depth over surface will help you feel safe to fully open your heart.',
+      'You are devoted, intuitive, and romantic in a quiet, meaningful way. You prefer intimate dinners over grand parties, handwritten letters over flashy gifts. Your emotional depth makes you an incredibly attentive and understanding partner. However, you can become possessive or anxious when you feel insecure. A partner who provides consistent reassurance and values depth over surface will help you feel safe to fully open your heart.',
   },
   Wu: {
     stem: 'Wu',
@@ -89,11 +89,11 @@ export const dayMasterContent: Record<string, DayMasterContent> = {
     overview:
       'Wu Earth is the mountain. Majestic, dependable, and unshakable. You are the foundation upon which others build their lives. Your character is defined by reliability, patience, and a deep sense of responsibility. Like the mountain that has stood for millennia, you offer stability in a chaotic world. People come to you for strength and grounding.',
     personality:
-      'You are steady, trustworthy, and incredibly patient. Your word is your bond, and you rarely make promises you cannot keep. You have a quiet confidence that does not need external validation. You are practical and grounded, preferring concrete plans over abstract theories. Your generosity is legendary. You will give the shirt off your back without being asked. However, you can be stubborn to a fault and resistant to change. Learning to embrace transformation rather than resist it will unlock new dimensions of growth.',
+      'You are steady, trustworthy, and incredibly patient. Your word is your bond, and you rarely make promises you cannot keep. You have a quiet confidence that does not need external validation. You are practical and grounded, preferring concrete plans over abstract theories. Your generosity is legendary. You will give the shirt off your back without being asked. However, you can be stubborn to a fault and resistant to change. Learning to accept change rather than resist it will open up new ways to grow.',
     career:
       'Stability-oriented fields call to you. Real estate, banking, agriculture, management, government, and large-scale project management are natural fits. You are excellent at building systems and structures that stand the test of time. Your patience and reliability make you an outstanding mentor and institutional leader. You may not rise as quickly as others, but your ascent is steady and permanent.',
     relationships:
-      'In love, you are the rock. Loyal, protective, and endlessly patient, you offer a sense of security that few can match. You show love through consistent actions rather than dramatic gestures. You are deeply traditional and value commitment and family. Your challenge is emotional expression. You may bottle up feelings, assuming your actions speak loudly enough. A partner who gently encourages emotional openness will help balance your practical nature with deeper intimacy.',
+      'In love, you are the rock. Loyal, protective, and endlessly patient, you offer a sense of security that few can match. You show love through consistent actions rather than dramatic gestures. You are traditional and value commitment and family. Your challenge is emotional expression. You may bottle up feelings, assuming your actions speak loudly enough. A partner who gently encourages emotional openness will help balance your practical nature with deeper intimacy.',
   },
   Ji: {
     stem: 'Ji',
@@ -101,7 +101,7 @@ export const dayMasterContent: Record<string, DayMasterContent> = {
     yinYang: 'Yin',
     metaphor: 'Like fertile garden soil nurturing all seeds',
     overview:
-      'Ji Earth is the garden soil. Soft, fertile, and endlessly nurturing. Where Wu Earth is the mountain, you are the field that quietly sustains life. Your nature is accommodating and inclusive; you accept all things into yourself and transform them into something beautiful. You are the caretaker, the nurturer, the quiet force that makes growth possible.',
+      'Ji Earth is the garden soil. Soft, fertile, and endlessly nurturing. Where Wu Earth is the mountain, you are the field that keeps life going without fuss. Your nature is accommodating and inclusive; you accept all things into yourself and transform them into something beautiful. You are the caretaker, the nurturer, the quiet force that makes growth possible.',
     personality:
       'You are nurturing, detail-oriented, and remarkably perceptive. You notice things others miss. The subtle shift in someone\'s mood, the unspoken need, the overlooked detail. Your empathy runs deep, and you have a natural gift for making people feel cared for. You are modest and prefer to support from behind the scenes rather than seek the spotlight. However, your accommodating nature can lead to overextension. Learning to set boundaries without guilt is essential for your wellbeing.',
     career:
@@ -131,11 +131,11 @@ export const dayMasterContent: Record<string, DayMasterContent> = {
     overview:
       'Xin Metal is the polished jewel. Beautiful, refined, and exquisitely detailed. Where Geng Metal is the raw sword, you are the diamond that has been cut and shaped to perfection. Your nature values beauty, precision, and elegance in all things. You have high standards and a keen eye for quality that sets you apart.',
     personality:
-      'You are elegant, detail-oriented, and aesthetically sensitive. You have impeccable taste and a natural sense of style that others admire. Your mind is sharp and analytical, capable of seeing fine distinctions that others overlook. You are articulate and expressive, with a gift for communication. However, your high standards can make you critical. Of yourself and others. Perfectionism can become a prison if left unchecked. Learning to embrace imperfection and find beauty in the raw and unpolished is your growth edge.',
+      'You are elegant, detail-oriented, and aesthetically sensitive. You have impeccable taste and a natural sense of style that others admire. Your mind is sharp and analytical, capable of seeing fine distinctions that others overlook. You are articulate and expressive, with a gift for communication. However, your high standards can make you critical. Of yourself and others. Perfectionism can become a prison if left unchecked. Learning to accept imperfection and find beauty in the raw and unpolished is your growth edge.',
     career:
       'Precision and beauty-oriented fields are your domain. Jewelry design, fashion, beauty, finance, accounting, editing, music, and luxury brands all suit you well. You excel in roles requiring meticulous attention to detail and aesthetic judgment. Your communication skills make you effective in public relations, negotiation, and diplomacy. You are drawn to quality over quantity and prefer prestigious, refined work environments.',
     relationships:
-      'You bring sophistication and depth to your romantic life. You are thoughtful, romantic, and appreciate the finer aspects of partnership. Shared tastes, intellectual connection, and mutual refinement. You express love with elegance: thoughtful gifts, beautiful experiences, and articulate words. Your challenge is that you can be overly critical or emotionally guarded. A partner who appreciates your depth and is patient with your need for emotional safety will unlock your most beautiful qualities.',
+      'You bring sophistication and depth to your romantic life. You are thoughtful, romantic, and appreciate the finer aspects of partnership. Shared tastes, intellectual connection, and mutual refinement. You express love with elegance: thoughtful gifts, beautiful experiences, and articulate words. Your challenge is that you can be overly critical or emotionally guarded. A partner who appreciates your depth and is patient with your need for emotional safety will bring out your most beautiful qualities.',
   },
   Ren: {
     stem: 'Ren',

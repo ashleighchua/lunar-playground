@@ -52,7 +52,8 @@ export const AI_TELLS: { pattern: RegExp; reason: string }[] = [
   { pattern: /\b(here[’']?s the thing|let that sink in|it[’']?s worth noting|in conclusion)\b/i, reason: 'uses a filler phrase' },
   { pattern: /\bnot (just|only|merely) [^.!?]{1,70}?\bbut\b/i, reason: 'builds the sentence on a "not just X but Y" contrast' },
   { pattern: /\b(isn[’']?t|is not|it[’']?s not) about [^.!?]{1,70}?[.,;:]\s*it[’']?s about\b/i, reason: "builds the sentence on an \"it isn't about X, it's about Y\" contrast" },
-  { pattern: /\bwhether you[’']?re\b/i, reason: 'opens with a "whether you\'re X or Y" hedge' },
+  // Only as a sentence opener ("Whether you're X or Y, ..."); mid-sentence "whether you're" is plain English.
+  { pattern: /(?:^|[.!?]\s+|["'`]\s*)Whether you[’']?re\b/, reason: 'opens with a "whether you\'re X or Y" hedge' },
 ];
 
 /** Every AI tell in `text`, with the matching words. */

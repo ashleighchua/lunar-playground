@@ -46,7 +46,7 @@ export default function TermsPage() {
                 life decisions.
               </p>
               <p>
-                Take what resonates. Leave what doesn&apos;t.
+                Keep what fits. Leave what doesn&apos;t.
               </p>
             </section>
 

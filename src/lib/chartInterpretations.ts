@@ -227,7 +227,7 @@ export const personalityArchitecture: Record<string, {
   },
   Cancer: {
     coreMotivation: "Driven by the need to nurture and be nurtured, to create emotional security, and to belong. Home and family (biological or chosen) are central concerns.",
-    emotionalRegulation: "Feels deeply and remembers emotionally. May absorb others' feelings as their own. Retreats into protective shell when hurt. Needs safe space to process without judgement.",
+    emotionalRegulation: "Feels things strongly and remembers emotionally. May absorb others' feelings as their own. Retreats into protective shell when hurt. Needs safe space to process without judgement.",
     decisionMaking: "Decides through feeling and intuition. Past experience heavily influences present choices. May struggle to separate own needs from others' expectations.",
     underPressure: "Initial response is often retreat or caretaking. May become moody or withdraw. Tends to seek familiar comfort and trusted people when stressed.",
     recharging: "Restores energy through emotional connection, home environment, and nurturing activities. Needs to feel safe and belonging. Exposure without protection is depleting."
@@ -247,7 +247,7 @@ export const personalityArchitecture: Record<string, {
     recharging: "Restores energy through useful activity, health routines, and quiet order. Needs to feel productive and competent. Chaos and criticism are depleting."
   },
   Libra: {
-    coreMotivation: "Driven by the need for harmony, partnership, and beauty. Seeks balance in all things and finds identity partly through relationship. Fairness and aesthetics matter deeply.",
+    coreMotivation: "Driven by the need for harmony, partnership, and beauty. Seeks balance in all things and finds identity partly through relationship. Fairness and aesthetics matter a lot.",
     emotionalRegulation: "Tends to balance or suppress emotions that might create conflict. May struggle to identify own feelings separate from others'. Seeks equilibrium through relationship.",
     decisionMaking: "Decides by weighing all perspectives and seeking consensus. May struggle with choices that please self at others' expense. Can become paralysed by seeing all sides.",
     underPressure: "Initial response is often to seek peace or avoid conflict. May become indecisive or people-pleasing. Tends to look for partnership or mediation when stressed.",
@@ -504,10 +504,10 @@ export const shadowAndGrowth: Record<string, {
   },
   Taurus: {
     frictionPoints: "Friction tends to appear around change, flexibility, and attachment. May resist necessary transformation. Struggles when security is threatened or pace is forced.",
-    internalContradictions: "Values stability but may create stagnation. Wants comfort but comfort zone can become prison. Appears unshakeable but may be deeply anxious about change.",
+    internalContradictions: "Values stability but may create stagnation. Wants comfort but comfort zone can become prison. Appears unshakeable but may be very anxious about change.",
     emotionalBlindSpots: "May not recognise how stubbornness affects relationships. Can miss when holding on becomes hoarding. May overlook opportunities while protecting what exists.",
     copingMechanisms: "Tends to cope through comfort, routine, or acquisition. May use pleasure to avoid difficult feelings. Grounding is healthy outlet; overindulgence is shadow version.",
-    whatGrowthLooksLike: "Growth involves embracing necessary change without losing stability. Learning that security comes from within, not possessions. Finding flexibility within structure."
+    whatGrowthLooksLike: "Growth means accepting necessary change without losing stability. Learning that security comes from within, not possessions. Finding flexibility within structure."
   },
   Gemini: {
     frictionPoints: "Friction tends to appear around commitment, depth, and emotional presence. May scatter energy too widely. Struggles when required to go deep or stay still.",
@@ -567,7 +567,7 @@ export const shadowAndGrowth: Record<string, {
   },
   Aquarius: {
     frictionPoints: "Friction tends to appear around emotional intimacy, conformity, and being present with feelings. May intellectualise to avoid emotion. Struggles when required to be emotionally available.",
-    internalContradictions: "Wants connection but may keep distance. Wants to help humanity but may struggle with individuals. Appears detached but may care deeply in hidden ways.",
+    internalContradictions: "Wants connection but may keep distance. Wants to help humanity but may struggle with individuals. Appears detached but may care a lot in hidden ways.",
     emotionalBlindSpots: "May not recognise how detachment affects close relationships. Can miss emotional nuance while focused on ideas. May overlook personal relationships for causes.",
     copingMechanisms: "Tends to cope through intellectualising, socialising with groups, or being contrary. May use ideas to avoid feelings. Independent thinking is healthy; alienation is shadow version.",
     whatGrowthLooksLike: "Growth involves developing intimacy without losing independence. Learning to be present emotionally without analysis. Finding connection that includes vulnerability."
@@ -595,12 +595,12 @@ export const timingPatterns: Record<string, {
     experienceOfChange: "Tends to experience change as exciting challenge or frustrating obstacle, rarely neutral. May initiate change impulsively, then struggle with consequences. Generally prefers action to waiting.",
     cyclicPatterns: "Life tends to move in cycles of intense beginning energy followed by need for new beginnings. May experience periodic crises that require starting over. Identity often transforms through action.",
     recurringThemes: "Themes of independence, courage, and anger may resurface at key life transitions. Questions about leadership, competition, and self-assertion tend to return in new forms.",
-    workingWithTime: "Works best with time by embracing new cycles actively rather than resisting change. Benefits from channelling impatience into preparation. Growth comes through learning that timing has its own wisdom."
+    workingWithTime: "Works best with time by starting new cycles actively rather than resisting change. Benefits from channelling impatience into preparation. Growth comes through learning that timing has its own wisdom."
   },
   Taurus: {
     experienceOfChange: "Tends to experience change as threat to security before accepting it as opportunity. May resist transitions long after they've begun. Generally prefers stability to novelty.",
     cyclicPatterns: "Life tends to move in slow, steady cycles with periodic forced transformations. May experience crises that require releasing attachments. Growth often comes through loss that leads to deeper values.",
-    recurringThemes: "Themes of security, values, and attachment may resurface at key life transitions. Questions about what truly matters, what to hold and release, tend to return.",
+    recurringThemes: "Themes of security, values, and attachment may resurface at key life transitions. Questions about what really matters, what to hold and release, tend to return.",
     workingWithTime: "Works best with time by trusting gradual processes rather than forcing change. Benefits from building flexibility into stable structures. Growth comes through accepting impermanence within permanence."
   },
   Gemini: {
@@ -610,7 +610,7 @@ export const timingPatterns: Record<string, {
     workingWithTime: "Works best with time by using periods of change for learning and connection. Benefits from documenting insights across transitions. Growth comes through finding continuity within variety."
   },
   Cancer: {
-    experienceOfChange: "Tends to experience change as emotional upheaval requiring processing and adjustment. May cling to past during transitions. Generally needs security before embracing new phases.",
+    experienceOfChange: "Tends to experience change as emotional upheaval requiring processing and adjustment. May cling to past during transitions. Generally needs security before starting new phases.",
     cyclicPatterns: "Life tends to move in cycles closely tied to family and emotional development. May experience crises that require leaving home or redefining family. Growth often comes through emotional release.",
     recurringThemes: "Themes of home, family, and emotional security may resurface at key life transitions. Questions about belonging, nurturing, and the past tend to return in new forms.",
     workingWithTime: "Works best with time by honouring emotional transitions rather than rushing through them. Benefits from creating new forms of home and security. Growth comes through releasing past while keeping its gifts."
@@ -619,7 +619,7 @@ export const timingPatterns: Record<string, {
     experienceOfChange: "Tends to experience change through the lens of identity and self-expression. May dramatise transitions or see them as personal stories. Generally needs to find creative meaning in change.",
     cyclicPatterns: "Life tends to move in cycles of creative expression and identity development. May experience crises that require ego surrender. Growth often comes through finding authentic rather than performed self.",
     recurringThemes: "Themes of creativity, recognition, and self-worth may resurface at key life transitions. Questions about authenticity, pride, and contribution tend to return.",
-    workingWithTime: "Works best with time by finding the creative opportunity in each life phase. Benefits from documenting personal journey. Growth comes through discovering that identity evolves while core self remains."
+    workingWithTime: "Works best with time by finding the creative opportunity in each life phase. Benefits from keeping a record of how they have grown. Growth comes through discovering that identity evolves while core self remains."
   },
   Virgo: {
     experienceOfChange: "Tends to experience change through analysis and desire for improvement. May try to control transitions through planning. Generally needs to find useful role in new circumstances.",
@@ -643,7 +643,7 @@ export const timingPatterns: Record<string, {
     experienceOfChange: "Tends to experience change as adventure and opportunity for growth. May rush through transitions toward the next horizon. Generally approaches new phases with optimism and enthusiasm.",
     cyclicPatterns: "Life tends to move in cycles of expansion, exploration, and meaning-making. May experience crises that require finding depth rather than breadth. Growth often comes through committing to a path.",
     recurringThemes: "Themes of meaning, freedom, and truth may resurface at key life transitions. Questions about belief, commitment, and purpose tend to return.",
-    workingWithTime: "Works best with time by embracing each phase as part of larger journey toward meaning. Benefits from finding adventure in each life chapter. Growth comes through discovering that depth can be as freeing as breadth."
+    workingWithTime: "Works best with time by treating each phase as part of a longer search for meaning. Benefits from finding adventure in each life chapter. Growth comes through discovering that depth can be as freeing as breadth."
   },
   Capricorn: {
     experienceOfChange: "Tends to experience change through lens of achievement and long-term planning. May try to maintain control through transitions. Generally approaches new phases strategically.",

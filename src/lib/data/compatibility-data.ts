@@ -41,15 +41,15 @@ export const signDescriptions: Record<ZodiacSign, string> = {
   Aries: 'Bold, ambitious, and fiercely independent. Aries charges into life headfirst, driven by passion and a need to lead. They\'re direct communicators who value honesty over diplomacy, and they bring infectious enthusiasm to everything they do.',
   Taurus: 'Grounded, sensual, and steadfast. Taurus moves through life at their own pace, savoring pleasures and building security. They\'re loyal to their core, sometimes to the point of stubbornness, and they show love through consistent actions rather than grand gestures.',
   Gemini: 'Curious, adaptable, and endlessly communicative. Gemini\'s mind moves quickly, making connections others miss. They need variety and mental stimulation, and they bring levity and wit to their relationships. Beneath the social butterfly is someone seeking genuine understanding.',
-  Cancer: 'Intuitive, nurturing, and deeply emotional. Cancer feels everything intensely and creates safe harbors for those they love. Their tough outer shell protects a remarkably sensitive interior. They remember everything, especially how you made them feel.',
-  Leo: 'Warm, generous, and magnificently confident. Leo brings light and drama wherever they go, naturally drawing others into their orbit. They love deeply and need to be appreciated in return. Behind the bold exterior is someone who genuinely wants to make others feel special.',
-  Virgo: 'Analytical, devoted, and quietly perfectionist. Virgo shows love through acts of service and attention to detail. They notice everything and work tirelessly to improve what they care about. Their criticism comes from a place of wanting the best for everyone.',
-  Libra: 'Harmonious, charming, and deeply fair-minded. Libra seeks balance in all things and has a natural gift for seeing multiple perspectives. They thrive in partnership and put real effort into creating beauty and peace in their relationships.',
+  Cancer: 'Intuitive, nurturing and very emotional. Cancer feels everything intensely and creates safe harbors for those they love. Their tough outer shell protects a remarkably sensitive interior. They remember everything, especially how you made them feel.',
+  Leo: 'Warm, generous, and magnificently confident. Leo brings light and drama wherever they go, naturally drawing others into their orbit. They love hard and need to be appreciated in return. Behind the bold exterior is someone who genuinely wants to make others feel special.',
+  Virgo: 'Analytical, devoted, and a perfectionist under the surface. Virgo shows love through acts of service and attention to detail. They notice everything and work tirelessly to improve what they care about. Their criticism comes from a place of wanting the best for everyone.',
+  Libra: 'Harmonious, charming and fair-minded. Libra seeks balance in all things and has a natural gift for seeing multiple perspectives. They thrive in partnership and put real effort into creating beauty and peace in their relationships.',
   Scorpio: 'Intense, perceptive, and profoundly loyal. Scorpio experiences life at full depth and expects the same from those close to them. They\'re transformative partners who will go to the ends of the earth for those they trust, but that trust must be earned.',
   Sagittarius: 'Adventurous, optimistic, and refreshingly honest. Sagittarius needs freedom to explore: ideas, places, possibilities. They bring enthusiasm and big-picture thinking to relationships, always looking toward the horizon while staying genuinely present with those they love.',
-  Capricorn: 'Ambitious, disciplined, and quietly devoted. Capricorn plays the long game in love as in everything else. They may seem reserved at first, but they build relationships with the same care they bring to their goals: solid foundations meant to last.',
-  Aquarius: 'Independent, innovative, and genuinely humanitarian. Aquarius thinks differently and values authenticity above all. They need space to be themselves and offer the same freedom to their partners. Their love may be unconventional, but it\'s deeply principled.',
-  Pisces: 'Empathetic, imaginative, and spiritually attuned. Pisces feels the world deeply and often absorbs others\' emotions as their own. They bring creativity and compassion to relationships, seeing the best in people even when others can\'t.',
+  Capricorn: 'Ambitious, disciplined, and devoted without making a fuss. Capricorn plays the long game in love as in everything else. They may seem reserved at first, but they build relationships with the same care they bring to their goals: solid foundations meant to last.',
+  Aquarius: 'Independent, innovative, and genuinely humanitarian. Aquarius thinks differently and values authenticity above all. They need space to be themselves and offer the same freedom to their partners. Their love may be unconventional, but it\'s principled.',
+  Pisces: 'Empathetic, imaginative, and spiritually attuned. Pisces feels the world intensely and often absorbs others\' emotions as their own. They bring creativity and compassion to relationships, seeing the best in people even when others can\'t.',
 };
 
 export const compatibilityFaqs: { q: string; a: string }[] = [
@@ -163,7 +163,7 @@ export const compatibilityData: Record<string, {
       'Aries may feel like they\'re walking on eggshells',
       'Cancer may feel steamrolled or unseen',
       'Different needs around home vs. adventure',
-      'Aries\' bluntness can wound sensitive Cancer deeply',
+      'Aries\' bluntness can really hurt sensitive Cancer',
     ],
     tips: [
       'Aries: slow down and ask how Cancer is feeling, then listen',
@@ -501,7 +501,7 @@ export const compatibilityData: Record<string, {
     overview: 'Opposite signs with an almost magnetic pull. Both of you are fixed, stubborn, and possessive, but Taurus possesses things while Scorpio possesses souls. There\'s incredible depth here, but also potential for intense conflict.',
     strengths: [
       'Powerful physical and emotional attraction',
-      'Both are deeply loyal and committed',
+      'Both are loyal and committed',
       'Shared intensity and determination',
       'Neither takes commitment lightly',
     ],
@@ -700,7 +700,7 @@ export const compatibilityData: Record<string, {
       'Focus on shared love of ideas and learning',
       'Virgo: ease up on criticism; lead with curiosity instead',
       'Gemini: make an effort to follow through on commitments',
-      'Use your communication skills to navigate differences',
+      'Use your communication skills to work through differences',
     ],
   },
   'Gemini-Libra': {
@@ -739,7 +739,7 @@ export const compatibilityData: Record<string, {
     challenges: [
       'Scorpio finds Gemini superficial and evasive',
       'Gemini finds Scorpio intense and controlling',
-      'Trust is a major tension point: Scorpio needs it deeply, while Gemini is casual about it',
+      'Trust is a major tension point: Scorpio needs it badly, while Gemini is casual about it',
       'Different communication styles create friction',
     ],
     tips: [
@@ -868,7 +868,7 @@ export const compatibilityData: Record<string, {
   'Cancer-Leo': {
     level: 'Moderate',
     percentage: 65,
-    overview: 'Cancer nurtures; Leo performs. There\'s potential for a beautiful dynamic, with Cancer as the supportive force behind Leo\'s throne. But it requires Leo to truly see Cancer and Cancer to let Leo shine.',
+    overview: 'Cancer nurtures; Leo performs. There\'s potential for a beautiful dynamic, with Cancer as the supportive force behind Leo\'s throne. But it requires Leo to really see Cancer and Cancer to let Leo shine.',
     strengths: [
       'Cancer provides emotional support Leo craves',
       'Leo brings fun and excitement to Cancer\'s life',
@@ -899,7 +899,7 @@ export const compatibilityData: Record<string, {
       'Natural compatibility in daily life',
     ],
     challenges: [
-      'Both can be sensitive, and criticism wounds deeply',
+      'Both can be sensitive, and criticism stings',
       'Virgo\'s analytical nature can hurt Cancer\'s feelings',
       'Both may worry and create anxiety together',
       'May struggle to express needs directly',
@@ -937,7 +937,7 @@ export const compatibilityData: Record<string, {
   'Cancer-Scorpio': {
     level: 'High',
     percentage: 95,
-    overview: 'Water recognizes water. Both of you feel deeply, protect fiercely, and understand the unspoken. This is an intensely loyal, profoundly emotional bond. You don\'t need to explain yourselves to each other.',
+    overview: 'Water recognizes water. Both of you feel a lot, protect fiercely, and understand the unspoken. This is an intensely loyal, profoundly emotional bond. You don\'t need to explain yourselves to each other.',
     strengths: [
       'Deep emotional understanding without words',
       'Fierce loyalty and protectiveness',
@@ -1376,7 +1376,7 @@ export const compatibilityData: Record<string, {
   'Virgo-Pisces': {
     level: 'Moderate',
     percentage: 70,
-    overview: 'Opposite signs who can complete or confound each other. Virgo organizes the material world; Pisces navigates the imaginal one. You need each other: Virgo grounds Pisces\' dreams; Pisces softens Virgo\'s edges.',
+    overview: 'Opposite signs who can complete or confound each other. Virgo organizes the material world; Pisces lives in the imaginal one. You need each other: Virgo grounds Pisces\' dreams; Pisces softens Virgo\'s edges.',
     strengths: [
       'Complementary as opposites',
       'Virgo provides grounding; Pisces provides vision',
@@ -1519,7 +1519,7 @@ export const compatibilityData: Record<string, {
     strengths: [
       'Both are romantic and idealistic',
       'Shared appreciation for beauty and art',
-      'Both want partnership deeply',
+      'Both really want partnership',
       'Creative and imaginative together',
     ],
     challenges: [
@@ -1562,7 +1562,7 @@ export const compatibilityData: Record<string, {
   'Scorpio-Sagittarius': {
     level: 'Challenging',
     percentage: 45,
-    overview: 'Scorpio delves deep; Sagittarius ranges wide. You want different things from life. Yet Sagittarius can teach Scorpio to lighten up, and Scorpio can teach Sagittarius to go deeper.',
+    overview: 'Scorpio goes deep; Sagittarius ranges wide. You want different things from life. Yet Sagittarius can teach Scorpio to lighten up, and Scorpio can teach Sagittarius to go deeper.',
     strengths: [
       'Can learn tremendously from each other',
       'Both are passionate in different ways',
@@ -1573,7 +1573,7 @@ export const compatibilityData: Record<string, {
       'Scorpio finds Sagittarius superficial and commitment-phobic',
       'Sagittarius finds Scorpio possessive and heavy',
       'Different needs for depth and freedom',
-      'Sagittarius\'s bluntness hurts Scorpio deeply',
+      'Sagittarius\'s bluntness really hurts Scorpio',
     ],
     tips: [
       'Scorpio: lighten up and allow more freedom',
@@ -1635,7 +1635,7 @@ export const compatibilityData: Record<string, {
     strengths: [
       'Profound emotional and spiritual connection',
       'Natural understanding without words',
-      'Both embrace depth and complexity',
+      'Both like depth and complexity',
       'Transformative, healing potential',
     ],
     challenges: [

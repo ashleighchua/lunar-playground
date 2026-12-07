@@ -467,37 +467,37 @@ function ResultsView({
               Want the full picture?
             </h2>
             <p className="text-lg text-ink-soft leading-relaxed max-w-lg mx-auto">
-              Your numbers are one layer. When the same pattern shows up in your numerology, your natal chart, and your BaZi, that&apos;s when you know it&apos;s real. The Complete Architecture connects them all.
+              Your numbers are one way in. If you want the full written version of you, the Natal Chart Reading goes through your whole birth chart in plain English and ends with a 30-day plan to put it to use.
             </p>
           </div>
 
           <ul className="max-w-sm mx-auto mb-6 space-y-3">
             <li className="flex items-start gap-2 text-ink/70 text-sm">
               <span className="text-clay-deep mt-0.5">&#183;</span>
-              Full natal chart with all planetary placements
+              Your Sun, Moon and Rising, explained simply
             </li>
             <li className="flex items-start gap-2 text-ink/70 text-sm">
               <span className="text-clay-deep mt-0.5">&#183;</span>
-              BaZi, Human Design &amp; numerology combined
+              What drives you, and how you make decisions
             </li>
             <li className="flex items-start gap-2 text-ink/70 text-sm">
               <span className="text-clay-deep mt-0.5">&#183;</span>
-              Personalised relocation insights
+              How you love, rest and work, and where you get stuck
             </li>
             <li className="flex items-start gap-2 text-ink/70 text-sm">
               <span className="text-clay-deep mt-0.5">&#183;</span>
-              Delivered as a detailed PDF report
+              A 30-day plan to try it in real life
             </li>
           </ul>
 
           <div className="text-center">
             <Link
-              href="/shop"
+              href="/shop#natal-chart"
               className="inline-block px-8 py-3.5 bg-ink text-paper rounded-lg text-sm font-medium hover:bg-night-soft transition-colors"
             >
-              See every layer of your chart &mdash; $139
+              See the Natal Chart Reading ($15)
             </Link>
-            <p className="text-xs text-ink-soft mt-4">Personalised report delivered within 48 hours</p>
+            <p className="text-xs text-ink-soft mt-4">Arrives in your inbox as a PDF, usually within minutes</p>
           </div>
         </div>
 

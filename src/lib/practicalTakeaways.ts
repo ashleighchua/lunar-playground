@@ -262,4 +262,4 @@ Use it as a mirror. Return to it when patterns repeat, when relationships feel s
 
 Astrology works best here not as prediction, but as a language for self-recognition.
 
-Take what resonates. Leave what doesn't. Come back when something shifts.`;
+Keep what fits. Leave what doesn't. Come back when something shifts.`;

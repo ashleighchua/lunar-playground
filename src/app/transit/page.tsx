@@ -216,7 +216,7 @@ const moonSignTransits: Record<string, {
       'Do something creative without worrying about the result',
       'Dress up or present yourself in a way that feels good',
       'Give and receive genuine compliments',
-      'Play, laugh, and embrace joy'
+      'Play, laugh, and let yourself enjoy it'
     ],
     journalPrompts: [
       'What wants to be expressed through me right now?',
@@ -309,7 +309,7 @@ const moonSignTransits: Record<string, {
     quality: 'Fixed',
     symbol: '♏︎',
     energy: 'The moon in Scorpio intensifies everything. This is deep, transformative energy that pulls you toward truth, intimacy, and what lies beneath the surface. Nothing feels casual. Emotions have weight.',
-    emotionalTone: 'Intense, perceptive, possibly suspicious. You may feel things more deeply and want to understand what is really going on. Privacy needs increase. Superficiality becomes intolerable.',
+    emotionalTone: 'Intense, perceptive, possibly suspicious. You may feel things more strongly and want to understand what is really going on. Privacy needs increase. Superficiality becomes intolerable.',
     bestFor: [
       'Deep conversations and emotional intimacy',
       'Research and investigation',
@@ -324,7 +324,7 @@ const moonSignTransits: Record<string, {
       'Intensity that overwhelms yourself or others'
     ],
     selfCareRecommendations: [
-      'Allow yourself to feel deeply without acting on everything',
+      'Let yourself feel it all without acting on everything',
       'Engage in psychological or spiritual work',
       'Honour your need for privacy',
       'Practice letting go of something you are gripping'
@@ -456,7 +456,7 @@ const moonSignTransits: Record<string, {
     element: 'Water',
     quality: 'Mutable',
     symbol: '♓︎',
-    energy: 'The moon in Pisces dissolves boundaries. This is dreamy, intuitive, deeply empathic energy that connects you to the collective unconscious. Sensitivity heightens. The veil between worlds thins.',
+    energy: 'The moon in Pisces dissolves boundaries. This is dreamy, intuitive, very empathic energy that connects you to the collective unconscious. Sensitivity heightens. The veil between worlds thins.',
     emotionalTone: 'Sensitive, intuitive, possibly escapist. You may absorb others emotions more easily. Dreams may be vivid. The desire to transcend ordinary reality strengthens.',
     bestFor: [
       'Creative and artistic work',
@@ -708,7 +708,7 @@ export default function TransitPage() {
           <>
             {/* Weekly Orientation */}
             <section className="container-editorial py-6 md:py-8">
-              <h2 className="font-serif text-2xl text-ink mb-4">This week&apos;s moon journey</h2>
+              <h2 className="font-serif text-2xl text-ink mb-4">The moon this week</h2>
               <div className="bg-paper-warm rounded-xl p-6 mb-8">
                 <h3 className="font-serif text-lg text-ink mb-3">This week at a glance</h3>
                 <p className="text-ink-soft leading-relaxed">
@@ -881,7 +881,7 @@ export default function TransitPage() {
         {/* Disclaimer */}
         <section className="container-editorial py-6">
           <p className="text-xs text-ink-soft text-center">
-            This is for reflection, not prediction. Take what resonates and leave what doesn&apos;t.
+            This is for reflection, not prediction. Keep what fits and leave what doesn&apos;t.
           </p>
         </section>
       </main>

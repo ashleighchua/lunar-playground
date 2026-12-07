@@ -94,7 +94,7 @@ export function RestRechargeSection({ restSign }: RestRechargeSectionProps) {
           <div className="bg-paper rounded-xl p-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="text-clay-soft">&#127769;</span>
-              <p className="text-xs font-medium tracking-wide uppercase text-ink-muted">When you&apos;re truly depleted</p>
+              <p className="text-xs font-medium tracking-wide uppercase text-ink-muted">When you&apos;re running on empty</p>
             </div>
             <p className="text-ink text-sm leading-relaxed">
               {deepNeedsText}

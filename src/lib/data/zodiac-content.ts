@@ -41,7 +41,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     strengths: [
       'Exceptionally intelligent and resourceful. Able to find creative solutions to the most complex problems.',
       'Natural curiosity drives them to constantly learn and grow, making them well-rounded with diverse knowledge.',
-      'Excellent social skills let them navigate any situation with ease, building valuable networks for life.',
+      'Excellent social skills let them handle any situation with ease, building valuable networks for life.',
     ],
     weaknesses: [
       'Desire for security can manifest as excessive caution or hoarding tendencies.',
@@ -70,7 +70,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     emoji: '\uD83D\uDC02',
     title: 'The Steadfast Ox',
     overview:
-      'The Ox is the embodiment of diligence, dependability, and quiet strength. People born under this sign approach life with unwavering determination and a methodical nature that ensures they see every task through to completion. They are the bedrock upon which great achievements are built, and their patience is virtually limitless when pursuing a worthy goal.\n\nDespite their reserved exterior, Oxen possess a rich inner world and deeply held values that guide every decision they make. They are fiercely loyal to family and tradition, and their word is their bond. An Ox may not be the loudest person in the room, but their steady presence commands respect from all who know them.',
+      'The Ox is the embodiment of diligence, dependability, and quiet strength. People born under this sign approach life with unwavering determination and a methodical nature that ensures they see every task through to completion. They are the bedrock upon which great achievements are built, and their patience is virtually limitless when pursuing a worthy goal.\n\nDespite their reserved exterior, Oxen possess a rich inner world and firmly held values that guide every decision they make. They are fiercely loyal to family and tradition, and their word is their bond. An Ox may not be the loudest person in the room, but their steady presence commands respect from all who know them.',
     strengths: [
       'Extraordinarily reliable and hardworking. Often setting the standard for perseverance.',
       'Natural integrity earns the trust and respect of everyone around them.',
@@ -87,7 +87,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
       'Can execute complex plans with precision and unwavering focus.',
     ],
     wealth:
-      'Financial security is deeply important to the Ox, and they build wealth through steady, disciplined saving and conservative investments. They are not drawn to get-rich-quick schemes and prefer proven, reliable methods of growing their resources. Over time, their patience and discipline often result in substantial material comfort and security.',
+      'Financial security matters a lot to the Ox, and they build wealth through steady, disciplined saving and conservative investments. They are not drawn to get-rich-quick schemes and prefer proven, reliable methods of growing their resources. Over time, their patience and discipline often result in substantial material comfort and security.',
     love: [
       'Profoundly loyal and devoted. Express love through acts of service and unwavering support.',
       'Seek stable, long-term partnerships built on mutual respect and shared values.',
@@ -107,7 +107,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     strengths: [
       'Extraordinary courage. Willing to take bold action when others hesitate.',
       'Natural charisma and confidence make them compelling leaders who rally others around a shared vision.',
-      'Deeply compassionate, using their strength to champion those who cannot fight for themselves.',
+      'Compassionate, using their strength to champion those who cannot fight for themselves.',
     ],
     weaknesses: [
       'Impulsive nature can lead to hasty decisions they later regret.',
@@ -204,7 +204,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     overview:
       'The Snake is the most enigmatic and philosophical sign of the Chinese zodiac. Those born under this sign possess a deep, intuitive wisdom that allows them to perceive truths hidden from ordinary sight. Snakes move through life with a quiet elegance and deliberate grace, carefully observing the world around them before making their move.\n\nBeneath their calm and composed exterior lies a complex mind that is constantly analyzing, strategizing, and contemplating the deeper meanings of life. Snakes are drawn to mystery, beauty, and the pursuit of knowledge. They possess a natural sophistication and allure that makes them some of the most intriguing and memorable people in any gathering.',
     strengths: [
-      'Exceptional intuition and analytical abilities. Navigate complex situations with ease.',
+      'Exceptional intuition and analytical abilities. Handle complicated situations with ease.',
       'Naturally wise; often serve as trusted advisors to friends and colleagues.',
       'Absolute determination once focused. Pursue objectives with patient persistence.',
     ],
@@ -219,9 +219,9 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
       'Eye for beauty and quality produces exceptional, detail-oriented work.',
     ],
     wealth:
-      'Snakes are shrewd financial managers who rarely make careless money decisions. They have an excellent instinct for investments and tend to accumulate wealth quietly and steadily over time. Their taste for luxury is balanced by their natural prudence, though they occasionally indulge in high-quality items that bring them lasting pleasure.',
+      'Snakes are shrewd financial managers who rarely make careless money decisions. They have an excellent instinct for investments and tend to build wealth steadily over time. Their taste for luxury is balanced by their natural prudence, though they occasionally indulge in high-quality items that bring them lasting pleasure.',
     love: [
-      'Deeply passionate and intensely devoted. Seek profound emotional and intellectual connections.',
+      'Passionate and intensely devoted. Seek profound emotional and intellectual connections.',
       'Not interested in superficial relationships; attentive and romantic when in love.',
       'Require complete trust and loyalty. Betrayal is something they neither forgive nor forget.',
     ],
@@ -235,11 +235,11 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     emoji: '\uD83D\uDC0E',
     title: 'The Spirited Horse',
     overview:
-      'Those born in the Year of the Horse are among the most energetic and free-spirited individuals in the Chinese zodiac. They possess an infectious enthusiasm for life and a restless desire for adventure that keeps them constantly in motion. Horses are natural entertainers whose warmth, humor, and vivacity light up every room they enter.\n\nFreedom is the lifeblood of the Horse, and they will resist any attempt to constrain or confine them. They are fiercely independent thinkers with strong opinions and the courage to express them freely. Despite their love of independence, Horses are deeply social creatures who form strong bonds and bring tremendous energy and joy to their relationships.',
+      'Those born in the Year of the Horse are among the most energetic and free-spirited individuals in the Chinese zodiac. They possess an infectious enthusiasm for life and a restless desire for adventure that keeps them constantly in motion. Horses are natural entertainers whose warmth, humor, and vivacity light up every room they enter.\n\nFreedom is the lifeblood of the Horse, and they will resist any attempt to constrain or confine them. They are fiercely independent thinkers with strong opinions and the courage to express them freely. Despite their love of independence, Horses are very social creatures who form strong bonds and bring tremendous energy and joy to their relationships.',
     strengths: [
       'Boundless energy, quick minds, and natural charm make them popular wherever they go.',
       'Adaptable and resourceful. Think on their feet and respond to rapidly changing situations.',
-      'Positive attitude and genuine enthusiasm inspire others to embrace adventure.',
+      'Positive attitude and genuine enthusiasm inspire others to go on adventures.',
     ],
     weaknesses: [
       'Restless nature can make them inconsistent. May lose interest once initial excitement fades.',
@@ -268,7 +268,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     emoji: '\uD83D\uDC10',
     title: 'The Gentle Goat',
     overview:
-      'The Goat, also known as the Sheep or Ram, is the most artistic and gentle soul in the Chinese zodiac. Those born under this sign possess a rich inner world filled with creativity, compassion, and a deep appreciation for beauty in all its forms. Goats are natural nurturers who create warmth and harmony wherever they go.\n\nDespite their gentle demeanor, Goats possess a quiet resilience and inner strength that sustains them through life\'s challenges. They are deeply empathetic individuals who feel the joys and sorrows of others as keenly as their own. Their artistic vision and emotional depth allow them to create beauty that touches the hearts of everyone who encounters it.',
+      'The Goat, also known as the Sheep or Ram, is the most artistic and gentle soul in the Chinese zodiac. Those born under this sign possess a rich inner world filled with creativity, compassion, and a deep appreciation for beauty in all its forms. Goats are natural nurturers who create warmth and harmony wherever they go.\n\nDespite their gentle demeanor, Goats possess a quiet resilience and inner strength that sustains them through life\'s challenges. They are very empathetic who feel the joys and sorrows of others as keenly as their own. Their artistic vision and emotional depth allow them to create beauty that touches the hearts of everyone who encounters it.',
     strengths: [
       'Extraordinary creativity, compassion, and emotional intelligence.',
       'Natural eye for beauty and design that elevates everything they touch.',
@@ -287,12 +287,12 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     wealth:
       'Goats may experience fluctuations in their financial lives, as they prioritize experiences and beauty over strict financial planning. They benefit enormously from having a trustworthy financial partner or advisor who can help them manage their resources wisely. When supported by the right structures, Goats can achieve comfortable financial security through their creative talents.',
     love: [
-      'Tender, devoted, and deeply romantic. Thrive in nurturing, supportive relationships.',
+      'Tender, devoted and very romantic. Thrive in nurturing, supportive relationships.',
       'Seek partners who appreciate their sensitivity and provide emotional security.',
       'In a loving relationship they blossom, pouring creative energy into a warm home life.',
     ],
     health:
-      'Goats are sensitive to their environment and can be deeply affected by stress, negative energy, and harsh conditions. They need peaceful, beautiful surroundings to maintain their emotional and physical well-being. Gentle activities like gardening, painting, or walking in nature are particularly therapeutic, along with a consistent routine that provides stability.',
+      'Goats are sensitive to their environment and can be badly affected by stress, negative energy, and harsh conditions. They need peaceful, beautiful surroundings to maintain their emotional and physical well-being. Gentle activities like gardening, painting, or walking in nature are particularly therapeutic, along with a consistent routine that provides stability.',
     famous: ['Michelangelo', 'Mark Twain', 'Julia Roberts'],
   },
 
@@ -305,7 +305,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     strengths: [
       'Exceptional intelligence, versatility, and creative problem-solving that borders on genius.',
       'Learn new skills with astonishing speed and master complex subjects that baffle others.',
-      'Natural humor and charisma make them beloved; quick thinking navigates the trickiest situations.',
+      'Natural humor and charisma make them beloved; quick thinking gets them out of the trickiest situations.',
     ],
     weaknesses: [
       'Restless intellect makes them easily bored. May abandon projects before completion.',
@@ -322,7 +322,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     love: [
       'Charming, playful, and intellectually stimulating. Keep relationships fresh and exciting.',
       'Need partners who match their wit and keep them mentally engaged long-term.',
-      'When they truly commit, they bring creativity, humor, and surprising depth of loyalty.',
+      'When they commit, they bring creativity, humor, and surprising depth of loyalty.',
     ],
     health:
       'Monkeys tend to have good overall health thanks to their active minds and bodies, but their nervous energy can lead to stress and insomnia. They benefit from activities that engage both mind and body, such as rock climbing, dance, or martial arts. Maintaining a regular sleep schedule and limiting stimulants are important for keeping their sharp minds in peak condition.',
@@ -334,7 +334,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     emoji: '\uD83D\uDC13',
     title: 'The Elegant Rooster',
     overview:
-      'The Rooster is the most observant and meticulous sign of the Chinese zodiac, known for their sharp eye, impeccable standards, and unwavering honesty. Those born under this sign carry themselves with a proud, distinctive style that reflects their inner confidence and attention to detail. Roosters are early risers in both the literal and figurative sense, always ahead of the curve and prepared for whatever comes.\n\nBeneath their polished exterior, Roosters possess a deeply principled and hardworking nature that drives everything they do. They believe in doing things right the first time and hold themselves and others to extraordinarily high standards. Their straightforward honesty and willingness to speak truth to power make them respected, if sometimes controversial, figures in their communities.',
+      'The Rooster is the most observant and meticulous sign of the Chinese zodiac, known for their sharp eye, impeccable standards, and unwavering honesty. Those born under this sign carry themselves with a proud, distinctive style that reflects their inner confidence and attention to detail. Roosters are early risers in both the literal and figurative sense, always ahead of the curve and prepared for whatever comes.\n\nBeneath their polished exterior, Roosters have a principled, hardworking nature that drives everything they do. They believe in doing things right the first time and hold themselves and others to extraordinarily high standards. Their straightforward honesty and willingness to speak truth to power make them respected, if sometimes controversial, figures in their communities.',
     strengths: [
       'Exceptionally organized, honest, and detail-oriented. Invaluable in any endeavor.',
       'Natural confidence and charisma command attention and respect.',
@@ -400,7 +400,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     emoji: '\uD83D\uDC16',
     title: 'The Generous Pig',
     overview:
-      'The Pig, the final sign of the Chinese zodiac cycle, is a symbol of generosity, compassion, and abundance. Those born in the Year of the Pig are blessed with a big heart, a warm spirit, and an optimistic outlook that sees the best in every person and situation. They are the peacemakers and the philanthropists, driven by a genuine desire to make the world a happier, more comfortable place for everyone.\n\nPigs approach life with a refreshing sincerity and lack of pretense that is rare in the modern world. They are honest, trusting, and deeply caring, with a natural ability to make others feel welcome and valued. Their love of the good things in life, from fine food to beautiful surroundings, reflects their appreciation for the richness of human experience.',
+      'The Pig, the final sign of the Chinese zodiac cycle, is a symbol of generosity, compassion, and abundance. Those born in the Year of the Pig are blessed with a big heart, a warm spirit, and an optimistic outlook that sees the best in every person and situation. They are the peacemakers and the philanthropists, driven by a genuine desire to make the world a happier, more comfortable place for everyone.\n\nPigs approach life with a refreshing sincerity and lack of pretense that is rare in the modern world. They are honest, trusting and caring, with a natural ability to make others feel welcome and valued. Their love of the good things in life, from fine food to beautiful surroundings, reflects their appreciation for the richness of human experience.',
     strengths: [
       'Exceptional generosity, compassion, and genuine warmth that makes everyone feel valued.',
       'Honest and straightforward with a refreshing lack of pretense that builds deep trust.',
@@ -419,7 +419,7 @@ export const zodiacContent: Record<string, ZodiacAnimalContent> = {
     wealth:
       'Pigs tend to attract good fortune financially and can earn well through their hard work and likeable nature. However, their generous spirit and love of luxury can lead to overspending if not carefully managed. Establishing clear financial boundaries and learning to say no to others\' financial requests are important skills for Pigs to develop.',
     love: [
-      'Warm, sensual, and deeply devoted. Pour their hearts into creating a loving home.',
+      'Warm, sensual and devoted. Pour their hearts into creating a loving home.',
       'Romantic idealists who believe in true love and give everything for the right partner.',
       'Generous and forgiving long-term companions; need partners who won\'t exploit their kindness.',
     ],

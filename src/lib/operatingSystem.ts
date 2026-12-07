@@ -10,11 +10,11 @@ export const sunOrientation: Record<string, string> = {
   Taurus: "You orient toward stability, quality, and tangible results. You're motivated by building something real, by comfort, and by the slow accumulation of what matters. Meaning comes from what lasts.",
   Gemini: "You orient toward ideas, connections, and variety. You're motivated by curiosity, communication, and the constant exchange of information. Meaning comes from understanding and being understood.",
   Cancer: "You orient toward nurturing, protection, and emotional security. You're motivated by belonging, care, and creating safe spaces. Meaning comes from connection and being needed.",
-  Leo: "You orient toward expression, recognition, and creative contribution. You're motivated by authenticity, appreciation, and the desire to make your mark. Meaning comes from being seen for who you truly are.",
+  Leo: "You orient toward expression, recognition, and creative contribution. You're motivated by authenticity, appreciation, and the desire to make your mark. Meaning comes from being seen for who you really are.",
   Virgo: "You orient toward improvement, service, and practical refinement. You're motivated by usefulness, mastery, and making things work better. Meaning comes from contribution and competence.",
   Libra: "You orient toward harmony, partnership, and balance. You're motivated by fairness, beauty, and genuine connection. Meaning comes from relationship and creating equilibrium.",
   Scorpio: "You orient toward depth, truth, and transformation. You're motivated by intensity, authentic connection, and understanding what lies beneath. Meaning comes from what's real, not what's comfortable.",
-  Sagittarius: "You orient toward meaning, expansion, and possibility. You're motivated by growth, freedom, and the search for larger truths. Meaning comes from the journey itself.",
+  Sagittarius: "You orient toward meaning, expansion, and possibility. You're motivated by growth, freedom, and the search for larger truths. Meaning comes from the trip itself, not the destination.",
   Capricorn: "You orient toward achievement, structure, and lasting impact. You're motivated by mastery, responsibility, and building something that endures. Meaning comes from earned success.",
   Aquarius: "You orient toward ideas, systems, and possibilities. You're motivated by improvement and seeing beyond what already exists. Meaning comes from perspective and contribution, not just personal validation.",
   Pisces: "You orient toward connection, compassion, and transcendence. You're motivated by beauty, meaning, and the invisible threads that connect everything. Meaning comes from something larger than the individual self.",
@@ -25,7 +25,7 @@ export const moonProcessing: Record<string, string> = {
   Aries: "Emotionally, you process through action and direct expression. Feelings move through you quickly and demand immediate acknowledgment. Sitting with unresolved emotion feels unbearable. You'd rather fight, move, or solve than linger.",
   Taurus: "Emotionally, you seek stability, comfort, and predictability. You process feelings slowly, through the body, through routine. Change unsettles you not because you're rigid, but because your emotional system needs time to recalibrate.",
   Gemini: "Emotionally, you process through talking, thinking, and analyzing. Feelings become real when you can name them and discuss them. Silence makes you restless; understanding makes you calm.",
-  Cancer: "Emotionally, you feel everything deeply and remember what you've felt. You process through nurturing, through memory, through creating safety. Your emotional life is vast, rich, and sometimes overwhelming.",
+  Cancer: "Emotionally, you feel everything strongly and remember what you've felt. You process through nurturing, through memory, through creating safety. Your emotional life is vast, rich, and sometimes overwhelming.",
   Leo: "Emotionally, you need to be seen, valued, and appreciated. You process through expression and recognition. When you're loved well, you're generous and warm. When you feel invisible, everything dims.",
   Virgo: "Emotionally, you process through analysis, order, and practical action. Feelings can feel messy and unpredictable, so you try to make sense of them. You often show care through doing rather than saying.",
   Libra: "Emotionally, you seek balance, harmony, and mutual understanding. You process feelings through conversation and reflection. Conflict unsettles you not because you're fragile, but because it disrupts equilibrium.",
@@ -33,7 +33,7 @@ export const moonProcessing: Record<string, string> = {
   Sagittarius: "Emotionally, you seek meaning, perspective, and room to breathe. You process by zooming out, by finding the lesson, by moving toward something better. Heavy feelings make you restless; understanding brings relief.",
   Capricorn: "Emotionally, you're reserved, controlled, and private. You process through structure, through accomplishment, through taking responsibility. Vulnerability feels risky, so you often lead with competence instead.",
   Aquarius: "Emotionally, you process from a slight distance, observing your feelings as much as experiencing them. You seek understanding through ideas and patterns. Intense emotional demands can feel overwhelming.",
-  Pisces: "Emotionally, you absorb everything, your own feelings and everyone else's. You process through imagination, through compassion, through dissolving boundaries. This makes you deeply empathic and sometimes lost.",
+  Pisces: "Emotionally, you absorb everything, your own feelings and everyone else's. You process through imagination, through compassion, through dissolving boundaries. This makes you very empathic and sometimes lost.",
 };
 
 // Social presentation by Rising sign - how others meet you
@@ -103,7 +103,7 @@ function getIntegrationWithoutMoonRising(sunSign: string): string {
 function getCoherentIntegration(sun: string, moon: string, rising: string, style: ProcessingStyle): string {
   const descriptions: Record<ProcessingStyle, string> = {
     thinking: `You move through life led by understanding, perspective, and dialogue. Internally, you prefer to think things through. Externally, you present as curious and engaged. This creates coherence. You know who you are and rarely feel pulled in conflicting directions. The challenge is staying connected to feeling when thinking comes so naturally.`,
-    feeling: `You move through life led by intuition, emotional depth, and sensitivity. Internally and externally, you navigate through feeling first. This creates coherence. You trust your instincts and rarely disconnect from your emotional reality. The challenge is knowing where you end and others begin.`,
+    feeling: `You move through life led by intuition, emotional depth, and sensitivity. Internally and externally, you lead with feeling. This creates coherence. You trust your instincts and rarely disconnect from your emotional reality. The challenge is knowing where you end and others begin.`,
     doing: `You move through life led by action, expression, and momentum. Internally, you want to move. Externally, you appear ready to engage. This creates coherence. You know who you are and act on it. The challenge is pausing long enough to let others catch up.`,
     grounding: `You move through life led by practicality, patience, and tangible results. Internally and externally, you value what's real and lasting. This creates coherence. You're reliable and grounded. The challenge is trusting what can't be measured or built.`,
   };
@@ -229,12 +229,12 @@ export function generateCentralTension(sunSign: string, moonSign: string | null,
 
   // Feeling sun + doing moon
   if (sunStyle === 'feeling' && moonStyle === 'doing') {
-    return "You feel deeply, but you express with intensity that can surprise people expecting softness. This can look like emotional reactions that seem disproportionate to the trigger. You're not overreacting. You're feeling at full volume.";
+    return "You feel a lot, and you express it with an intensity that can surprise people expecting softness. This can look like emotional reactions that seem disproportionate to the trigger. You're not overreacting. You're feeling at full volume.";
   }
 
   // Feeling sun + thinking moon
   if (sunStyle === 'feeling' && moonStyle === 'thinking') {
-    return "You're deeply intuitive, but you process emotionally through thinking and talking. This can look like analyzing your way through feelings rather than surrendering to them. You're not detached. You just need to understand.";
+    return "You're very intuitive, but you process emotions through thinking and talking. This can look like analyzing your way through feelings rather than surrendering to them. You're not detached. You just need to understand.";
   }
 
   // Same style - internal coherence tension
@@ -325,7 +325,7 @@ function getDayToDayFromSun(sunSign: string): string {
     Aries: "Impatience surfaces when things move too slowly\n• You'd rather do something wrong than wait to do it right\n• Boredom feels more unbearable than difficulty",
     Taurus: "You resist change even when you know it's needed\n• Physical comfort affects your mood more than you admit\n• Rushing makes everything worse",
     Gemini: "Your mind runs faster than your circumstances allow\n• You need to talk through things to know what you think\n• Boredom is the enemy, not difficulty",
-    Cancer: "You take care of others before yourself without noticing\n• The past lives vividly in your present\n• Home isn't just a place. It's a feeling you carry",
+    Cancer: "You take care of others before yourself without noticing\n• The past lives vividly in your present\n• Home is a feeling you carry",
     Leo: "You notice when you're not appreciated\n• Creating something feels better than consuming something\n• You perform even when no one's watching",
     Virgo: "You notice flaws before you notice strengths\n• 'Good enough' doesn't feel good enough\n• Helping others feels easier than accepting help",
     Libra: "You keep the peace at your own expense\n• Decisions feel harder than they should\n• Conflict affects you more than you show",
@@ -348,7 +348,7 @@ function getContrastPattern(sunStyle: ProcessingStyle, moonStyle: ProcessingStyl
     feeling: {
       thinking: "You analyze feelings as a way of managing them",
       doing: "Your feelings come out more intensely than you intend",
-      grounding: "You feel deeply but ground it in practical response",
+      grounding: "You feel a lot but ground it in practical action",
     },
     doing: {
       thinking: "You act on ideas before fully thinking them through",
@@ -361,7 +361,7 @@ function getContrastPattern(sunStyle: ProcessingStyle, moonStyle: ProcessingStyl
       doing: "You feel restless within your own stability",
     },
   };
-  return patterns[sunStyle]?.[moonStyle] || "You navigate between different ways of being";
+  return patterns[sunStyle]?.[moonStyle] || "You move between different ways of being";
 }
 
 // Balance statement - NO element language
@@ -382,7 +382,7 @@ export function generateBalanceStatement(sunSign: string, moonSign: string | nul
   }
 
   if (sunStyle === 'doing') {
-    if (moonStyle === 'feeling') return "When balanced, this operating system makes you passionate, intuitive, and deeply felt. When strained, it can create intensity that overwhelms yourself and others.";
+    if (moonStyle === 'feeling') return "When balanced, this operating system makes you passionate, intuitive and heartfelt. When strained, it can create intensity that overwhelms yourself and others.";
     if (moonStyle === 'thinking') return "When balanced, this operating system makes you dynamic, inspiring, and intellectually engaged. When strained, it can make you impulsive or scattered.";
     if (moonStyle === 'grounding') return "When balanced, this operating system makes you capable, driven, and able to turn vision into reality. When strained, it can create frustration when progress feels too slow.";
     return "When balanced, this operating system makes you confident, warm, and energizing to be around. When strained, it can burn too hot too fast.";
@@ -399,13 +399,13 @@ export function generateBalanceStatement(sunSign: string, moonSign: string | nul
   if (moonStyle === 'doing') return "When balanced, this operating system makes you emotionally courageous, intuitive, and passionately engaged. When strained, it can create emotional volatility.";
   if (moonStyle === 'thinking') return "When balanced, this operating system makes you empathic, perceptive, and able to articulate deep feelings. When strained, it can make you analyze feelings instead of feeling them.";
   if (moonStyle === 'grounding') return "When balanced, this operating system makes you nurturing, practical, and able to create emotional safety with structure. When strained, it can make you overprotective or stuck.";
-  return "When balanced, this operating system makes you deeply intuitive, emotionally intelligent, and compassionate. When strained, it can blur boundaries and overwhelm.";
+  return "When balanced, this operating system makes you intuitive, emotionally intelligent and compassionate. When strained, it can blur boundaries and overwhelm.";
 }
 
 function getBalanceFromSun(sunSign: string): string {
   const balances: Record<string, string> = {
     Aries: "When balanced, you're courageous, honest, and energizing. When strained, you can be impulsive or insensitive to others' pace.",
-    Taurus: "When balanced, you're steady, reliable, and deeply present. When strained, you can be stubborn or resistant to necessary change.",
+    Taurus: "When balanced, you're steady, reliable and present. When strained, you can be stubborn or resistant to necessary change.",
     Gemini: "When balanced, you're curious, adaptable, and intellectually alive. When strained, you can be scattered or emotionally evasive.",
     Cancer: "When balanced, you're nurturing, intuitive, and emotionally intelligent. When strained, you can be moody or overly protective.",
     Leo: "When balanced, you're generous, warm, and creatively expressed. When strained, you can be attention-seeking or prideful.",
@@ -413,7 +413,7 @@ function getBalanceFromSun(sunSign: string): string {
     Libra: "When balanced, you're graceful, fair, and relationship-oriented. When strained, you can be indecisive or people-pleasing.",
     Scorpio: "When balanced, you're perceptive, loyal, and emotionally brave. When strained, you can be controlling or secretive.",
     Sagittarius: "When balanced, you're optimistic, wise, and adventure-seeking. When strained, you can be preachy or commitment-averse.",
-    Capricorn: "When balanced, you're capable, respected, and quietly powerful. When strained, you can be cold or work-obsessed.",
+    Capricorn: "When balanced, you're capable, respected, and more powerful than you look. When strained, you can be cold or work-obsessed.",
     Aquarius: "When balanced, you're innovative, principled, and genuinely helpful. When strained, you can be detached or contrarian.",
     Pisces: "When balanced, you're compassionate, creative, and spiritually attuned. When strained, you can be escapist or boundary-less.",
   };

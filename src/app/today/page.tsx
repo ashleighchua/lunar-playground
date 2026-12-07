@@ -7,10 +7,10 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Today\'s Moon | The Lunar Playground',
-  description: 'Check today\'s moon phase, daily reflection, and cosmic guidance. See what the current lunar energy means for you.',
+  description: 'Check today\'s moon phase, and a small note for the day. See what the current lunar energy means for you.',
   openGraph: {
     title: 'Today\'s Moon | The Lunar Playground',
-    description: 'Check today\'s moon phase, daily reflection, and cosmic guidance.',
+    description: 'Check today\'s moon phase, and a small note for the day.',
   },
 };
 

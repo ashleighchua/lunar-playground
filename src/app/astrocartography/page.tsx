@@ -540,7 +540,7 @@ export default function TravelPage() {
               {/* Result liner */}
               <div className="text-center mb-6">
                 <p className="text-ink-soft leading-relaxed">
-                  For <span className="text-ink font-medium">{categoryInfo[selectedCategory].title}</span>, the city that resonates with your chart is
+                  For <span className="text-ink font-medium">{categoryInfo[selectedCategory].title}</span>, the city that fits your chart best is
                 </p>
                 <h2 className={`font-serif text-3xl md:text-4xl text-ink mt-2 ${revealed ? '' : 'blur-[7px] select-none'}`} aria-hidden={!revealed}>
                   {destination.city}, {destination.country}
@@ -734,7 +734,7 @@ export default function TravelPage() {
                     </div>
 
                     <p className="text-xs text-ink-soft text-center">
-                      This is meant for reflection, not professional guidance. Take what resonates, leave what doesn&apos;t.
+                      This is meant for reflection, not professional guidance. Keep what fits, leave what doesn&apos;t.
                     </p>
                   </div>
                 </div>
@@ -862,7 +862,7 @@ export default function TravelPage() {
                           ? 'Sending your copy…'
                           : emailSent
                           ? `✓ We've also sent your ${categoryInfo[selectedCategory].title.toLowerCase()} reading to ${email}.`
-                          : "We couldn't email you a copy just now — everything above is still yours to keep."}
+                          : "We couldn't email you a copy just now. Everything above is still yours to keep."}
                       </p>
                     </div>
                   </section>
