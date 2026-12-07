@@ -1,14 +1,18 @@
 /**
- * Relocation report — HTML template.
+ * Relocation report — HTML template, "Dusk garden" design (Dec 2026).
  *
- * Renders a ReportContent object into a single self-contained HTML document
- * styled to match The Lunar Playground's established relocation-report brand
- * (originally hand-built for manual Fiverr fulfillment, reverse-engineered
- * from two real client reports — see scripts/relocation-report/'s git
- * history). Promoted here unchanged as the production renderer; the
- * automated pipeline's assemble.ts builds the ReportContent this consumes
- * from grounded facts + LLM-generated prose instead of hand-authored copy.
- * pdf.ts prints this to PDF via Puppeteer.
+ * Renders a ReportContent object into a single self-contained HTML document.
+ * pdf.ts prints it with Chrome's CSS paged media (`preferCSSPageSize`):
+ * `@page` sets the A4 margins, the paper background across the whole sheet,
+ * the running header and the page number (margin boxes, Chrome 131+), and
+ * the named `cover` page gives the front and back covers a full-bleed night
+ * sky. That replaced the old two-render cover/footer merge.
+ *
+ * Presentation only: every value comes from ReportContent exactly as
+ * assemble.ts built it. Class names from the previous design (section-title,
+ * placement-box, what-to-do, reflect-box, deeper-box, city-section...) are
+ * kept on purpose. natalTemplate.ts and scripts/fulfil (which injects
+ * hand-written pages by matching this markup) both rely on them.
  */
 import { renderChartWheelSvg } from './chartWheel';
 import { renderWorldMapSvg } from './worldMap';
@@ -23,18 +27,8 @@ export const PLANET_ABBR: Record<Planet, string> = {
   Jupiter: 'JU', Saturn: 'SA', Uranus: 'UR', Neptune: 'NE', Pluto: 'PL',
 };
 
-export const PLANET_COLOR: Record<Planet, string> = {
-  Sun: '#B08D3E',
-  Moon: '#8CA0B3',
-  Mercury: '#5B8A6B',
-  Venus: '#A85D74',
-  Mars: '#8B3A3A',
-  Jupiter: '#3B4C7A',
-  Saturn: '#6B7280',
-  Uranus: '#4A8B8B',
-  Neptune: '#453B7C',
-  Pluto: '#6B3F73',
-};
+export { PLANET_COLOR } from './palette';
+import { PLANET_COLOR } from './palette';
 
 /** Classical astrological glyphs (Unicode, not emoji) — the same symbols astrology software renders on any real chart, matching chartWheel.ts's sign glyphs. */
 export const PLANET_SYMBOL: Record<Planet, string> = {
@@ -54,11 +48,12 @@ export const SIGN_SYMBOL: Record<string, string> = {
   Sagittarius: `♐${VS15}`, Capricorn: `♑${VS15}`, Aquarius: `♒${VS15}`, Pisces: `♓${VS15}`,
 };
 
+/** Deep tone of each angle's card (AC sun/clay, DC moon/gold, MC rising/sage, IC mist). */
 export const ANGLE_COLOR: Record<Angle, string> = {
-  MC: '#1A1A2E',
-  IC: '#4A3B5C',
-  AC: '#B99567',
-  DC: '#6E7A4E',
+  AC: '#9A4D33',
+  DC: '#7A5E2C',
+  MC: '#4E6450',
+  IC: '#4A5D6E',
 };
 
 export const ANGLE_LABEL: Record<Angle, string> = {
@@ -153,6 +148,8 @@ export interface TocEntry {
   title: string;
   page: number | null; // null until the second render pass fills it in
   indent?: boolean;
+  /** Part label printed above this row on the Contents page ("Part one · Your birth chart"). */
+  part?: string;
 }
 
 export interface ReportContent {
@@ -176,49 +173,403 @@ export function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function badgePair(planet: Planet, angle: Angle): string {
-  return `<span class="badge-pair">
-    <span class="badge badge-planet" style="background:${PLANET_COLOR[planet]}">${PLANET_ABBR[planet]}</span
-    ><span class="badge badge-angle" style="background:${ANGLE_COLOR[angle]}">${angle}</span>
-  </span>`;
+/** Escapes a value for a CSS string literal (the @page running header). */
+function cssString(s: string): string {
+  return `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, ' ')}"`;
 }
 
-function badgeRow(badges: Badge[]): string {
-  return `<div class="badge-row">${badges.map((b) => `<span class="badge-item">${badgePair(b.planet, b.angle)} <span class="badge-name">${b.planet} ${b.angle}</span></span>`).join('')}</div>`;
+// ---------------------------------------------------------------------------
+// Small pieces
+// ---------------------------------------------------------------------------
+
+export type Tone = 'sun' | 'moon' | 'rising' | 'mist';
+/** Cards that repeat per city cycle through the Big Three tones, in order. */
+const CITY_TONES: Tone[] = ['sun', 'moon', 'rising'];
+const cityTone = (i: number): Tone => CITY_TONES[i % CITY_TONES.length];
+
+/** Fill + ink for each planet's glyph disc in tables and cards (graphics2.py's PDISC). */
+const PLANET_DISC: Record<Planet, [string, string]> = {
+  Sun: ['var(--clay-fill)', 'var(--clay-deep)'],
+  Moon: ['var(--moon-fill)', 'var(--moon-ink)'],
+  Mercury: ['var(--sage-fill)', 'var(--sage-deep)'],
+  Venus: ['var(--clay-fill)', 'var(--clay-deep)'],
+  Mars: ['var(--moon-fill)', 'var(--moon-ink)'],
+  Jupiter: ['var(--sage-fill)', 'var(--sage-deep)'],
+  Saturn: ['var(--mist-fill)', 'var(--mist-deep)'],
+  Uranus: ['var(--mist-fill)', 'var(--mist-deep)'],
+  Neptune: ['var(--sage-fill)', 'var(--sage-deep)'],
+  Pluto: ['var(--mist-fill)', 'var(--mist-deep)'],
+};
+
+const ANGLE_TONE: Record<Angle, Tone> = { AC: 'sun', DC: 'moon', MC: 'rising', IC: 'mist' };
+
+/**
+ * Jupiter's Unicode glyph (U+2643) rendered mis-shapen in this pipeline
+ * (verified across Apple Symbols and Noto Sans Symbols 2, and baked into the
+ * rasterised PDF, not a preview artifact). It falls back to the two-letter
+ * monogram everywhere a glyph is drawn; every other planet/sign renders fine.
+ */
+function glyphText(planet: Planet): string {
+  return planet === 'Jupiter' ? `<span class="mono">${PLANET_ABBR[planet]}</span>` : `${PLANET_SYMBOL[planet]}&#xFE0E;`;
 }
 
-function dot(planet: Planet, faded = false): string {
-  return `<span class="dot" style="background:${PLANET_COLOR[planet]}${faded ? ';opacity:.35' : ''}"></span>`;
+/** Planet glyph on a toned disc. `size` in mm. */
+function planetDisc(planet: Planet, size = 7.5): string {
+  const [fill, ink] = PLANET_DISC[planet];
+  return `<span class="disc" style="width:${size}mm;height:${size}mm;background:${fill};color:${ink};font-size:${(size * 1.2).toFixed(1)}pt">${glyphText(planet)}</span>`;
+}
+
+/** The line tag: planet glyph on its colour, planet name, angle. Same tag on the map legend, tables and city pages. */
+function lineTag(planet: Planet, angle: Angle, compact = false): string {
+  return `<span class="tag${compact ? ' tag-compact' : ''}"><span class="d" style="background:${PLANET_COLOR[planet]}">${glyphText(planet)}</span>${compact ? '' : `${planet} `}<span class="a">· ${angle}</span></span>`;
+}
+
+function tagRow(badges: Badge[]): string {
+  return `<div class="badge-row">${badges.map((b) => lineTag(b.planet, b.angle)).join('')}</div>`;
+}
+
+const ORNAMENT = '<div class="orn" role="presentation"><span></span><em>✧ ☽ ✧</em><span></span></div>';
+
+/** Eyebrow + section title + ornament. `title` is plain text (the ToC searches for it); `italic` is the trailing word set in italic clay. */
+function sectionHead(opts: { eyebrow?: string; title: string; italic?: string; eyebrowTone?: string }): string {
+  const { eyebrow, title, italic, eyebrowTone } = opts;
+  const titleHtml = italic ? `${esc(title)} <i>${esc(italic)}</i>` : esc(title);
+  return `${eyebrow ? `<p class="eyebrow"${eyebrowTone ? ` style="color:${eyebrowTone}"` : ''}>${esc(eyebrow)}</p>` : ''}<h2 class="section-title">${titleHtml}</h2>${ORNAMENT}`;
+}
+
+/** Ashleigh's walking cat on the 84×58 grid (same shapes as the site's CatSprite). */
+export function catSvg(width = 84, body = '#191B2A', onDark = false): string {
+  const h = Math.round((width * 58) / 84);
+  const legs = [20, 28, 50, 58].map((x) => `<rect x="${x}" y="36" width="6" height="15" rx="3" fill="${body}"/>`).join('');
+  return `<svg width="${width}" height="${h}" viewBox="0 0 84 58" style="display:block;overflow:visible" aria-hidden="true">
+<ellipse cx="42" cy="55" rx="30" ry="3" fill="${body}" opacity="${onDark ? 0.25 : 0.12}"/>${legs}
+<path d="M16 30 C 5 27, 2 14, 9 5" stroke="${body}" stroke-width="5" stroke-linecap="round" fill="none"/>
+<ellipse cx="38" cy="32" rx="24" ry="12" fill="${body}"/>
+<path d="M54 15 L55 1 L63 10 Z" fill="${body}"/><path d="M65 10 L73 1 L75 15 Z" fill="${body}"/>
+<circle cx="64" cy="21" r="13" fill="${body}"/><path d="M56.5 12 L57 5 L61 9.5 Z" fill="#E8B9A6"/>
+<ellipse cx="62" cy="20" rx="2.2" ry="2.8" fill="#C9D5C4"/><ellipse cx="70" cy="20" rx="2.2" ry="2.8" fill="#C9D5C4"/>
+<circle cx="66.5" cy="25" r="1.3" fill="#C7765A"/>
+<path d="M52 28 Q 57 34 62 32" stroke="#9A4D33" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="57" cy="34" r="2.6" fill="#E8D9B5"/></svg>`;
+}
+
+/** A few fixed ✦ ✧ on the covers (positions in mm). Fixed, never random: decoration is placed, not scattered. */
+function coverStars(pos: [number, number, number, number, string][]): string {
+  return pos.map(([x, y, s, o, c]) => `<span class="st" style="left:${x}mm;top:${y}mm;font-size:${s}pt;opacity:${o}">${c}</span>`).join('');
+}
+
+// ---------------------------------------------------------------------------
+// Page chrome and covers (shared with natalTemplate.ts)
+// ---------------------------------------------------------------------------
+
+/**
+ * Per-document @page rules: margins, paper background, running header and
+ * page number. `docLabel` is the right-hand header ("Relocation Report ·
+ * Jo"). The cover page counts as page 1, so Contents is page 2, which is
+ * also what pdf.ts's ToC lookup assumes (physical page index + 1).
+ */
+export function pageCss(docLabel: string): string {
+  return `
+@page {
+  size: A4;
+  margin: 22mm 18mm 20mm;
+  background: #F3EEE4;
+  @top-left { content: "☽  The Lunar Playground"; font-family: 'Figtree', 'Noto Sans Symbols', sans-serif; font-size: 7.5pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6A6C78; vertical-align: bottom; padding-bottom: 4mm; }
+  @top-right { content: ${cssString(docLabel)}; font-family: 'Figtree', sans-serif; font-size: 7.5pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6A6C78; vertical-align: bottom; padding-bottom: 4mm; }
+  @bottom-center { content: counter(page); font-family: 'Fraunces', serif; font-size: 10pt; color: #6A6C78; }
+}
+@page cover {
+  margin: 0;
+  background: #23263A;
+  @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; }
+}`;
+}
+
+/** Night cover: logo, moon with orbits, title, curved sand horizon with the cat. `titleHtml` sits inside h1.cover-title. */
+export function renderCover(opts: { eyebrow: string; titleHtml: string; forLine: string }): string {
+  return `
+<div class="cover-page">
+  ${coverStars([[24, 52, 9, 0.7, '✦'], [60, 34, 6, 0.5, '✧'], [176, 40, 8, 0.7, '✧'], [150, 118, 6, 0.5, '✦'], [30, 112, 7, 0.55, '✧'], [188, 96, 5, 0.5, '✦'], [96, 22, 5, 0.5, '✦']])}
+  <div class="cv-logo"><span class="lg"><img src="LOGO_SRC" alt=""></span>The Lunar Playground</div>
+  <div class="cv-orbit" style="left:70mm;top:24mm;width:116mm;height:116mm"></div>
+  <div class="cv-orbit2" style="left:88mm;top:42mm;width:80mm;height:80mm"></div>
+  <div class="cv-moon" style="left:102mm;top:56mm;width:52mm;height:52mm"></div>
+  <div class="cv-shade" style="left:114mm;top:50mm;width:48mm;height:48mm"></div>
+  <span class="cv-planet" style="left:84mm;top:128mm;width:3mm;height:3mm;background:#8FA58A"></span>
+  <span class="cv-planet" style="left:180mm;top:74mm;width:2.4mm;height:2.4mm;background:#C7765A"></span>
+  <div class="cv-title">
+    <p class="eyebrow">${esc(opts.eyebrow)}</p>
+    <h1 class="cover-title">${opts.titleHtml}</h1>
+    <p class="cv-for">${esc(opts.forLine)}</p>
+  </div>
+  <div class="cv-hill"></div>
+  <div style="position:absolute;right:30mm;bottom:71mm">${catSvg(92)}</div>
+  <div class="cv-base"><span class="eyebrow">www.thelunarplayground.com</span><span class="cv-motto">Let the astrology inform you. Let your instincts decide.</span></div>
+</div>`;
+}
+
+/** Back cover: optional "go deeper" card, the LUNAR20 ticket, horizon and cat. */
+export function renderBackCover(deeperHtml = ''): string {
+  return `
+<div class="promo-page">
+  ${coverStars([[26, 20, 8, 0.6, '✦'], [176, 24, 7, 0.6, '✧'], [96, 104, 6, 0.5, '✦'], [186, 108, 5, 0.5, '✧'], [18, 104, 6, 0.5, '✧']])}
+  ${deeperHtml}
+  <div class="ticket"${deeperHtml ? '' : ' style="top:70mm"'}>
+    <p class="eyebrow">A little gift</p>
+    <h2 class="promo-title">Ready for your next reading?</h2>
+    <div class="promo-code">LUNAR20</div>
+    <p class="promo-sub">20% off your next reading</p>
+    <div class="perf"></div>
+    <p class="promo-url">www.thelunarplayground.com</p>
+    <p class="promo-share">Share this code with friends — they'll get 20% off too.</p>
+  </div>
+  <div class="cv-hill" style="bottom:-196mm"></div>
+  <div style="position:absolute;left:30mm;bottom:27mm">${catSvg(86)}</div>
+  <div class="cv-base" style="justify-content:flex-end"><span class="eyebrow">☽ The Lunar Playground</span></div>
+</div>`;
+}
+
+export function renderClientDetails(rows: [string, string][]): string {
+  return `
+  <div class="client-info">
+    <div>
+      <p class="eyebrow" style="color:var(--sage-deep)">Your details</p>
+      <dl class="details">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    </div>
+    <div class="leaf client-cat">${catSvg(78, '#F3EEE4', true)}</div>
+  </div>`;
+}
+
+export function renderTocPage(toc: TocEntry[]): string {
+  return `
+<main class="page toc-section">
+  ${sectionHead({ eyebrow: 'Inside this reading', title: 'Contents' })}
+  <div class="toc-list">
+    ${toc
+      .map(
+        (e) => `${e.part ? `<p class="eyebrow toc-part">${esc(e.part)}</p>` : ''}<div class="toc-row ${e.indent ? 'toc-indent' : ''}">
+      <span class="toc-title">${esc(e.title)}</span>
+      <span class="toc-pagenum">${e.page != null ? e.page : ''}</span>
+    </div>`,
+      )
+      .join('')}
+  </div>
+</main>`;
+}
+
+/** "Signed" closing: the cat beside Ashleigh's speech bubble, the sign-off, and the about card. */
+export function renderClosing(opts: { reflection?: string; closingMessage: string }): string {
+  const { reflection, closingMessage } = opts;
+  return `
+<main class="page page-break closing-page">
+  ${reflection ? sectionHead({ eyebrow: 'A note from me', title: 'If I were', italic: 'you…' }) : sectionHead({ eyebrow: 'A note from me', title: 'Before you', italic: 'go' })}
+  ${
+    reflection
+      ? `<div class="if-i-were-you">
+    <div class="iiwy-cat">${catSvg(70)}</div>
+    <div class="bubble">
+      <p class="k">Ashleigh</p>
+      <div class="if-i-were-you-label">If I were you…</div>
+      <p>${esc(reflection)}</p>
+    </div>
+  </div>`
+      : ''
+  }
+  <div class="signoff">
+    <p class="closing-message">${esc(closingMessage)}</p>
+    <p class="signature-text">With warmth and cosmic guidance,</p>
+    <p class="signature-name">Ashleigh @ The Lunar Playground</p>
+  </div>
+  <div class="about-box">
+    <span class="disc about-logo"><img src="LOGO_SRC" alt=""></span>
+    <div>
+      <p class="eyebrow" style="color:var(--sage-deep)">About The Lunar Playground</p>
+      <p>I'm Ashleigh. I help people understand themselves and make more intentional choices, astrology just happens to be the tool I'm best at. My path has been shaped by years of meditation, a deep love of psychology, and a lifelong curiosity about how the stars mirror our inner world. Astrology, for me, isn't about prediction. It's about remembering who we are. Through birth chart and astrocartography readings, I help you tune into the places and patterns that bring you back to yourself. My work is rooted in mindfulness, compassion, and the quiet magic that unfolds when we align with our own rhythm.</p>
+    </div>
+  </div>
+</main>`;
+}
+
+// ---------------------------------------------------------------------------
+// Birth chart (shared with natalTemplate.ts)
+// ---------------------------------------------------------------------------
+
+const BIG_THREE_STYLE: Record<BigThreeCard['label'], { tone: Tone; glyph: string }> = {
+  Sun: { tone: 'sun', glyph: '☉' },
+  Moon: { tone: 'moon', glyph: '☽' },
+  Rising: { tone: 'rising', glyph: '✧' },
+};
+
+function signLabel(sign: string): string {
+  return `<span class="sign-glyph">${SIGN_SYMBOL[sign] ?? ''}</span> ${esc(sign)}`;
 }
 
 /**
- * Jupiter's Unicode glyph (U+2643) renders as a mis-shapen, wrong-looking
- * character in this pipeline — verified broken across multiple fonts (Apple
- * Symbols, Google-hosted Noto Sans Symbols 2) and both plain-text and SVG
- * text rendering, and confirmed baked into the rasterized PDF output, not
- * just a preview artifact. Every other planet/sign glyph renders correctly.
- * Falls back to the same two-letter monogram already used in this
- * document's badges rather than shipping a broken character.
+ * Part One: chart wheel beside the Big Three, then the planet table and the
+ * Ascendant/Midheaven cards. Exported on its own so natalTemplate.ts can put
+ * its domain sections between this and `renderChartShowsCards`.
  */
-function planetGlyph(planet: Planet): string {
-  const color = PLANET_COLOR[planet];
-  if (planet === 'Jupiter') {
-    return `<span class="glyph glyph-abbr" style="color:${color}">${PLANET_ABBR[planet]}</span>`;
+export function renderBirthChartOverview(chart: NatalChart, opts: { eyebrow?: string } = {}): string {
+  const wheel = renderChartWheelSvg(chart);
+  const bigThree = chart.bigThree
+    .map((b) => {
+      const s = BIG_THREE_STYLE[b.label];
+      return `<div class="big-three-card tone-${s.tone}">
+        <span class="disc" style="width:11mm;height:11mm;background:var(--t-fill);color:var(--t-ink);font-size:14pt">${s.glyph}&#xFE0E;</span>
+        <div>
+          <div class="big-three-label">${esc(b.label)}</div>
+          <div class="big-three-sign">${signLabel(b.sign)}</div>
+          <div class="big-three-degree">${esc(b.degree)}${b.house ? ` · House ${b.house}` : ''}</div>
+        </div>
+        <p>${esc(b.description)}</p>
+      </div>`;
+    })
+    .join('');
+
+  return `
+<main class="page page-break">
+  ${sectionHead({ eyebrow: opts.eyebrow ?? 'Part one · Your birth chart', title: 'Your birth', italic: 'chart' })}
+  <p class="lede">${esc(chart.intro)}</p>
+
+  <div class="tip chart-primer"><span class="k">A quick primer</span>Each planet sits in a <strong>sign</strong> (its flavor) and a <strong>house</strong> — one of 12 life areas, like relationships, career, or rest, that a placement shows up in. Your <strong>Ascendant</strong> and <strong>Midheaven</strong> are two more points on the chart, not planets: the Ascendant is how you tend to come across first, the Midheaven is the direction you're oriented toward publicly.</div>
+
+  ${
+    wheel
+      ? `<div class="chartrow"><div class="chart-wheel-wrap">${wheel}</div><div class="big-three-col">${bigThree}</div></div>`
+      : `<div class="grid3 big-three-row">${bigThree}</div>`
   }
-  return `<span class="glyph" style="color:${color}">${PLANET_SYMBOL[planet]}</span>`;
+
+  <h3 class="sub-title page-top">Your planets</h3>
+  <table class="natal-table">
+    <thead><tr><th colspan="2">Planet</th><th>Sign</th><th>Degree</th><th>House</th></tr></thead>
+    <tbody>
+      ${chart.planets
+        .map(
+          (p) => `<tr>
+        <td style="width:12mm">${planetDisc(p.planet, 7.5)}</td>
+        <td class="natal-planet">${esc(p.planet)}</td>
+        <td>${signLabel(p.sign)}</td>
+        <td class="deg">${esc(p.degree)}</td>
+        <td><span class="pill">House ${p.house}</span></td>
+      </tr>`,
+        )
+        .join('')}
+    </tbody>
+  </table>
+
+  <div class="grid2 angles-row">
+    <div class="angle-card tone-rising"><div class="k">Ascendant</div><div class="angle-card-value">${signLabel(chart.ascendant.sign)} ${esc(chart.ascendant.degree)}</div></div>
+    <div class="angle-card tone-moon"><div class="k">Midheaven</div><div class="angle-card-value">${signLabel(chart.midheaven.sign)} ${esc(chart.midheaven.degree)}</div></div>
+  </div>
+</main>`;
 }
 
-function paragraphs(text: string): string {
-  return text
-    .split(/\n\n+/)
-    .map((p) => `<p>${p.trim()}</p>`)
-    .join('\n');
+/**
+ * "What your chart shows": one card per planet with a `description`
+ * (optional so a consumer can leave out planets covered elsewhere; natal-only
+ * fills it for Uranus/Neptune/Pluto alone).
+ */
+export function renderChartShowsCards(chart: NatalChart): string {
+  const rows = chart.planets.filter((p) => p.description);
+  if (rows.length === 0) return '';
+  return `
+<main class="page page-break">
+  <h2 class="section-title is-sub">What your chart shows</h2>
+  ${rows
+    .map(
+      (p) => `<div class="placement-box pc">
+      ${planetDisc(p.planet, 10)}
+      <div><h3>${esc(p.planet)} in ${esc(p.sign)}</h3><p>${esc(p.description!)}</p></div>
+      <span class="pill">House ${p.house}</span>
+    </div>`,
+    )
+    .join('\n')}
+</main>`;
+}
+
+/** Explicitly promises astrocartography content follows — relocation/combined tier only. Keep the opening <main> tag as is: scripts/fulfil injects pages before it. */
+export function renderChartTravelsBridge(): string {
+  return `
+<main class="page page-break bridge-section">
+  ${sectionHead({ eyebrow: 'Part one · Your birth chart', title: 'How your chart', italic: 'travels' })}
+  <p class="lede">Your birth chart is anchored to one place and one moment: the exact time and location given at the front of this report. It describes who you are wherever you go, your Sun, Moon, and every planet above stay exactly where they are in your chart no matter where you're standing.</p>
+  <p>Astrocartography works with those same planets, but asks a different question: at the moment you were born, where else on Earth would each one have been rising, setting, culminating overhead, or at its lowest point? Wherever one of those lines crosses is a place where that planet's themes become more active and more visible, not because you become a different person there, but because that placement gets called forward by the location itself.</p>
+  <div class="grid2" style="margin-top:9mm">
+    <div class="card tone-sun"><div class="k">So far</div><p class="serif-note">The pages so far told you what each planet means for you, personally, wherever you are.</p></div>
+    <div class="card tone-rising"><div class="k">Next</div><p class="serif-note">The pages that follow tell you where in the world those same meanings get amplified.</p></div>
+  </div>
+</main>`;
+}
+
+/**
+ * `includeBridge` renders "How your chart travels" — true for the
+ * relocation/combined report, wrong for a standalone natal reading.
+ */
+export function renderNatalChart(chart: NatalChart, options: { includeBridge?: boolean } = {}): string {
+  const { includeBridge = true } = options;
+  return `
+${renderBirthChartOverview(chart)}
+
+${renderChartShowsCards(chart)}
+
+${includeBridge ? renderChartTravelsBridge() : ''}
+`;
+}
+
+// ---------------------------------------------------------------------------
+// Relocation sections
+// ---------------------------------------------------------------------------
+
+/**
+ * Titles used both as ToC entries and as the exact search strings pdf.ts
+ * looks for in each page's extracted text. Keep them identical to the
+ * rendered heading text (an italic tail word extracts as part of the same
+ * phrase), or the page lookup silently misses. scripts/fulfil/render.ts
+ * matches a few of these by name too.
+ */
+export function buildTocEntries(content: ReportContent): TocEntry[] {
+  const entries: TocEntry[] = [{ title: 'Introduction', page: null }];
+
+  if (content.themeHighlights.length > 0) {
+    entries.push({ title: 'Your strongest themes', page: null });
+  }
+
+  const hasChart = Boolean(content.natalChart);
+  if (content.natalChart) {
+    entries.push({ title: 'Your birth chart', page: null, part: 'Part one · Your birth chart' });
+    if (content.natalChart.planets.some((p) => p.description)) {
+      entries.push({ title: 'What your chart shows', page: null, indent: true });
+    }
+    entries.push({ title: 'How your chart travels', page: null });
+  }
+
+  entries.push({ title: 'What is astrocartography?', page: null, part: hasChart ? 'Part two · Astrocartography' : undefined });
+  entries.push({ title: 'The planetary lines in your reading', page: null, indent: true });
+  entries.push({ title: 'Lines at each location', page: null, indent: true });
+  entries.push({ title: 'Your cities on the map', page: null, indent: true });
+
+  for (const city of content.cities) {
+    entries.push({ title: `${city.name}, ${city.country}`, page: null, indent: true });
+  }
+
+  entries.push({ title: 'Summary', page: null });
+  if (content.closingReflection) entries.push({ title: 'If I were you', page: null });
+
+  return entries;
+}
+
+/** Placement headers arrive as "VENUS ON DESCENDANT — LOVE & PARTNERSHIP"; the card shows a sentence-case title and the theme label as an eyebrow. */
+function placementTheme(header: string): string {
+  const i = header.indexOf(' — ');
+  return i === -1 ? '' : header.slice(i + 3);
 }
 
 function renderPlacement(p: PlacementBlock): string {
+  const theme = placementTheme(p.header);
   return `
-  <div class="placement-box" style="border-left-color:${PLANET_COLOR[p.planet]}">
-    <h3><span class="placement-badge">${badgePair(p.planet, p.angle)}</span> ${esc(p.header)} <span class="angle-tag">${p.angle}</span></h3>
+  <div class="placement-box">
+    <div class="pb-head">${lineTag(p.planet, p.angle)}<h3>${esc(p.planet)} on the ${esc(ANGLE_LABEL[p.angle])}</h3></div>
+    ${theme ? `<p class="k pb-theme">${esc(theme)}</p>` : ''}
     <p>${esc(p.body)}</p>
     <div class="what-to-do">
       <div class="what-to-do-label">What to do here</div>
@@ -231,36 +582,43 @@ function renderPlacement(p: PlacementBlock): string {
   </div>`;
 }
 
-function renderCity(city: CitySection): string {
+/** Keep `<section class="city-section` and `<h2 class="city-name">Name, ` as they are: scripts/fulfil finds city pages by them. */
+function renderCity(city: CitySection, i: number, total: number): string {
+  const tone = cityTone(i);
   const softer = city.softerInfluences?.length
     ? `
     <div class="softer-influences">
       <div class="softer-label">Softer influences</div>
       <p class="softer-intro">${city.softerInfluences.length === 1 ? 'One planetary line passes' : 'These planetary lines pass'} through the wider field of this city, present at a softer register than a defining force.</p>
       ${city.softerInfluences
-        .map(
-          (s) => `<p class="softer-line">${badgePair(s.planet, s.angle)} <strong>${s.planet} ${s.angle}</strong> (${Math.round(s.miles)} miles away): ${esc(s.note)}</p>`
-        )
+        .map((s) => `<p class="softer-line">${lineTag(s.planet, s.angle)} <span class="mi">${Math.round(s.miles)} miles away</span><br>${esc(s.note)}</p>`)
         .join('')}
     </div>`
     : '';
 
-  const romanceCareer = `
+  const romanceCareer =
+    city.forRomance || city.forCareer
+      ? `
     <div class="rc-row">
-      ${city.forRomance ? `<div class="rc-box rc-romance"><div class="rc-label">For romance</div><p>${esc(city.forRomance)}</p></div>` : ''}
-      ${city.forCareer ? `<div class="rc-box rc-career"><div class="rc-label">For career</div><p>${esc(city.forCareer)}</p></div>` : ''}
-    </div>`;
+      ${city.forRomance ? `<div class="rc-box rc-romance tone-sun"><div class="rc-label">For romance</div><p>${esc(city.forRomance)}</p></div>` : ''}
+      ${city.forCareer ? `<div class="rc-box rc-career tone-rising"><div class="rc-label">For career</div><p>${esc(city.forCareer)}</p></div>` : ''}
+    </div>`
+      : '';
 
   return `
   <section class="city-section page-break">
-    <h2 class="city-name">${esc(city.name)}, ${esc(city.country)}</h2>
-    <p class="city-nickname">${esc(city.nickname)}</p>
-    ${badgeRow(city.badges)}
-    <p class="city-intro">${esc(city.intro)}</p>
+    <div class="cityhead tone-${tone}">
+      <p class="eyebrow" style="color:var(--t-ink)">Destination ${i + 1} of ${total} · ${esc(city.country)}</p>
+      <h2 class="city-name">${esc(city.name)}, ${esc(city.country)}</h2>
+      <p class="city-nickname">${esc(city.nickname)}</p>
+      <div class="leaf cityleaf">☍&#xFE0E;</div>
+    </div>
+    ${tagRow(city.badges)}
+    <p class="lede city-intro">${esc(city.intro)}</p>
 
     ${city.placements.map(renderPlacement).join('\n')}
     ${softer}
-    ${city.forRomance || city.forCareer ? romanceCareer : ''}
+    ${romanceCareer}
 
     <div class="combined-energy">
       <div class="combined-label">Combined energy</div>
@@ -268,7 +626,8 @@ function renderCity(city: CitySection): string {
     </div>
 
     <div class="bottom-line">
-      <strong>The bottom line:</strong> <em>${esc(city.bottomLine)}</em>
+      <span class="k">The bottom line</span>
+      <div class="v">${esc(city.bottomLine)}</div>
     </div>
 
     ${city.practicalNote ? `<div class="practical-note"><div class="practical-note-label">${esc(city.practicalNote.label)}</div><p>${esc(city.practicalNote.text)}</p></div>` : ''}
@@ -287,13 +646,15 @@ function renderLinesTable(cities: SummaryCity[]): string {
       }
     }
   }
+  // Full tags stop fitting the A4 width past four columns; fall back to glyph + angle.
+  const compact = allBadges.length > 4;
 
   return `
   <table class="lines-table">
     <thead>
       <tr>
         <th class="loc-col">Location</th>
-        ${allBadges.map((b) => `<th>${badgePair(b.planet, b.angle)}</th>`).join('')}
+        ${allBadges.map((b) => `<th>${lineTag(b.planet, b.angle, compact)}</th>`).join('')}
       </tr>
     </thead>
     <tbody>
@@ -304,209 +665,81 @@ function renderLinesTable(cities: SummaryCity[]): string {
         ${allBadges
           .map((b) => {
             const has = c.badges.some((x) => x.planet === b.planet && x.angle === b.angle);
-            return `<td>${has ? dot(b.planet) : ''}</td>`;
+            return `<td>${has ? `<span class="dot" style="background:${PLANET_COLOR[b.planet]}"></span>` : ''}</td>`;
           })
           .join('')}
-      </tr>`
-        )
-        .join('')}
-    </tbody>
-  </table>`;
-}
-
-/**
- * Part One — Big Three cards, the full sign/degree/house data table, and
- * the Ascendant/Midheaven cards. Exported on its own so natalTemplate.ts
- * can place its own new domain sections between this and
- * `renderChartShowsCards` below (their relative order isn't fixed for
- * every consumer the way it is for the relocation/combined report).
- */
-export function renderBirthChartOverview(chart: NatalChart): string {
-  return `
-<main class="page page-break">
-  <p class="part-eyebrow">Part One — Your Birth Chart</p>
-  <h2 class="section-title">Your Birth Chart</h2>
-  <p class="city-intro">${esc(chart.intro)}</p>
-
-  <p class="chart-primer">Quick primer: each planet sits in a <strong>sign</strong> (its flavor) and a <strong>house</strong> — one of 12 life areas, like relationships, career, or rest, that a placement shows up in. Your <strong>Ascendant</strong> and <strong>Midheaven</strong> are two more points on the chart, not planets: the Ascendant is how you tend to come across first, the Midheaven is the direction you're oriented toward publicly.</p>
-
-  <div class="chart-wheel-wrap">${renderChartWheelSvg(chart)}</div>
-
-  <div class="big-three-row">
-    ${chart.bigThree
-      .map(
-        (b) => `<div class="big-three-card">
-        <div class="big-three-label">${esc(b.label)}</div>
-        <div class="big-three-sign"><span class="glyph">${SIGN_SYMBOL[b.sign] ?? ''}</span>${esc(b.sign)}</div>
-        <div class="big-three-degree">${esc(b.degree)}${b.house ? ` &middot; House ${b.house}` : ''}</div>
-        <p>${esc(b.description)}</p>
-      </div>`
-      )
-      .join('')}
-  </div>
-
-  <table class="natal-table">
-    <thead>
-      <tr><th>Planet</th><th>Sign</th><th>Degree</th><th>House</th></tr>
-    </thead>
-    <tbody>
-      ${chart.planets
-        .map(
-          (p) => `<tr>
-        <td class="natal-planet">${planetGlyph(p.planet)}${esc(p.planet)}</td>
-        <td><span class="glyph glyph-muted">${SIGN_SYMBOL[p.sign] ?? ''}</span>${esc(p.sign)}</td>
-        <td>${esc(p.degree)}</td>
-        <td>${p.house}</td>
-      </tr>`
+      </tr>`,
         )
         .join('')}
     </tbody>
   </table>
-
-  <div class="angles-row">
-    <div class="angle-card"><div class="angle-card-label">Ascendant</div><div class="angle-card-value"><span class="glyph">${SIGN_SYMBOL[chart.ascendant.sign] ?? ''}</span>${esc(chart.ascendant.sign)} ${esc(chart.ascendant.degree)}</div></div>
-    <div class="angle-card"><div class="angle-card-label">Midheaven</div><div class="angle-card-value"><span class="glyph">${SIGN_SYMBOL[chart.midheaven.sign] ?? ''}</span>${esc(chart.midheaven.sign)} ${esc(chart.midheaven.degree)}</div></div>
-  </div>
-</main>`;
+  <p class="table-note">A dot means the line runs through or near that location.</p>`;
 }
 
-/**
- * "What Your Chart Shows" — one card per planet that has a `description`
- * (`NatalPlanetRow.description` is optional precisely so a consumer can
- * omit planets covered elsewhere; natal-only's assemble.ts only populates
- * this for Uranus/Neptune/Pluto, since the six personal planets get their
- * own domain sections instead — see the natal-chart-automation plan).
- */
-export function renderChartShowsCards(chart: NatalChart): string {
+const COUNT_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+
+/** True when every city sits inside a ~12° box, i.e. their markers overlap on a whole-world map. */
+function citiesClustered(cities: SummaryCity[]): boolean {
+  if (cities.length < 2) return false;
+  const lats = cities.map((c) => c.lat);
+  const lons = cities.map((c) => c.lon);
+  return Math.max(...lats) - Math.min(...lats) < 12 && Math.max(...lons) - Math.min(...lons) < 12;
+}
+
+function renderSummaryCity(c: SummaryCity, i: number): string {
+  const tone = cityTone(i);
+  const first = c.badges[0];
   return `
-<main class="page">
-  <h2 class="section-title">What Your Chart Shows</h2>
-  ${chart.planets
-    .filter((p) => p.description)
-    .map(
-      (p) => `<div class="placement-box" style="border-left-color:${PLANET_COLOR[p.planet]}">
-      <h3>${planetGlyph(p.planet)}${esc(p.planet)} in ${esc(p.sign)} <span class="angle-tag">House ${p.house}</span></h3>
-      <p>${esc(p.description!)}</p>
-    </div>`
-    )
-    .join('\n')}
-</main>`;
-}
-
-/** Explicitly promises astrocartography content follows — relocation/combined tier only. */
-export function renderChartTravelsBridge(): string {
-  return `
-<main class="page page-break bridge-section">
-  <h2 class="section-title">How Your Chart Travels</h2>
-  <p>Your birth chart is anchored to one place and one moment: the exact time and location given at the front of this report. It describes who you are wherever you go, your Sun, Moon, and every planet above stay exactly where they are in your chart no matter where you're standing.</p>
-  <p>Astrocartography works with those same planets, but asks a different question: at the moment you were born, where else on Earth would each one have been rising, setting, culminating overhead, or at its lowest point? Wherever one of those lines crosses is a place where that planet's themes become more active and more visible, not because you become a different person there, but because that placement gets called forward by the location itself.</p>
-  <p>The pages so far told you what each planet means for you, personally, wherever you are. The pages that follow tell you where in the world those same meanings get amplified.</p>
-</main>`;
-}
-
-/**
- * `includeBridge` renders "How Your Chart Travels" — true for the
- * relocation/combined-tier document this was built for, wrong for a
- * standalone natal-only reading with no relocation content. Defaults to
- * true so relocation/combined rendering is unchanged. Composes the three
- * pieces above in the relocation report's fixed order; natalTemplate.ts
- * calls the pieces directly instead, since it needs a different order.
- */
-export function renderNatalChart(chart: NatalChart, options: { includeBridge?: boolean } = {}): string {
-  const { includeBridge = true } = options;
-  return `
-${renderBirthChartOverview(chart)}
-
-${renderChartShowsCards(chart)}
-
-${includeBridge ? renderChartTravelsBridge() : ''}
-`;
-}
-
-/**
- * Titles used both as ToC entries and as the exact search strings render.ts
- * looks for (via pdftotext) to find each section's real page number after a
- * first measurement pass. Keep these identical to the actual heading text
- * rendered elsewhere in this file, or the page lookup will silently miss.
- */
-export function buildTocEntries(content: ReportContent): TocEntry[] {
-  const entries: TocEntry[] = [{ title: 'Introduction', page: null }];
-
-  if (content.themeHighlights.length > 0) {
-    entries.push({ title: 'Your Strongest Themes', page: null });
-  }
-
-  if (content.natalChart) {
-    entries.push({ title: 'Your Birth Chart', page: null });
-    entries.push({ title: 'What Your Chart Shows', page: null, indent: true });
-    entries.push({ title: 'How Your Chart Travels', page: null });
-  }
-
-  entries.push({ title: 'What is Astrocartography?', page: null });
-  entries.push({ title: 'The Planetary Lines in Your Reading', page: null, indent: true });
-  entries.push({ title: 'Lines at Each Location', page: null, indent: true });
-  entries.push({ title: 'Your Cities on the Map', page: null, indent: true });
-
-  for (const city of content.cities) {
-    entries.push({ title: `${city.name}, ${city.country}`, page: null, indent: true });
-  }
-
-  entries.push({ title: 'Summary', page: null });
-
-  return entries;
-}
-
-function renderTocPage(toc: TocEntry[]): string {
-  return `
-<main class="page toc-section">
-  <h2 class="section-title">Contents</h2>
-  <div class="toc-list">
-    ${toc
-      .map(
-        (e) => `<div class="toc-row ${e.indent ? 'toc-indent' : ''}">
-      <span class="toc-title">${esc(e.title)}</span>
-      <span class="toc-dots"></span>
-      <span class="toc-pagenum">${e.page != null ? e.page : ''}</span>
-    </div>`
-      )
-      .join('')}
-  </div>
-</main>`;
-}
-
-function renderSummaryCity(c: SummaryCity): string {
-  return `
-  <div class="summary-city">
-    <div class="summary-head">
-      <strong>${esc(c.name)}, ${esc(c.country)}</strong>
-      ${badgeRow(c.badges)}
+  <div class="summary-city tone-${tone}">
+    <div class="leaf summary-leaf">${first ? glyphText(first.planet) : '☍&#xFE0E;'}</div>
+    <div>
+      <div class="summary-head">
+        <strong>${esc(c.name)}, ${esc(c.country)}</strong>
+        <span>${c.badges.map((b) => lineTag(b.planet, b.angle)).join('')}</span>
+      </div>
+      <p class="summary-nickname">${esc(c.nickname)}</p>
+      <p>${esc(c.paragraph)}</p>
     </div>
-    <p class="summary-nickname">${esc(c.nickname)}</p>
-    <p>${esc(c.paragraph)}</p>
   </div>`;
 }
 
-function renderThemeHighlight(h: ThemeHighlight): string {
+function renderThemeHighlight(h: ThemeHighlight, i: number): string {
   return `
-  <div class="big-three-card theme-highlight-card">
-    <div class="big-three-label">${esc(h.city)}, ${esc(h.country)}</div>
-    <div class="theme-highlight-headline">${badgePair(h.planet, h.angle)} ${esc(h.headline)}</div>
-    <p>${esc(h.blurb)}</p>
+  <div class="card theme-highlight-card tone-${cityTone(i)}">
+    <div class="leaf theme-leaf">${glyphText(h.planet)}</div>
+    <div class="k">${esc(h.country)}</div>
+    <div class="theme-city">${esc(h.city)}</div>
+    ${lineTag(h.planet, h.angle)}
+    <p><b>${esc(h.headline)}.</b> ${esc(h.blurb)}</p>
   </div>`;
 }
 
 function renderThemeHighlights(highlights: ThemeHighlight[]): string {
   return `
 <main class="page page-break">
-  <h2 class="section-title">Your Strongest Themes</h2>
-  <p class="city-intro">At a glance, before the full breakdown: the single strongest planetary line in each location you're considering.</p>
-  <div class="big-three-row theme-highlight-row">
+  ${sectionHead({ eyebrow: 'At a glance', title: 'Your strongest', italic: 'themes' })}
+  <p class="lede">At a glance, before the full breakdown: the single strongest planetary line in each location you're considering.</p>
+  <div class="grid3" style="margin-top:7mm">
     ${highlights.map(renderThemeHighlight).join('')}
   </div>
+  <div class="tip" style="margin-top:10mm"><span class="k">Reading the line tags</span>Each tag pairs a planet (its glyph and colour) with the angle it sits on, so <b>Venus · DC</b> means Venus on your Descendant. The same tags and colours appear on the map and on each city page.</div>
 </main>`;
 }
 
+const ANGLE_NOTES: { angle: Angle; lead: string; text: string }[] = [
+  { angle: 'AC', lead: 'The eastern horizon.', text: 'Planets here affect how you present yourself and how others first perceive you.' },
+  { angle: 'DC', lead: 'The western horizon.', text: 'Planets here influence partnerships, relationships, and one-on-one connections.' },
+  { angle: 'MC', lead: 'The highest point in the sky.', text: 'Planets here shape your public image, career, and visibility.' },
+  { angle: 'IC', lead: 'The lowest point.', text: 'Planets here affect your inner world, home life, and private self.' },
+];
+
 export function renderReportHtml(content: ReportContent): string {
+  const deeper = `<div class="deeper-box">
+    <div class="deeper-label">Want to go deeper?</div>
+    <p>A <strong>Relocation Chart Reading</strong> examines how your entire birth chart reshapes when cast for a specific location, revealing which life areas your planets occupy there, how your Ascendant and Midheaven shift, and what themes become most active in your daily life there. If you're seriously considering a move, this deeper analysis can illuminate the full picture.</p>
+  </div>`;
+  const n = content.summaryCities.length;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -514,42 +747,32 @@ export function renderReportHtml(content: ReportContent): string {
 <title>Relocation Report | The Lunar Playground</title>
 <style>
 ${CSS}
+${pageCss(`Relocation Report · ${content.client}`)}
 </style>
 </head>
 <body>
 
-<div class="cover-page">
-  <div class="cover-blob blob-1"></div>
-  <div class="cover-blob blob-2"></div>
-  <div class="cover-blob blob-3"></div>
-  <div class="cover-blob blob-4"></div>
-  <div class="cover-noise"></div>
-  <div class="cover-inner">
-    <div class="cover-rule"></div>
-    <img class="cover-logo" src="LOGO_SRC" alt="">
-    <h1 class="cover-title">RELOCATION<br>REPORT</h1>
-    <p class="cover-month">${esc(content.monthYear)}</p>
-    <p class="cover-for">PREPARED FOR ${esc(content.client).toUpperCase()}</p>
-    <p class="cover-url">WWW.THELUNARPLAYGROUND.COM</p>
-  </div>
-</div>
+${renderCover({
+  eyebrow: `Astrocartography reading · ${content.monthYear}`,
+  titleHtml: 'Relocation <i>Report</i>',
+  forLine: `Prepared for ${content.client} · ${content.citiesListLabel}`,
+})}
 
 ${content.toc ? renderTocPage(content.toc) : ''}
 
 <main class="page page-break">
-  <h2 class="section-title">Introduction</h2>
-  <p class="intro-lead">Thank you for your request and welcome to <em>The Lunar Playground</em>. This reading explores the energetic influences of different locations using astrocartography, the art of mapping your birth chart onto the world to discover where specific planetary energies are strongest for you.</p>
+  ${sectionHead({ eyebrow: 'Welcome', title: 'Introduction' })}
+  <p class="lede intro-lead">Thank you for your request and welcome to <em>The Lunar Playground</em>. This reading explores the energetic influences of different locations using astrocartography, the art of mapping your birth chart onto the world to discover where specific planetary energies are strongest for you.</p>
   <p>Astrocartography works from a simple idea: we don't experience life the same way everywhere. Different places can bring different sides of you forward, more ease in relationships in one, more momentum at work in another. This reading traces your <strong>planetary lines</strong> — the specific paths where one of your planet's themes becomes more active if you're near it — through the locations you're considering, as a way to notice that in advance, not a guarantee of what will happen there.</p>
   <!-- Used to say "Swiss Ephemeris"; the engine is astronomy-engine (src/lib/ephemeris.ts). Keep this claim true. -->
   <p>Your placements are calculated with research-grade astronomy software, and every line is checked against your real chart before it reaches you. Here's what's running through your areas of interest: <strong>${esc(content.citiesListLabel)}</strong>. Each location carries a distinct pattern worth noticing, not a fixed script for how things will go.</p>
-
-  <div class="client-info">
-    <p><strong>Client:</strong> ${esc(content.client)}</p>
-    <p><strong>Date of Birth:</strong> ${esc(content.birth.dateLabel)}</p>
-    <p><strong>Time:</strong> ${esc(content.birth.timeLabel)}</p>
-    <p><strong>Place of Birth:</strong> ${esc(content.birth.placeLabel)}</p>
-    <p><strong>Locations Analyzed:</strong> ${esc(content.citiesListLabel)}</p>
-  </div>
+  ${renderClientDetails([
+    ['Client', content.client],
+    ['Date of birth', content.birth.dateLabel],
+    ['Time', content.birth.timeLabel],
+    ['Place of birth', content.birth.placeLabel],
+    ['Locations analysed', content.citiesListLabel],
+  ])}
 </main>
 
 ${content.themeHighlights.length > 0 ? renderThemeHighlights(content.themeHighlights) : ''}
@@ -557,110 +780,77 @@ ${content.themeHighlights.length > 0 ? renderThemeHighlights(content.themeHighli
 ${content.natalChart ? renderNatalChart(content.natalChart) : ''}
 
 <main class="page page-break">
-  ${content.natalChart ? '<p class="part-eyebrow">Part Two — Astrocartography</p>' : ''}
-  <h2 class="section-title">What is Astrocartography?</h2>
-  <p>Your birth chart${content.natalChart ? ', on the previous pages,' : ''} captures the positions of the planets at the exact moment you were born, as seen from ${esc(content.birth.placeLabel)}. But if you had been born at that same moment in a different location, those planets would have appeared in different positions relative to you.</p>
+  ${sectionHead({ eyebrow: content.natalChart ? 'Part two · Astrocartography' : 'The method', title: 'What is', italic: 'astrocartography?', eyebrowTone: 'var(--sage-deep)' })}
+  <p class="lede">Your birth chart${content.natalChart ? ', on the previous pages,' : ''} captures the positions of the planets at the exact moment you were born, as seen from ${esc(content.birth.placeLabel)}. But if you had been born at that same moment in a different location, those planets would have appeared in different positions relative to you.</p>
   <p>Astrocartography maps those differences across the globe. It shows where each planet was rising, setting, or at its peak at your birth moment. When you visit or live near one of these lines, that planet's themes become more active in your life. The four angles below are the same Ascendant, Descendant, Midheaven, and IC from your birth chart, just traced as lines across the world instead of fixed points at one location.</p>
 
-  <div class="glossary-box">
-    <div class="glossary-title">Quick reference: the four angles</div>
-    <p><strong>AC (Ascendant)</strong> — The eastern horizon. Planets here affect how you present yourself and how others first perceive you.</p>
-    <p><strong>DC (Descendant)</strong> — The western horizon. Planets here influence partnerships, relationships, and one-on-one connections.</p>
-    <p><strong>MC (Midheaven)</strong> — The highest point in the sky. Planets here shape your public image, career, and visibility.</p>
-    <p><strong>IC (Imum Coeli)</strong> — The lowest point. Planets here affect your inner world, home life, and private self.</p>
+  <h3 class="sub-title">Quick reference: the four angles</h3>
+  <div class="grid2 glossary-grid">
+    ${ANGLE_NOTES.map(
+      (a) => `<div class="card angle-ref tone-${ANGLE_TONE[a.angle]}"><div class="ab"><b>${a.angle}</b><span class="k">${ANGLE_LABEL[a.angle]}</span></div><p><strong>${a.lead}</strong> ${a.text}</p></div>`,
+    ).join('')}
   </div>
 </main>
 
 <main class="page page-break">
-  <h2 class="section-title">The Planetary Lines in Your Reading</h2>
+  <h2 class="section-title is-sub">The planetary lines in your reading</h2>
   ${content.planetaryLines
     .map(
-      (l) => `<p class="pl-line">${badgePair(l.planet, l.angle)} <strong>${l.planet} ${l.angle}</strong> <span class="pl-angle-label">(${ANGLE_LABEL[l.angle]})</span><br><span class="pl-blurb">${esc(l.blurb)}</span></p>`
+      (l) => `<div class="card pl-line"><div class="pb-head">${lineTag(l.planet, l.angle)}<h3>${l.planet} on the ${ANGLE_LABEL[l.angle]}</h3></div><p>${esc(l.blurb)}</p></div>`,
     )
     .join('')}
 
-  <h2 class="section-title" style="margin-top:36px">Lines at Each Location</h2>
+  <h2 class="section-title is-sub" style="margin-top:9mm">Lines at each location</h2>
   ${renderLinesTable(content.summaryCities)}
 </main>
 
 <main class="page page-break">
-  <h2 class="section-title">Your Cities on the Map</h2>
-  <p class="city-intro">Where each location sits, and the planetary lines running through it. Each tag on the map shows the line's symbol and angle — see below for what each one means.</p>
-  ${renderWorldMapSvg(content.summaryCities, content.planetaryLines)}
-  <div class="map-legend">
-    ${badgeRow(content.planetaryLines)}
-  </div>
+  <h2 class="section-title is-sub">Your cities on the map</h2>
+  <p class="lede">Where each location sits, and the planetary lines running through it. Each line is drawn in the colour of its tag.</p>
+  <div class="card map-card">${renderWorldMapSvg(content.summaryCities, content.planetaryLines)}</div>
+  <div class="map-legend">${content.planetaryLines.map((l) => lineTag(l.planet, l.angle)).join('')}</div>
+  ${
+    citiesClustered(content.summaryCities)
+      ? `<div class="tip" style="margin-top:5mm"><span class="k">Zoomed out</span>Your ${COUNT_WORDS[n] ?? n} cities sit close together, so their markers overlap at this scale. Each city page gives the distance to every line.</div>`
+      : ''
+  }
 </main>
 
-${content.cities.map((c) => renderCity(c)).join('\n')}
+${content.cities.map((c, i) => renderCity(c, i, content.cities.length)).join('\n')}
 
 <main class="page page-break">
-  <h2 class="section-title">Summary</h2>
+  ${sectionHead({ eyebrow: 'Bringing it together', title: 'Summary' })}
   ${content.summaryCities.map(renderSummaryCity).join('\n')}
-  <p class="closing-italic">Let the astrology inform you. Let your instincts decide.</p>
-  <p>These are favourable conditions, not guarantees. The planetary lines open doors; walking through them is up to you.</p>
+  <p class="closing-italic">Let the astrology inform you.<br><i>Let your instincts decide.</i></p>
+  <p class="center">These are favourable conditions, not guarantees. The planetary lines open doors; walking through them is up to you.</p>
 
   <div class="reflect-box">
     <div class="reflect-box-label">Reflect</div>
     <p>Before you decide anything: which of these places pulled at something in you that you weren't expecting, and what do you think that's actually pointing toward?</p>
   </div>
-
-  <div class="deeper-box">
-    <div class="deeper-label">Want to go deeper?</div>
-    <p>A <strong>Relocation Chart Reading</strong> examines how your entire birth chart reshapes when cast for a specific location, revealing which life areas your planets occupy there, how your Ascendant and Midheaven shift, and what themes become most active in your daily life there. If you're seriously considering a move, this deeper analysis can illuminate the full picture.</p>
-  </div>
 </main>
 
-<main class="page page-break closing-page">
-  ${content.closingReflection ? `
-  <div class="if-i-were-you">
-    <div class="if-i-were-you-label">If I were you...</div>
-    <p>${esc(content.closingReflection)}</p>
-  </div>` : ''}
-  <p class="closing-message">${esc(content.closingMessage)}</p>
-  <p class="signature-text">With warmth and cosmic guidance,</p>
-  <p class="signature-name">Ashleigh @ The Lunar Playground</p>
+${renderClosing({ reflection: content.closingReflection, closingMessage: content.closingMessage })}
 
-  <hr class="about-rule">
-
-  <div class="about-box">
-    <div class="about-label">About The Lunar Playground</div>
-    <p>I'm Ashleigh. I help people understand themselves and make more intentional choices, astrology just happens to be the tool I'm best at. My path has been shaped by years of meditation, a deep love of psychology, and a lifelong curiosity about how the stars mirror our inner world. Astrology, for me, isn't about prediction. It's about remembering who we are. Through birth chart and astrocartography readings, I help you tune into the places and patterns that bring you back to yourself. My work is rooted in mindfulness, compassion, and the quiet magic that unfolds when we align with our own rhythm.</p>
-  </div>
-</main>
-
-<div class="promo-page">
-  <div class="cover-blob blob-1"></div>
-  <div class="cover-blob blob-2"></div>
-  <div class="cover-blob blob-3"></div>
-  <div class="promo-card">
-    <img class="promo-logo" src="LOGO_SRC" alt="">
-    <h2 class="promo-title">Ready for your next reading?</h2>
-    <div class="promo-code">LUNAR20</div>
-    <p class="promo-sub">20% off your next reading</p>
-    <p class="promo-url">www.thelunarplayground.com</p>
-    <p class="promo-share">Share this code with friends — they'll get 20% off too.</p>
-  </div>
-</div>
+${renderBackCover(deeper)}
 
 </body>
 </html>`;
 }
 
-export const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+// ---------------------------------------------------------------------------
+// Styles
+// ---------------------------------------------------------------------------
 
-/*
- * The zodiac/planet glyphs below (.glyph) used to reference 'Noto Sans
- * Symbols 2' pulled from the Google Fonts @import above — wrong on two
- * counts: that's a real Google font, but it covers Mahjong tiles, Braille
- * patterns, and similar blocks, not Miscellaneous Symbols (U+2600–26FF)
- * where ☉☽☿♀♂♃♄♅♆♇♈–♓ actually live, and a live network fetch during
- * server-side PDF generation is a fragile thing to depend on regardless.
- * This embeds the correct font (plain 'Noto Sans Symbols', which does cover
- * that block) as a self-contained data URI — see pdf.ts's
- * loadGlyphFontDataUri, same pattern as the logo below.
+/**
+ * Dusk garden tokens (design-system/tokens.css) in print units. The old
+ * variable names (--gold, --cream, --hairline, --plum, --rose) are kept as
+ * aliases because scripts/fulfil/kit.ts's injected pages still read them.
+ * Fonts are embedded by assets.ts (REPORT_FONT_FACES token and
+ * GLYPH_FONT_SRC); nothing here touches the network.
  */
+export const CSS = `
+/*REPORT_FONT_FACES*/
 @font-face {
   font-family: 'Noto Sans Symbols';
   src: url(GLYPH_FONT_SRC) format('woff2');
@@ -668,433 +858,248 @@ export const CSS = `
 }
 
 :root {
-  --ink: #1a1a2e;
-  --gold: #b98f3c;
-  --gold-deep: #a5822f;
-  --gold-tint: #f4efe4;
-  --cream: #f8f5ef;
-  --rose: #A85D74;
-  --plum: #5b4b6b;
-  --hairline: #e7e0d2;
+  --paper: #F3EEE4; --paper-soft: #EAE3D6; --card: #FFFDF8; --line: #D9D1C2; --line-soft: #ECE5D8;
+  --ink: #23263A; --ink-soft: #4A4D5E; --ink-muted: #6A6C78;
+  --night: #23263A; --night-deep: #191B2A; --night-soft: #33364D; --night-text: #F3EEE4; --night-text-soft: #C9C6D3; --night-text-muted: #9C9AAE;
+  --clay: #C7765A; --clay-deep: #9A4D33; --clay-soft: #E8B9A6; --clay-fill: #F6E4DB;
+  --moon: #E8D9B5; --moon-deep: #8C6D35; --moon-ink: #7A5E2C; --moon-fill: #F5EEDC;
+  --sage: #8FA58A; --sage-deep: #4E6450; --sage-soft: #C9D5C4; --sage-fill: #E6ECE2;
+  --mist: #DCE3E8; --mist-deep: #4A5D6E; --mist-fill: #EEF2F4;
+  --serif: 'Fraunces', 'Noto Sans Symbols', 'Noto Sans Symbols 2', Georgia, serif;
+  --sans: 'Figtree', 'Noto Sans Symbols', 'Noto Sans Symbols 2', sans-serif;
+  --sym: 'Noto Sans Symbols', 'Noto Sans Symbols 2', sans-serif;
+  --shadow: 0 1px 2px rgba(35,38,58,.06), 0 10px 24px -14px rgba(35,38,58,.28);
+  /* legacy aliases (scripts/fulfil/kit.ts) */
+  --gold: var(--moon-deep); --gold-deep: var(--moon-ink); --gold-tint: var(--moon-fill); --cream: var(--card);
+  --hairline: var(--line); --plum: var(--mist-deep); --rose: var(--clay-deep);
 }
+.tone-sun { --t-fill: var(--clay-fill); --t-ink: var(--clay-deep); --t-solid: var(--clay); }
+.tone-moon { --t-fill: var(--moon-fill); --t-ink: var(--moon-ink); --t-solid: var(--moon); }
+.tone-rising { --t-fill: var(--sage-fill); --t-ink: var(--sage-deep); --t-solid: var(--sage); }
+.tone-mist { --t-fill: var(--mist-fill); --t-ink: var(--mist-deep); --t-solid: var(--mist); }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  font-family: 'Inter', -apple-system, sans-serif;
-  font-size: 11pt;
-  line-height: 1.7;
-  color: #2c2b30;
-  background: #fff;
-}
-
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--sans); font-size: 10.2pt; line-height: 1.65; color: var(--ink-soft); background: var(--paper); }
+p { margin: 0 0 3.2mm; }
+b, strong { color: var(--ink); font-weight: 600; }
 em, i { font-style: italic; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); margin: 0; }
 
-h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+/* ---------- page flow ---------- */
+.page, .city-section { display: block; padding-top: 1mm; }
+.page-break { break-before: page; }
+.toc-section { break-before: page; }
 
-/* Editorial lead paragraph — drop cap on the Introduction's opening line, a
-   print-native device instead of one more tinted card. */
-.intro-lead::first-letter {
-  font-family: 'Playfair Display', serif;
-  font-size: 42pt;
-  font-weight: 500;
-  color: var(--gold-deep);
-  float: left;
-  line-height: 0.8;
-  padding: 6px 8px 0 0;
-}
+.eyebrow { font-family: var(--sans); font-size: 8pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--clay-deep); margin: 0 0 2.5mm; }
+.part-eyebrow { font-size: 8pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--clay-deep); margin: 0 0 2.5mm; }
+.k { font-family: var(--sans); font-size: 7.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--t-ink, var(--ink-muted)); margin: 0; }
+.section-title { font-family: var(--serif); font-weight: 350; font-size: 30pt; line-height: 1.05; letter-spacing: -.01em; color: var(--ink); margin: 0 0 4mm; }
+.section-title i { font-style: italic; color: var(--clay-deep); }
+.sub-title, .section-title.is-sub { font-family: var(--serif); font-weight: 400; font-size: 18pt; line-height: 1.15; letter-spacing: 0; margin: 9mm 0 4mm; }
+.section-title.is-sub { margin-top: 0; }
+.sub-title.page-top { break-before: page; margin-top: 0; }
+.page > .section-title:first-child, .page > .sub-title:first-child { margin-top: 0; }
+main.page > h2.section-title + .card, main.page > h2.section-title + .placement-box { margin-top: 2mm; }
+.lede { font-size: 11.5pt; line-height: 1.6; color: var(--ink-soft); }
+.center { text-align: center; }
+.orn { display: flex; align-items: center; gap: 4mm; color: var(--clay); margin: 1mm 0 7mm; }
+.orn span { flex: 1; height: 1px; background: var(--line); }
+.orn em { font-style: normal; font-family: var(--sym); font-size: 8pt; letter-spacing: .45em; padding-left: .45em; }
 
-/* ---------- Cover ---------- */
-.cover-page, .promo-page {
-  position: relative;
-  width: 100%;
-  min-height: 297mm;
-  background: #101820;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  page-break-before: always;
-  break-before: page;
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-.cover-page { page-break-before: avoid; break-before: avoid; }
-.cover-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.55;
-}
-.blob-1 { width: 480px; height: 480px; background: #3a6b8f; top: -120px; left: -100px; }
-.blob-2 { width: 420px; height: 420px; background: #7a5a72; top: 20%; right: -140px; }
-.blob-3 { width: 460px; height: 460px; background: #c98a5e; bottom: -140px; left: 10%; }
-.blob-4 { width: 320px; height: 320px; background: #4f7a52; bottom: 10%; right: 5%; opacity: 0.35; }
-.cover-noise {
-  position: absolute; inset: 0;
-  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.03), transparent 60%);
-}
-.cover-inner {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  color: #fdfaf4;
-  padding: 60px;
-}
-.cover-rule {
-  width: 260px;
-  height: 1px;
-  background: rgba(253,250,244,0.35);
-  margin: 0 auto 48px;
-}
-.cover-logo { width: 70px; height: auto; filter: brightness(0) invert(1); margin-bottom: 28px; opacity: 0.92; }
-.cover-title {
-  font-size: 40pt;
-  font-weight: 500;
-  letter-spacing: 4px;
-  line-height: 1.25;
-  margin-bottom: 22px;
-}
-.cover-month {
-  font-family: 'Inter', sans-serif;
-  font-size: 10pt;
-  font-weight: 600;
-  letter-spacing: 3px;
-  color: #d8b978;
-  margin-bottom: 14px;
-}
-.cover-for {
-  font-family: 'Inter', sans-serif;
-  font-size: 9pt;
-  letter-spacing: 2.5px;
-  color: rgba(253,250,244,0.75);
-  margin-bottom: 120px;
-}
-.cover-url {
-  font-family: 'Inter', sans-serif;
-  font-size: 8pt;
-  letter-spacing: 2px;
-  color: rgba(253,250,244,0.55);
-}
+.card { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 5mm 6mm; margin-bottom: 5mm; break-inside: avoid; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.grid2 > *, .grid3 > * { margin-bottom: 0; }
+.leaf { border-radius: 9mm 2.5mm 9mm 2.5mm; background: var(--t-fill); color: var(--t-ink); display: flex; align-items: center; justify-content: center; font-family: var(--sym); }
+.disc { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-family: var(--sym); flex: none; line-height: 1; }
+.disc img { width: 66%; }
+.mono { font-family: var(--sans); font-size: .62em; font-weight: 700; letter-spacing: .02em; }
+.pill { font-size: 8.4pt; font-weight: 600; color: var(--mist-deep); background: var(--mist-fill); border-radius: 999px; padding: .6mm 2.6mm; white-space: nowrap; }
+.sign-glyph { font-family: var(--sym); color: var(--ink-muted); }
+.serif-note { margin: 1.5mm 0 0; font-family: var(--serif); font-size: 12pt; line-height: 1.5; color: var(--ink); }
 
-/* ---------- Content pages ---------- */
-.page { padding: 6mm 2mm; }
-.page-break { page-break-before: always; }
+/* line tags */
+.tag { display: inline-flex; align-items: center; gap: 1.6mm; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 1mm 3mm 1mm 1.4mm; font-size: 8.6pt; font-weight: 600; color: var(--ink); white-space: nowrap; margin: 0 2mm 1.5mm 0; line-height: 1.2; vertical-align: middle; }
+.tag .d { width: 5.2mm; height: 5.2mm; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--sym); font-size: 8.5pt; color: var(--ink); }
+.tag .a { color: var(--ink-muted); font-weight: 500; }
+.tag-compact { padding-right: 2.2mm; }
+.badge-row { margin: 0 0 3mm; }
+.dot { display: inline-block; width: 3.2mm; height: 3.2mm; border-radius: 50%; }
 
-.section-title {
-  font-size: 19pt;
-  font-weight: 500;
-  color: var(--ink);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--gold);
-  margin-bottom: 20px;
-}
+/* tips and the two box types */
+.tip, .glossary-box { background: var(--moon-fill); border-radius: 4mm; padding: 4mm 5mm; margin: 0 0 6mm; font-size: 9.6pt; break-inside: avoid; }
+.tip .k, .glossary-title { display: block; margin-bottom: 1mm; color: var(--moon-ink); font-size: 7.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.glossary-box p { margin: 0; }
+.what-to-do { background: var(--sage-fill); border-radius: 3.5mm; padding: 3mm 4mm; margin-top: 3mm; font-size: 9.6pt; break-inside: avoid; }
+.what-to-do-label { font-size: 7.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sage-deep); }
+.what-to-do p { margin: 1mm 0 0; }
+.reflect-box { background: var(--moon-fill); border-radius: 3.5mm; padding: 3mm 4mm; margin-top: 2.5mm; break-inside: avoid; }
+.reflect-box-label { font-size: 7.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--moon-ink); }
+.reflect-box p { font-family: var(--serif); font-style: italic; font-size: 11pt; line-height: 1.5; color: var(--ink); margin: 1mm 0 0; }
+main.page > .reflect-box { margin-top: 5mm; padding: 4mm 5mm; }
 
-.part-eyebrow {
-  font-family: 'Inter', sans-serif;
-  font-size: 8.5pt;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 6px;
-}
+/* ---------- covers ---------- */
+.cover-page, .promo-page { page: cover; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: linear-gradient(180deg, #23263A 0%, #2B2E45 55%, #3A3A55 100%); color: var(--night-text); }
+.promo-page { break-before: page; }
+.cover-page .st, .promo-page .st { position: absolute; font-family: var(--sym); color: var(--moon); }
+.cv-logo { position: absolute; left: 20mm; top: 18mm; display: flex; align-items: center; gap: 3mm; font-family: var(--serif); font-size: 13pt; }
+.cv-logo .lg { width: 12mm; height: 12mm; border-radius: 50%; background: var(--night-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cv-logo img { width: 72%; }
+.cv-orbit { position: absolute; border-radius: 50%; border: 1px dashed rgba(232,217,181,.35); }
+.cv-orbit2 { position: absolute; border-radius: 50%; border: 1px solid rgba(143,165,138,.35); }
+.cv-moon { position: absolute; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #F8EFD8 0%, #E8D9B5 55%, #D8C394 100%); box-shadow: 0 0 0 14px rgba(232,217,181,.10), 0 0 70px rgba(232,217,181,.35); }
+.cv-shade { position: absolute; border-radius: 50%; background: #262940; }
+.cv-planet { position: absolute; border-radius: 50%; }
+.cv-hill { position: absolute; left: -20mm; right: -20mm; bottom: -150mm; height: 240mm; border-radius: 50%; background: var(--paper); }
+.cv-title { position: absolute; left: 20mm; right: 20mm; top: 150mm; }
+.cv-title .eyebrow { color: var(--sage); }
+.cover-title { font-family: var(--serif); font-size: 50pt; font-weight: 300; line-height: 1; color: var(--night-text); margin: 3mm 0; }
+.cover-title i { color: var(--moon); }
+.cv-for { font-size: 11pt; color: var(--night-text-soft); margin: 0; }
+.cv-base { position: absolute; left: 20mm; right: 20mm; bottom: 14mm; display: flex; justify-content: space-between; align-items: flex-end; }
+.cv-base .eyebrow { color: var(--ink-muted); margin: 0; }
+.cv-motto { font-family: var(--serif); font-style: italic; font-size: 11pt; color: var(--ink-soft); }
 
-.bridge-section { padding-top: 20mm; }
-.bridge-section p { font-size: 11.5pt; color: #333; }
+.promo-page .deeper-box { position: absolute; left: 24mm; right: 24mm; top: 30mm; margin: 0; background: var(--night-soft); border-radius: 6mm; padding: 6mm 7mm; color: var(--night-text-soft); box-shadow: none; }
+.promo-page .deeper-box .deeper-label { color: var(--moon); }
+.promo-page .deeper-box strong, .promo-page .deeper-box b { color: var(--night-text); }
+.ticket { position: absolute; left: 34mm; right: 34mm; top: 118mm; background: var(--card); border-radius: 6mm; padding: 9mm 9mm 8mm; text-align: center; color: var(--ink-soft); }
+.promo-title { font-family: var(--serif); font-weight: 350; font-size: 24pt; line-height: 1.1; color: var(--ink); margin: 2mm 0 6mm; }
+.promo-code { display: inline-block; font-family: var(--serif); font-size: 30pt; letter-spacing: .14em; color: var(--ink); background: var(--moon-fill); border: 1.5px dashed var(--moon-deep); border-radius: 999px; padding: 2mm 9mm 2.5mm; margin-bottom: 4mm; }
+.promo-sub { font-family: var(--serif); font-size: 13pt; color: var(--ink); margin: 0; }
+.perf { border-top: 1.5px dashed var(--line); margin: 6mm -9mm 5mm; }
+.promo-url { font-size: 7.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--clay-deep); margin: 0; }
+.promo-share { margin: 2mm 0 0; font-size: 9pt; }
 
-/* table of contents */
-.toc-list { margin-top: 24px; }
-.toc-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 7px 0;
-  border-bottom: 1px solid #f0ece2;
-}
-.toc-row.toc-indent { padding-left: 22px; }
-.toc-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 11.5pt;
-  color: #2c2b30;
-  white-space: nowrap;
-}
-.toc-row.toc-indent .toc-title { font-family: 'Inter', sans-serif; font-size: 10.5pt; color: #555; }
-.toc-dots {
-  flex: 1;
-  border-bottom: 1px dotted #c9bfa8;
-  margin-bottom: 4px;
-}
-.toc-pagenum {
-  font-family: 'Inter', sans-serif;
-  font-size: 10pt;
-  color: var(--gold-deep);
-  font-weight: 600;
-  min-width: 1.5em;
-  text-align: right;
-}
+/* ---------- contents ---------- */
+.toc-row { display: flex; align-items: baseline; gap: 3mm; padding: 2.6mm 0; border-bottom: 1px solid var(--line-soft); }
+.toc-title { font-family: var(--serif); font-size: 13pt; color: var(--ink); }
+.toc-row.toc-indent { padding-left: 8mm; }
+.toc-row.toc-indent .toc-title { font-family: var(--sans); font-size: 10pt; color: var(--ink-soft); }
+.toc-pagenum { margin-left: auto; font-family: var(--serif); font-size: 11pt; color: var(--ink-muted); }
+.toc-part { margin: 7mm 0 1mm; }
+.toc-part ~ .toc-part { color: var(--sage-deep); }
 
-p { margin-bottom: 14px; }
+/* ---------- introduction ---------- */
+.client-info { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 5mm 6mm; margin-top: 9mm; display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; align-items: center; break-inside: avoid; }
+.client-info p { margin: 0 0 2.5mm; }
+.details { display: grid; grid-template-columns: 34mm 1fr; row-gap: 2mm; font-size: 10pt; margin: 0; }
+.details dt { font-size: 7.6pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); padding-top: .8mm; }
+.details dd { margin: 0; color: var(--ink); font-weight: 500; }
+.client-cat { height: 40mm; background: var(--night); align-items: flex-end; padding-bottom: 7mm; }
 
-.client-info {
-  background: var(--cream);
-  border-left: 3px solid var(--gold);
-  padding: 20px 26px;
-  margin-top: 28px;
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-.client-info p { margin: 5px 0; font-size: 10.5pt; }
+/* ---------- strongest themes ---------- */
+.theme-highlight-card { padding: 4mm; }
+.theme-leaf { height: 22mm; font-size: 18pt; margin-bottom: 4mm; }
+.theme-city { font-family: var(--serif); font-size: 16pt; color: var(--ink); line-height: 1.15; margin: .5mm 0 2.5mm; }
+.theme-highlight-card p { margin: 1.5mm 0 0; font-size: 9.6pt; }
 
-.glossary-box {
-  background: var(--cream);
-  border: 1px solid var(--hairline);
-  padding: 20px 26px;
-  margin-top: 22px;
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-.glossary-title {
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 9pt;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 12px;
-}
-.glossary-box p { font-size: 10.5pt; margin-bottom: 8px; }
-.glossary-box strong { color: var(--gold-deep); }
+/* ---------- birth chart ---------- */
+.chartrow { display: grid; grid-template-columns: 100mm 1fr; gap: 7mm; align-items: center; break-inside: avoid; }
+.chart-wheel-wrap svg { width: 100%; display: block; }
+.big-three-card { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 3.5mm 5mm; margin-bottom: 4mm; display: grid; grid-template-columns: 11mm 1fr; gap: 0 3mm; align-items: center; break-inside: avoid; }
+.big-three-label { font-size: 7.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--t-ink); }
+.big-three-sign { font-family: var(--serif); font-size: 15pt; color: var(--ink); line-height: 1.1; }
+.big-three-sign .sign-glyph { color: var(--ink); }
+.big-three-degree { font-size: 8.6pt; color: var(--ink-muted); }
+.big-three-card p { grid-column: 1 / -1; margin: 2mm 0 0; font-size: 9.4pt; }
+.big-three-row .big-three-card { margin-bottom: 0; }
+.natal-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.natal-table th { font-size: 7.6pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); text-align: left; padding: 0 2mm 2mm; border-bottom: 1px solid var(--line); }
+.natal-table td { padding: 2.2mm 2mm; border-bottom: 1px solid var(--line-soft); color: var(--ink); }
+.natal-table tr { break-inside: avoid; }
+.natal-planet { font-weight: 600; }
+.natal-table .deg { font-family: var(--serif); font-size: 11pt; }
+.angles-row { margin-top: 7mm; }
+.angle-card { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 5mm 6mm; }
+.angle-card-value { font-family: var(--serif); font-size: 16pt; color: var(--ink); }
+.angle-card-value .sign-glyph { color: var(--t-ink); font-size: 13pt; }
 
-/* badges */
-.badge-pair { display: inline-flex; vertical-align: middle; margin-right: 4px; }
-.badge {
-  display: inline-block;
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 7.5pt;
-  color: #fff;
-  padding: 2px 5px;
-  letter-spacing: 0.3px;
-}
-.badge-planet { border-radius: 3px 0 0 3px; }
-.badge-angle { border-radius: 0 3px 3px 0; }
-.badge-row { margin: 14px 0 18px; }
-.badge-item { display: inline-flex; align-items: center; gap: 5px; margin-right: 16px; margin-bottom: 6px; font-size: 9.5pt; color: #555; }
-.badge-name { font-weight: 500; }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+/* placement cards (city pages, natal domains, chart shows) */
+.placement-box { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 5mm 6mm; margin-bottom: 5mm; break-inside: avoid; }
+.placement-box h3 { font-family: var(--serif); font-size: 14.5pt; line-height: 1.2; color: var(--ink); margin: 0 0 2mm; }
+.placement-box > p { margin: 0; }
+.pb-head { display: flex; align-items: center; gap: 1mm; margin-bottom: 2mm; }
+.pb-head .tag { margin-bottom: 0; }
+.pb-head h3 { margin: 0 0 0 1mm; flex: 1; }
+.pb-theme { color: var(--ink-muted); margin: -1mm 0 2mm; }
+.pl-line p { margin: 0; }
+.placement-box.pc { display: grid; grid-template-columns: 10mm 1fr auto; gap: 0 4mm; align-items: start; padding: 3.2mm 5mm; margin-bottom: 3.6mm; }
+.placement-box.pc h3 { font-size: 13pt; margin: .6mm 0 1mm; }
+.placement-box.pc p { margin: 0; }
+.angle-tag { margin-left: auto; }
 
-/* Classical planet/sign glyphs — real astrological typography, not emoji. */
-.glyph { font-family: 'Noto Sans Symbols', 'Apple Symbols', 'Segoe UI Symbol', 'Playfair Display', serif; font-size: 1.15em; margin-right: 7px; display: inline-block; }
-.glyph-muted { opacity: 0.55; font-size: 1.05em; }
-.glyph-abbr { font-family: 'Inter', sans-serif; font-size: 0.6em; font-weight: 700; letter-spacing: 0.3px; margin-right: 8px; }
+/* ---------- astrocartography ---------- */
+.angle-ref { padding: 4.5mm 5mm; }
+.angle-ref .ab { display: flex; align-items: baseline; gap: 3mm; margin-bottom: 1mm; }
+.angle-ref .ab b { font-family: var(--serif); font-weight: 400; font-size: 22pt; line-height: 1; color: var(--t-ink); }
+.angle-ref .k { color: var(--ink-muted); }
+.angle-ref p { margin: 0; }
+.lines-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.lines-table th { font-weight: 600; text-align: center; padding: 0 2mm 2mm; border-bottom: 1px solid var(--line); }
+.lines-table th .tag { margin: 0; }
+.lines-table th.loc-col, .lines-table td.loc-col { text-align: left; }
+.lines-table td { padding: 2.8mm 2mm; border-bottom: 1px solid var(--line-soft); text-align: center; font-family: var(--serif); font-size: 12pt; color: var(--ink); }
+.table-note { margin-top: 2.5mm; font-size: 8.6pt; color: var(--ink-muted); }
+.map-card { padding: 3mm; }
+.map-card svg { border-radius: 3.5mm; }
+.map-legend { margin-top: 1mm; }
 
-/* planetary lines list */
-.pl-line { font-size: 10.5pt; margin-bottom: 16px; }
-.pl-angle-label { color: #888; font-size: 9.5pt; }
-.pl-blurb { color: #555; }
-
-/* lines table */
-.lines-table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 8.5pt; }
-.lines-table th {
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  background: var(--cream);
-  border-bottom: 2px solid var(--gold);
-  padding: 8px 4px;
-  text-align: center;
-}
-.lines-table th.loc-col, .lines-table td.loc-col { text-align: left; font-weight: 600; color: var(--ink); padding-left: 8px; }
-.lines-table td { border-bottom: 1px solid #eee; padding: 8px 4px; text-align: center; }
-
-/* city sections */
-.city-section { padding: 6mm 2mm; }
-.city-name { font-size: 22pt; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
-.city-nickname { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13pt; color: var(--gold); margin-bottom: 4px; }
-.city-intro { font-size: 11.5pt; color: #333; margin: 16px 0 22px; }
-.chart-primer { font-size: 9.8pt; font-style: italic; color: #777; margin: 0 0 20px; border-left: 2px solid var(--hairline); padding-left: 12px; }
-.chart-primer strong { color: #555; font-style: normal; }
-
-.placement-box {
-  border-left: 3px solid #ccc;
-  background: var(--cream);
-  padding: 16px 20px;
-  margin-bottom: 16px;
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-.placement-box h3 {
-  font-family: 'Inter', sans-serif;
-  font-size: 10.5pt;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  color: var(--ink);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-transform: uppercase;
-}
-.placement-badge { display: inline-flex; }
-.angle-tag { margin-left: auto; font-size: 8pt; color: #999; font-weight: 500; text-transform: none; }
-.placement-box p { font-size: 10.3pt; color: #333; margin-bottom: 10px; }
-
-.what-to-do {
-  background: var(--gold-tint);
-  border-left: 2px solid var(--gold);
-  padding: 10px 14px;
-  margin-top: 8px;
-}
-.what-to-do-label { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 4px; }
-.what-to-do p { margin: 0; font-size: 9.8pt; color: #4a4a4a; }
-
-/* Reflect boxes read as a pause, not a task — plum instead of gold, italic
-   serif instead of the "go do this" sans-serif of .what-to-do, so a "sit
-   with this" question is visually distinct from an action item at a glance. */
-.reflect-box {
-  border-left: 2px solid var(--plum);
-  padding: 10px 14px;
-  margin-top: 8px;
-}
-.reflect-box-label { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--plum); margin-bottom: 4px; }
-.reflect-box p { margin: 0; font-size: 9.8pt; font-family: 'Playfair Display', serif; font-style: italic; color: #4a4a4a; }
-
-/* Softer influences, the "what to do" recap, and combined energy read as
-   quiet asides rather than more tinted cards — a hairline rule and room to
-   breathe instead of another box, so the placement boxes above keep their
-   visual weight instead of competing with lookalike siblings. */
-.softer-influences { border-top: 1px solid var(--hairline); padding-top: 14px; margin: 22px 0; page-break-inside: avoid; break-inside: avoid; }
-.softer-label { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #888; margin-bottom: 6px; }
-.softer-intro { font-size: 9.5pt; font-style: italic; color: #777; margin-bottom: 8px; }
-.softer-line { font-size: 9.8pt; margin-bottom: 6px; }
-
-.rc-row { display: flex; gap: 28px; margin: 22px 0; padding-top: 14px; border-top: 1px solid var(--hairline); page-break-inside: avoid; break-inside: avoid; }
-.rc-box { flex: 1; padding-left: 14px; }
-.rc-romance { border-left: 2px solid var(--rose); }
-.rc-career { border-left: 2px solid var(--gold); }
-.rc-label { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
-.rc-box p { font-size: 9.8pt; margin: 0; color: #444; }
-
-.combined-energy { margin: 22px 0; padding-top: 14px; border-top: 1px solid var(--hairline); page-break-inside: avoid; break-inside: avoid; }
-.combined-label { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
-.combined-energy p { font-size: 9.8pt; color: #444; margin-bottom: 10px; }
+/* ---------- cities ---------- */
+.cityhead { position: relative; margin-bottom: 4mm; padding-right: 44mm; }
+.cityhead + .badge-row { padding-right: 44mm; min-height: 9mm; }
+.city-name { font-family: var(--serif); font-weight: 350; font-size: 30pt; line-height: 1.05; letter-spacing: -.01em; color: var(--ink); margin: 0 0 2mm; }
+.city-nickname { font-family: var(--serif); font-style: italic; font-size: 13pt; color: var(--t-ink); margin: 0; }
+.cityleaf { position: absolute; right: 0; top: 0; width: 34mm; height: 40mm; font-size: 22pt; }
+.city-intro { margin: 0 0 5mm; }
+.softer-influences { margin: 6mm 0; break-inside: avoid; }
+.softer-label, .combined-label, .rc-label, .practical-note-label, .deeper-label, .about-label { font-size: 7.6pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sage-deep); margin-bottom: 1.5mm; }
+.softer-intro { font-size: 9.4pt; font-style: italic; color: var(--ink-muted); }
+.softer-line { font-size: 9.6pt; margin-bottom: 3mm; }
+.softer-line .mi, .mi { font-size: 8.4pt; color: var(--ink-muted); font-weight: 500; }
+.rc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 6mm 0; break-inside: avoid; }
+.rc-box { background: var(--t-fill, var(--card)); border-radius: 4mm; padding: 4mm 5mm; }
+.rc-box .rc-label { color: var(--t-ink, var(--sage-deep)); }
+.rc-box p { margin: 0 0 1.5mm; font-size: 9.6pt; }
+.rc-box p:last-child { margin-bottom: 0; }
+.combined-energy { margin: 6mm 0 4mm; break-inside: avoid; }
 .combined-energy p:last-child { margin-bottom: 0; }
+.bottom-line { background: var(--night); color: var(--night-text-soft); border-radius: 5mm; padding: 5mm 6mm; margin-top: 4mm; break-inside: avoid; }
+.bottom-line .k { color: var(--moon); }
+.bottom-line .v { font-family: var(--serif); font-size: 15pt; line-height: 1.3; color: var(--night-text); margin-top: 1.5mm; }
+.practical-note { margin-top: 5mm; break-inside: avoid; }
+.practical-note p { font-size: 9.6pt; font-style: italic; color: var(--ink-muted); margin: 0; }
 
-.bottom-line {
-  background: var(--plum);
-  color: #f4eef7;
-  padding: 18px 22px;
-  font-size: 10.3pt;
-  line-height: 1.7;
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-.bottom-line strong { color: var(--gold); }
+/* ---------- summary ---------- */
+.summary-city { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 5mm 6mm; margin-bottom: 5mm; display: grid; grid-template-columns: 14mm 1fr; gap: 4mm; align-items: start; break-inside: avoid; }
+.summary-leaf { height: 17mm; font-size: 12pt; }
+.summary-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; flex-wrap: wrap; }
+.summary-head strong { font-family: var(--serif); font-weight: 400; font-size: 15pt; color: var(--ink); }
+.summary-head .tag { margin-bottom: 1mm; }
+.summary-nickname { font-family: var(--serif); font-style: italic; color: var(--t-ink); font-size: 11pt; margin: 0; }
+.summary-city p:last-child { margin: 1mm 0 0; }
+.closing-italic { font-family: var(--serif); font-weight: 300; font-size: 19pt; line-height: 1.3; text-align: center; color: var(--ink); margin: 8mm 6mm 5mm; }
+.closing-italic i { color: var(--clay-deep); }
 
-.practical-note { border-top: 1px solid var(--hairline); padding-top: 14px; margin-top: 20px; page-break-inside: avoid; break-inside: avoid; }
-.practical-note-label { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #888; margin-bottom: 6px; }
-.practical-note p { font-size: 9.8pt; font-style: italic; color: #666; margin: 0; }
+/* deeper box on paper (natal takeaways) */
+.deeper-box { background: var(--mist-fill); border-radius: 5mm; padding: 5mm 6mm; margin-top: 6mm; break-inside: avoid; }
+.deeper-box .deeper-label { color: var(--mist-deep); }
+.deeper-box p { margin: 1mm 0 0; }
 
-/* chart wheel */
-.chart-wheel-wrap { margin: 20px 0 28px; page-break-inside: avoid; break-inside: avoid; }
-
-/* world map legend */
-.map-legend { margin-top: 20px; }
-.map-legend .badge-row { margin: 0; }
-
-/* strongest themes */
-.theme-highlight-row { flex-wrap: wrap; }
-.theme-highlight-card { flex: 1 1 30%; min-width: 150px; }
-.theme-highlight-headline { font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600; color: var(--ink); margin: 4px 0 8px; display: flex; align-items: center; gap: 6px; }
-
-/* natal chart */
-.big-three-row { display: flex; gap: 14px; margin: 24px 0 30px; }
-.big-three-card { flex: 1; background: var(--cream); border-top: 3px solid var(--gold); padding: 18px 18px 16px; page-break-inside: avoid; break-inside: avoid; }
-.big-three-label { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
-.big-three-sign { font-family: 'Playfair Display', serif; font-size: 15pt; color: var(--ink); margin-bottom: 2px; }
-.big-three-degree { font-size: 8.5pt; color: #888; margin-bottom: 10px; }
-.big-three-card p { font-size: 9.5pt; color: #444; margin: 0; }
-
-.natal-table { width: 100%; border-collapse: collapse; margin: 10px 0 26px; font-size: 9.5pt; }
-.natal-table th { font-family: 'Inter', sans-serif; font-weight: 700; background: var(--cream); border-bottom: 2px solid var(--gold); padding: 8px 10px; text-align: left; }
-.natal-table td { border-bottom: 1px solid #eee; padding: 7px 10px; }
-.natal-planet { display: flex; align-items: center; gap: 8px; font-weight: 500; }
-.natal-planet .dot { width: 8px; height: 8px; }
-
-.angles-row { display: flex; gap: 14px; margin-bottom: 26px; }
-.angle-card { flex: 1; background: var(--cream); border-left: 3px solid var(--ink); padding: 12px 16px; }
-.angle-card-label { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #888; margin-bottom: 4px; }
-.angle-card-value { font-family: 'Playfair Display', serif; font-size: 12pt; color: var(--ink); }
-
-/* summary */
-.summary-city { background: var(--cream); border-left: 3px solid var(--gold); padding: 18px 22px; margin-bottom: 16px; page-break-inside: avoid; break-inside: avoid; }
-.summary-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 4px; }
-.summary-head strong { font-size: 12pt; color: var(--ink); }
-.summary-nickname { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); margin-bottom: 8px; font-size: 10.5pt; }
-.summary-city p:last-child { margin-bottom: 0; font-size: 10pt; color: #444; }
-
-.closing-italic { font-style: italic; color: #777; text-align: center; margin: 20px 0; }
-
-.deeper-box { background: var(--cream); border-left: 3px solid var(--rose); padding: 18px 24px; margin-top: 26px; page-break-inside: avoid; break-inside: avoid; }
-.deeper-label { font-family: 'Inter', sans-serif; font-size: 9pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--rose); margin-bottom: 8px; }
-.deeper-box p { font-size: 10pt; margin: 0; color: #444; }
-
-/* if I were you — the reading's one deliberate pull-quote moment, marked
-   with an oversized quotation glyph rather than another tinted card. */
-.if-i-were-you { position: relative; padding: 26px 32px 22px 40px; margin: 0 auto 30px; max-width: 480px; text-align: left; page-break-inside: avoid; break-inside: avoid; }
-.if-i-were-you::before {
-  content: '\\201C';
-  position: absolute;
-  top: -6px;
-  left: -4px;
-  font-family: 'Playfair Display', serif;
-  font-size: 64pt;
-  color: var(--gold);
-  opacity: 0.35;
-  line-height: 1;
-}
-.if-i-were-you-label { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13pt; color: var(--gold-deep); margin-bottom: 10px; }
-.if-i-were-you p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 11.5pt; color: #444; line-height: 1.8; margin: 0; }
-
-/* closing */
-.closing-page { text-align: center; padding-top: 40mm; }
-.closing-message { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13pt; color: #444; max-width: 480px; margin: 0 auto 26px; line-height: 1.9; }
-.signature-text { font-style: italic; color: #888; margin-bottom: 2px; }
-.signature-name { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 10.5pt; color: var(--ink); }
-.about-rule { border: none; border-top: 1px solid var(--hairline); width: 200px; margin: 40px auto; }
-.about-box { max-width: 560px; margin: 0 auto; text-align: left; }
-.about-label { font-family: 'Inter', sans-serif; font-size: 8.5pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-deep); text-align: center; margin-bottom: 14px; }
-.about-box p { font-size: 9.8pt; color: #555; line-height: 1.8; }
-
-/* promo */
-.promo-card {
-  position: relative; z-index: 2;
-  background: rgba(20,16,22,0.55);
-  border: 1px solid rgba(253,250,244,0.15);
-  border-radius: 10px;
-  padding: 56px 60px;
-  text-align: center;
-  color: #fdfaf4;
-  max-width: 480px;
-}
-.promo-logo { width: 46px; filter: brightness(0) invert(1); opacity: 0.85; margin-bottom: 20px; }
-.promo-title { font-size: 20pt; font-weight: 500; margin-bottom: 26px; }
-.promo-code {
-  display: inline-block;
-  background: #e8cf8f;
-  color: #2a2216;
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  letter-spacing: 3px;
-  padding: 12px 34px;
-  border-radius: 30px;
-  margin-bottom: 16px;
-}
-.promo-sub { font-size: 9.5pt; color: rgba(253,250,244,0.75); margin-bottom: 18px; }
-.promo-url { font-weight: 600; color: #d8b978; margin-bottom: 14px; }
-.promo-share { font-style: italic; font-size: 9pt; color: rgba(253,250,244,0.6); margin-bottom: 0; }
-
-@media print {
-  .cover-page, .promo-page { min-height: 100vh; }
-}
+/* ---------- closing ---------- */
+.if-i-were-you { display: flex; gap: 7mm; align-items: flex-end; margin-top: 4mm; break-inside: avoid; }
+.iiwy-cat { padding-bottom: 3mm; flex: none; }
+.bubble { position: relative; background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 5mm 6mm; flex: 1; }
+.bubble::before { content: ""; position: absolute; left: -2.4mm; bottom: 9mm; width: 5mm; height: 5mm; background: var(--card); transform: rotate(45deg); }
+.bubble .k { color: var(--moon-ink); }
+.if-i-were-you-label { font-family: var(--serif); font-size: 17pt; color: var(--ink); margin: 1mm 0 2mm; }
+.bubble p:last-child { font-family: var(--serif); font-size: 11.5pt; line-height: 1.55; color: var(--ink); margin: 0; }
+.signoff { text-align: center; margin: 8mm 0 9mm; }
+.closing-message { font-family: var(--serif); font-style: italic; font-size: 12pt; color: var(--ink-soft); max-width: 135mm; margin: 0 auto 4mm; }
+.signature-text { font-size: 9pt; color: var(--ink-muted); margin: 0; }
+.signature-name { font-family: var(--serif); font-size: 13pt; color: var(--ink); margin: 0; }
+.about-box { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 5mm 6mm; display: grid; grid-template-columns: 24mm 1fr; gap: 5mm; align-items: start; break-inside: avoid; }
+.about-logo { width: 24mm; height: 24mm; background: var(--night); }
+.about-box p:last-child { margin: 0; }
 `;

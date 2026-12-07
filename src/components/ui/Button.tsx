@@ -3,38 +3,58 @@ import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100 disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        default:
-          'bg-amber text-warm-900 hover:bg-amber-dark',
-        secondary:
-          'bg-cream-100 text-warm-900 border border-warm-900/10 hover:bg-cream-200',
-        ghost:
-          'text-warm-700 hover:bg-cream-100 hover:text-warm-900',
-        outline:
-          'border border-warm-900/20 bg-transparent text-warm-900 hover:bg-cream-100',
-        link:
-          'text-amber underline-offset-4 hover:underline',
-        quiet:
-          'bg-transparent text-warm-500 hover:text-warm-900',
-      },
-      size: {
-        default: 'h-10 px-6 py-2',
-        sm: 'h-9 px-4 text-xs',
-        lg: 'h-12 px-8 text-base',
-        xl: 'h-14 px-10 text-lg',
-        icon: 'h-10 w-10',
-      },
+/**
+ * Dusk garden pill button. Styles live in dusk-garden.css (`.tlp-btn--*`) so
+ * links that only need the look (`<Link className="tlp-btn tlp-btn--moon">`)
+ * stay identical to this component.
+ *
+ * Variant names from earlier revamps are kept as aliases so old call sites
+ * keep rendering: default/dark/form -> primary, pink -> accent,
+ * glow/lime -> moon, secondary -> soft, outlinePink -> outline,
+ * ghost/quiet/link -> the quiet text styles below.
+ * Use `accent` at most once per view, for the paid action.
+ */
+const buttonVariants = cva('tlp-btn', {
+  variants: {
+    variant: {
+      primary: 'tlp-btn--primary',
+      accent: 'tlp-btn--accent',
+      moon: 'tlp-btn--moon',
+      soft: 'tlp-btn--soft',
+      outline: 'tlp-btn--outline',
+      ghostLight: 'tlp-btn--ghostLight',
+      // aliases
+      default: 'tlp-btn--primary',
+      dark: 'tlp-btn--primary',
+      form: 'tlp-btn--primary',
+      pink: 'tlp-btn--accent',
+      glow: 'tlp-btn--moon',
+      lime: 'tlp-btn--moon',
+      secondary: 'tlp-btn--soft',
+      outlinePink: 'tlp-btn--outline',
+      ghost: 'bg-transparent text-ink-soft hover:text-ink',
+      quiet: 'bg-transparent text-ink-muted hover:text-ink',
+      link: 'bg-transparent px-0 text-clay-deep underline-offset-4 hover:underline',
     },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
+    size: {
+      default: '',
+      sm: 'tlp-btn--sm',
+      lg: 'tlp-btn--lg',
+      xl: 'tlp-btn--lg',
+      app: 'tlp-btn--app',
+      icon: 'h-10 w-10 !p-0',
     },
-  }
-);
+    block: {
+      true: 'tlp-btn--block',
+      false: '',
+    },
+  },
+  defaultVariants: {
+    variant: 'primary',
+    size: 'default',
+    block: false,
+  },
+});
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -43,16 +63,10 @@ export interface ButtonProps
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, block, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : 'button';
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    );
-  }
+    return <Comp className={cn(buttonVariants({ variant, size, block }), className)} ref={ref} {...props} />;
+  },
 );
 Button.displayName = 'Button';
 

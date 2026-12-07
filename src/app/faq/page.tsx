@@ -1,8 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
+import { MysticDivider } from '@/components/site/MysticDivider';
+import { CatSprite } from '@/components/site/CatGuide';
 import {
   Accordion,
   AccordionContent,
@@ -12,7 +13,8 @@ import {
 
 const faqCategories = [
   {
-    label: 'The Free Tools',
+    label: 'The free tools',
+    tone: 'rising',
     questions: [
       {
         q: 'What can I do on this site for free?',
@@ -24,20 +26,21 @@ const faqCategories = [
       },
       {
         q: 'What\'s the difference between the free tools and the paid readings?',
-        a: 'The free tools give you automated results based on your birth data. Good starting point. Both paid readings go deeper: calculated with Swiss Ephemeris, with every claim checked against your exact chart before it reaches you.',
+        a: 'The free tools give you automated results based on your birth data. Good starting point. Both paid readings go deeper: calculated from precise planetary positions, with every claim checked against your exact chart before it reaches you.',
       },
     ],
   },
   {
-    label: 'The Paid Readings',
+    label: 'The paid readings',
+    tone: 'sun',
     questions: [
       {
         q: 'What readings do you offer?',
-        a: 'Two. A Natal Chart Reading ($15) for who you are, and a Relocation Report ($15) for where you\'ll thrive. There\'s also a $5 self-guided course if you want to learn to read your own relocation chart. No bundles, no add-ons.',
+        a: 'Two. A Natal Chart Reading ($15) for who you are, and a Relocation Report ($15) for where you\'ll thrive. You can get both together for $20, and there\'s a $5 self-guided course if you want to learn to read your own relocation chart. No add-ons.',
       },
       {
         q: 'Who writes the readings?',
-        a: 'Both are calculated with Swiss Ephemeris (the same tool real astrologers use), using a system I built and designed myself, with every line checked against your real chart before it reaches you.',
+        a: 'Both are calculated from precise planetary positions, using a system I built and designed myself, with every line checked against your real chart before it reaches you.',
       },
       {
         q: 'How long does delivery take?',
@@ -54,7 +57,8 @@ const faqCategories = [
     ],
   },
   {
-    label: 'How This Works',
+    label: 'How this works',
+    tone: 'moon',
     questions: [
       {
         q: 'Do you still do BaZi or Human Design readings?',
@@ -71,7 +75,8 @@ const faqCategories = [
     ],
   },
   {
-    label: 'Ordering & Practical Stuff',
+    label: 'Ordering and practical stuff',
+    tone: 'mist',
     questions: [
       {
         q: 'What information do I need to provide?',
@@ -91,77 +96,55 @@ const faqCategories = [
 
 export default function FAQPage() {
   return (
-    <div className="min-h-screen bg-[#F0EBF8]">
+    <div className="flex min-h-screen flex-col bg-paper">
       <Navigation currentPage="faq" />
 
-      {/* Hero */}
-      <section className="container-editorial pt-8 pb-12 md:pt-12 md:pb-16">
-        <div className="max-w-2xl mx-auto text-center">
-          <h1 className="font-serif text-4xl md:text-5xl text-[#2D2640] mb-4">
-            Frequently Asked Questions
+      <main className="flex-1">
+        <section className="tlp-rise mx-auto max-w-[720px] px-6 pt-20 pb-8 text-center max-[900px]:px-5 max-[900px]:pt-14">
+          <p className="tlp-eyebrow mb-3.5 text-clay-deep">Questions</p>
+          <h1 className="mb-4 text-[56px] leading-[1.05] font-light max-[900px]:text-[clamp(34px,9vw,56px)]">
+            Before you <i className="text-clay-deep">dive in</i>
           </h1>
-          <p className="text-[#655E78] leading-relaxed">
+          <p className="m-0 text-[17px] text-ink-soft">
             The stuff people usually ask before diving in. If your question isn&apos;t covered, just email me.
           </p>
+        </section>
+
+        <div className="mx-auto max-w-[720px] px-12 max-[900px]:px-5">
+          <MysticDivider />
         </div>
-      </section>
 
-      {/* Divider */}
-      <div className="container-editorial">
-        <div className="h-px bg-[#2D2640]/10" />
-      </div>
-
-      {/* FAQ Sections */}
-      <section className="container-editorial py-16 md:py-24">
-        <div className="max-w-2xl mx-auto space-y-12">
+        <section className="tlp-rise mx-auto grid max-w-[680px] gap-11 px-6 pt-12 pb-[72px] max-[900px]:px-5">
           {faqCategories.map((category) => (
-            <div key={category.label}>
-              <span className="text-xs tracking-[0.15em] uppercase text-[#655E78] mb-6 block">
-                {category.label}
-              </span>
-              <Accordion type="single" collapsible className="w-full">
+            <div key={category.label} className={`tone-${category.tone}`}>
+              <p className="tlp-eyebrow mb-3 text-[color:var(--t-ink)]">{category.label}</p>
+              <Accordion type="single" collapsible>
                 {category.questions.map((item, i) => (
-                  <AccordionItem
-                    key={i}
-                    value={`${category.label}-${i}`}
-                    className="border-b border-[#2D2640]/10"
-                  >
-                    <AccordionTrigger className="font-serif text-lg text-[#2D2640] hover:text-[#2D2640] text-left">
-                      {item.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-[#655E78] leading-relaxed">
-                      {item.a}
-                    </AccordionContent>
+                  <AccordionItem key={item.q} value={`${category.label}-${i}`}>
+                    <AccordionTrigger>{item.q}</AccordionTrigger>
+                    <AccordionContent>{item.a}</AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
             </div>
           ))}
-        </div>
-      </section>
+        </section>
 
-      {/* Divider */}
-      <div className="container-editorial">
-        <div className="h-px bg-[#2D2640]/10" />
-      </div>
-
-      {/* CTA */}
-      <section className="container-editorial py-16 md:py-24">
-        <div className="bg-[#F5F3F0] rounded-2xl p-8 md:p-12 text-center max-w-2xl mx-auto">
-          <h2 className="font-serif text-2xl text-[#2D2640] mb-3">
-            Still curious?
-          </h2>
-          <p className="text-[#655E78] mb-6">
-            Ask me anything. I don&apos;t bite and I reply within 24 hours.
-          </p>
-          <a
-            href="mailto:thelunarplayground@gmail.com"
-            className="inline-block px-8 py-3.5 bg-[#2D2640] text-[#F0EBF8] font-medium rounded-lg hover:bg-[#1E1835] transition-colors"
-          >
-            Get in touch
-          </a>
-        </div>
-      </section>
+        <section className="tlp-rise mx-auto max-w-[680px] px-6 pb-24 max-[900px]:px-5">
+          <div className="grid grid-cols-[auto_1fr] items-center gap-7 rounded-feature bg-night px-10 py-11 text-night-text-soft max-[560px]:grid-cols-1 max-[560px]:px-6 max-[560px]:py-8">
+            <CatSprite px={4} />
+            <div>
+              <h2 className="mb-2 text-[30px] font-[350] text-night-text">
+                Still <i className="text-moon">curious?</i>
+              </h2>
+              <p className="mb-5">Ask me anything. I don&apos;t bite and I reply within 24 hours.</p>
+              <a href="mailto:thelunarplayground@gmail.com" className="tlp-btn tlp-btn--moon">
+                Get in touch
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

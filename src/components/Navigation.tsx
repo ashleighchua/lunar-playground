@@ -8,125 +8,93 @@ interface NavigationProps {
   currentPage?: 'home' | 'your-chart' | 'today' | 'transit' | 'compatibility' | 'astrocartography' | 'blog' | 'about' | 'shop' | 'reviews' | 'faq' | 'explore' | 'bazi' | 'numerology' | 'human-design' | 'chinese-zodiac';
 }
 
+const links = [
+  { href: '/', label: 'Explore', key: 'explore' },
+  { href: '/shop', label: 'Readings', key: 'shop' },
+  { href: '/blog', label: 'Journal', key: 'blog' },
+  { href: '/about', label: 'About', key: 'about' },
+  { href: '/reviews', label: 'Reviews', key: 'reviews' },
+  { href: '/faq', label: 'FAQ', key: 'faq' },
+] as const;
+
+/** Logo in a night disc + Fraunces wordmark. Shared with the Footer so both read as one brand mark. */
+export function BrandMark({ size = 38 }: { size?: number }) {
+  return (
+    <>
+      <span className="lg" style={{ width: size, height: size }}>
+        <Image src="/Images/logo.png" alt="" width={160} height={120} priority />
+      </span>
+      The Lunar Playground
+    </>
+  );
+}
+
+/**
+ * Translucent paper bar: quiet links with a clay underline on the active one,
+ * and one ink "Get a reading" pill. Below 900px the links fold into a menu
+ * (the prototype simply hides them; a real site still needs them reachable).
+ */
 export function Navigation({ currentPage }: NavigationProps) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  // Key links visible on desktop
-  const desktopLinks = [
-    { href: '/', label: 'Explore', key: 'explore' },
-    { href: '/shop', label: 'Readings', key: 'shop' },
-    { href: '/blog', label: 'Blog', key: 'blog' },
-    { href: '/about', label: 'About', key: 'about' },
-  ];
-
-  // All links in hamburger menu
-  const allLinks = [
-    { href: '/', label: 'Explore', key: 'explore' },
-    { href: '/shop', label: 'Readings', key: 'shop' },
-    { href: '/blog', label: 'Blog', key: 'blog' },
-    { href: '/reviews', label: 'Reviews', key: 'reviews' },
-    { href: '/faq', label: 'FAQ', key: 'faq' },
-    { href: '/about', label: 'About', key: 'about' },
-  ];
+  const [open, setOpen] = useState(false);
+  const active = currentPage === 'home' ? 'explore' : currentPage;
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#1A1628]/85 backdrop-blur-md border-b border-[#A6B4FF]/20">
-      <div className="container-editorial py-3.5">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="text-lg text-[#A6B4FF]" aria-hidden="true">&#9789;</span>
-            <Image
-              src="/Images/logo.png"
-              alt="The Lunar Playground"
-              width={52}
-              height={39}
-              className="rounded-full object-cover w-[44px] h-[44px]"
-              priority
-            />
-            <span className="font-serif text-lg text-[#F0EBF8]">The Lunar Playground</span>
-          </Link>
+    <nav className="tlp-nav is-sticky flex-col items-stretch gap-0 max-[900px]:px-3.5 max-[900px]:py-3" aria-label="Main">
+      <div className="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-5 max-[900px]:gap-2">
+        <Link href="/" className="tlp-brand max-[900px]:gap-2 max-[900px]:text-[15px] max-[900px]:[&_.lg]:!h-8 max-[900px]:[&_.lg]:!w-8" aria-label="The Lunar Playground, home">
+          <BrandMark />
+        </Link>
 
-          {/* Desktop: Key links + CTA + hamburger */}
-          <div className="hidden md:flex items-center gap-7">
-            {desktopLinks.map((link) => (
+        <ul className="max-[900px]:!hidden">
+          {links.map((l) => (
+            <li key={l.key}>
               <Link
-                key={link.key}
-                href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-white ${
-                  currentPage === link.key ? 'text-white' : 'text-[#B5B0C8]'
-                }`}
+                href={l.href}
+                className={'l' + (active === l.key ? ' is-active' : '')}
+                aria-current={active === l.key ? 'page' : undefined}
               >
-                {link.label}
+                {l.label}
               </Link>
-            ))}
-            <Link
-              href="/shop"
-              className="inline-flex items-center bg-[#FF8FA3] text-[#1A1628] rounded-full px-5 py-2 text-sm font-semibold whitespace-nowrap hover:bg-[#FFB8C6] transition-colors"
-            >
-              Get a reading
-            </Link>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 text-[#F0EBF8] hover:text-white transition-colors"
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? (
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                  <path d="M18 6L6 18M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                  <path d="M4 8h16M4 16h16" />
-                </svg>
-              )}
-            </button>
-          </div>
+            </li>
+          ))}
+        </ul>
 
-          {/* Mobile: Hamburger only (CTA lives in the slide-down menu to avoid crowding) */}
+        <div className="flex items-center gap-1">
+          <Link href="/shop" className="tlp-btn tlp-btn--primary tlp-btn--sm">
+            Get a reading
+          </Link>
           <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-[#F0EBF8]"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="min-[901px]:hidden inline-flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-paper-soft"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {isMenuOpen ? (
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                <path d="M4 8h16M4 16h16" />
-              </svg>
-            )}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 8h16M4 16h16" />}
+            </svg>
           </button>
         </div>
-
-        {/* Slide-down menu (both mobile and desktop hamburger) */}
-        {isMenuOpen && (
-          <div className="mt-4 pb-2 border-t border-[#F0EBF8]/10 pt-4">
-            <div className="flex flex-col gap-4">
-              {allLinks.map((link) => (
-                <Link
-                  key={link.key}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`text-lg transition-colors hover:text-white ${
-                    currentPage === link.key ? 'text-white' : 'text-[#B5B0C8]'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                href="/shop"
-                onClick={() => setIsMenuOpen(false)}
-                className="md:hidden inline-flex w-fit items-center bg-[#FF8FA3] text-[#1A1628] rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-[#FFB8C6] transition-colors mt-1"
-              >
-                Get a reading
-              </Link>
-            </div>
-          </div>
-        )}
       </div>
+
+      {open && (
+        <div id="mobile-menu" className="min-[901px]:hidden mx-auto w-full max-w-[1120px] border-t border-line pt-3 pb-1 mt-3">
+          <div className="flex flex-col">
+            {links.map((l) => (
+              <Link
+                key={l.key}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={active === l.key ? 'page' : undefined}
+                className={`py-2.5 font-serif text-lg ${active === l.key ? 'text-ink italic' : 'text-ink-soft'}`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

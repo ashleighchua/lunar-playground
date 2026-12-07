@@ -10,6 +10,9 @@
  * Google Fonts import already baked into the report's CSS).
  *
  * Usage: npx tsx scripts/relocation-report/preview-new-pipeline.ts
+ *        npx tsx scripts/relocation-report/preview-new-pipeline.ts --natal
+ *   (--natal renders the standalone Natal Chart Reading from the same chart,
+ *   with placeholder domain prose, to preview-natal-output.pdf)
  */
 import { writeFileSync } from 'fs';
 import path from 'path';
@@ -18,7 +21,8 @@ import { calculatePlanetLines, type AstroLine } from '../../src/lib/astrocartogr
 import { distanceToLine, MILES_PER_DEGREE, scoreCitiesForTheme, type CityData } from '../../src/lib/astrocartography/cityScorer';
 import { LIFE_THEMES } from '../../src/lib/astrocartography/themes';
 import { tierForMiles, isFullPlacementTier } from '../../src/lib/reportGeneration/tiers';
-import { renderReportPdf } from '../../src/lib/reportGeneration/render/pdf';
+import { renderReportPdf, renderNatalReportPdf } from '../../src/lib/reportGeneration/render/pdf';
+import type { DomainInsightCard } from '../../src/lib/reportGeneration/render/natalTemplate';
 import citiesData from '../../src/data/cities.json';
 import type {
   ReportContent, CitySection, SummaryCity, ThemeHighlight, PlacementBlock, Planet,
@@ -155,6 +159,51 @@ async function main() {
     closingReflection:
       `If I were you, I'd pay closest attention to ${destinations[0]?.name ?? 'the first city'} — it's the one where the most is asking to be lived out loud. Sample "If I were you" closing reflection, standing in for narrate.ts's LLM output.`,
   };
+
+  if (process.argv.includes('--natal')) {
+    const natalChart = {
+      ...content.natalChart!,
+      // natal-only describes just the outer planets here; the personal ones get domain sections.
+      planets: content.natalChart!.planets.map((p) => (['Uranus', 'Neptune', 'Pluto'].includes(p.planet) ? p : { ...p, description: undefined })),
+    };
+    const card = (planet: DomainInsightCard['planet'], label: string): DomainInsightCard => {
+      const row = natalChart.planets.find((p) => p.planet === planet)!;
+      return {
+        planet, sign: row.sign, house: row.house,
+        pattern: `Sample ${label} pattern paragraph, standing in for generateLifeAreaInsight's output.`,
+        watchFor: `Sample ${label} watch-for line.`,
+        practice: `Sample ${label} practice line.`,
+        reflect: `Sample ${label} reflect question?`,
+      };
+    };
+    const natalPdf = await renderNatalReportPdf({
+      client: content.client,
+      monthYear: content.monthYear,
+      birth: content.birth,
+      natalChart,
+      coreDrives: [card('Sun', 'Sun'), card('Moon', 'Moon'), card('Mars', 'Mars'), card('Venus', 'Venus')],
+      decisionMaking: card('Mercury', 'decision-making'),
+      emotionalPattern: card('Moon', 'emotional'),
+      restRecharge: card('Neptune', 'rest'),
+      relationshipBlueprint: card('Venus', 'relationship'),
+      workImpact: card('Saturn', 'work'),
+      shadowGrowth: card('Pluto', 'shadow'),
+      practicalTakeaways: {
+        keyInsight: 'Sample key insight.',
+        leanInto: ['Sample lean-into one.', 'Sample lean-into two.'],
+        watchFor: ['Sample watch-for one.', 'Sample watch-for two.'],
+        reframe: 'Sample reframe.',
+        tryThis: 'Sample try-this.',
+        notice: 'Sample notice.',
+        reflect: 'Sample closing reflect question?',
+      },
+      closingMessage: 'May this reading offer clarity as you continue getting to know yourself, Sample Client.',
+    });
+    const natalPath = path.join(__dirname, 'preview-natal-output.pdf');
+    writeFileSync(natalPath, natalPdf);
+    console.log('Wrote', natalPath);
+    return;
+  }
 
   const pdf = await renderReportPdf(content);
   const outPath = path.join(__dirname, 'preview-new-pipeline-output.pdf');

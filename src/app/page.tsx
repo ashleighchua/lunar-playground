@@ -1,171 +1,117 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { HomeHero } from '@/components/HomeHero';
-import { ImagineCards } from '@/components/ImagineCards';
-import { CheckoutButton } from '@/components/CheckoutButton';
+import { SoundFamiliar } from '@/components/SoundFamiliar';
 import { ReviewsMarquee } from '@/components/ReviewsMarquee';
+import { HomeEmailCapture } from '@/components/ui/HomeEmailCapture';
+import { ProductCard } from '@/components/site/ProductCard';
 import { products } from '@/data/products';
 
+// "by hand" from the prototype copy is dropped: the $15 readings are generated and
+// fact-checked automatically, so the claim would not be true for most orders.
+const STEPS = [
+  { n: '1', t: 'Share your birth details', d: 'Date, time and place. If you have a few cities in mind, add those too.', tone: 'sun' },
+  { n: '2', t: 'I map your chart', d: 'Calculated from precise planetary positions and checked against your real chart.', tone: 'moon' },
+  { n: '3', t: 'Your reading arrives', d: 'A beautifully laid-out PDF, straight to your inbox, to keep and come back to.', tone: 'rising' },
+];
+
+const sectionTitle = 'm-0 text-center text-[44px] leading-[1.1] font-[350] tracking-[-0.01em] max-[900px]:text-[clamp(28px,7vw,44px)]';
+
 export default function HomePage() {
-  const natalChart = products.find((p) => p.id === 'natal-chart')!;
-  const relocationReport = products.find((p) => p.id === 'astrocartography')!;
-  const combined = products.find((p) => p.id === 'relocation-birth-chart')!;
+  const readings = ['natal-chart', 'astrocartography', 'relocation-birth-chart']
+    .map((id) => products.find((p) => p.id === id))
+    .filter((p) => p !== undefined);
   const miniCourse = products.find((p) => p.id === 'mini-course');
 
   return (
-    <div className="min-h-screen bg-[#F0EBF8] flex flex-col">
+    <div className="flex min-h-screen flex-col bg-paper">
       <Navigation currentPage="explore" />
 
       <main className="flex-1">
         <HomeHero />
 
-        {/* Divider (pink) */}
-        <div className="container-editorial">
-          <div className="divider-mystic">
-            <span className="divider-star">&#10022; &#10022; &#10022;</span>
+        {/* Readings */}
+        <section id="readings" className="tlp-rise mx-auto max-w-[1120px] px-12 pt-14 pb-[72px] max-[900px]:px-5">
+          <p className="tlp-eyebrow mb-2.5 text-center text-clay-deep">Two readings, or both together</p>
+          <h2 className={sectionTitle}>
+            Choose where to <i className="text-clay-deep">begin</i>
+          </h2>
+          <p className="mx-auto mt-3.5 mb-11 max-w-[520px] text-center text-[17px] text-ink-soft">
+            One to understand yourself. One to know where to go. Or get both in one.
+          </p>
+          <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
+            {readings.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
           </div>
-        </div>
-
-        {/* The Offer */}
-        <section id="readings" className="container-editorial py-12 md:py-16">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="font-serif text-3xl md:text-4xl text-[#2D2640] text-center mb-2">Two readings, or both together.</h2>
-            <p className="text-[#655E78] text-center mb-10">One to understand yourself. One to know where to go. Or get both in one.</p>
-            <div className="grid md:grid-cols-3 gap-6 text-left">
-              {/* Natal Chart - neutral border, subtle coral shadow */}
-              <div
-                className="bg-[#FAFAFF] border border-[#D6CFE3] rounded-3xl p-6 md:p-8 flex flex-col gap-3"
-                style={{ boxShadow: '0 0 20px rgba(255, 143, 163, 0.12), 0 4px 16px -4px rgba(45, 38, 64, 0.06)' }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex w-11 h-11 rounded-full bg-[#FFF0F3] border border-[#FFB8C6] items-center justify-center text-xl text-[#C4365A]">
-                    {natalChart.icon}
-                  </span>
-                  <span className="font-serif text-2xl text-[#2D2640]">{natalChart.price}</span>
-                </div>
-                <h3 className="font-serif text-xl text-[#2D2640]">{natalChart.title}</h3>
-                <p className="font-semibold text-[#C4365A] text-sm">{natalChart.subtitle}</p>
-                <p className="text-[#5A5472] text-sm leading-relaxed">{natalChart.description}</p>
-                <div className="mt-auto pt-2">
-                  <CheckoutButton
-                    productId={natalChart.id}
-                    label={natalChart.ctaText}
-                    className="block w-full text-center px-6 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-full font-semibold transition-colors hover:bg-[#FF5C7A] hover:text-white disabled:opacity-60"
-                  />
-                </div>
-              </div>
-
-              {/* Relocation Report - indigo border + glow, badge */}
-              <div
-                className="relative bg-[#FAFAFF] border border-[#A6B4FF] rounded-3xl p-6 md:p-8 flex flex-col gap-3"
-                style={{ boxShadow: '0 0 28px rgba(166, 180, 255, 0.28), 0 4px 16px -4px rgba(45, 38, 64, 0.06)' }}
-              >
-                {relocationReport.badge && (
-                  <span
-                    className="absolute -top-3 right-5.5 bg-[#A6B4FF] text-[#2D2640] rounded-full px-3.5 py-1.25 text-[11px] font-bold uppercase"
-                    style={{ letterSpacing: '0.08em' }}
-                  >
-                    {relocationReport.badge}
-                  </span>
-                )}
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex w-11 h-11 rounded-full bg-[#E8EDF8] border border-[#A6B4FF] items-center justify-center text-xl">
-                    {relocationReport.icon}
-                  </span>
-                  <span className="font-serif text-2xl text-[#2D2640]">{relocationReport.price}</span>
-                </div>
-                <h3 className="font-serif text-xl text-[#2D2640]">{relocationReport.title}</h3>
-                <p className="font-semibold text-[#5A60B0] text-sm">{relocationReport.subtitle}</p>
-                <p className="text-[#5A5472] text-sm leading-relaxed">{relocationReport.description}</p>
-                <div className="mt-auto pt-2">
-                  <CheckoutButton
-                    productId={relocationReport.id}
-                    label={relocationReport.ctaText}
-                    className="block w-full text-center px-6 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-full font-semibold transition-colors hover:bg-[#7B8AE0] hover:text-white disabled:opacity-60"
-                  />
-                </div>
-              </div>
-
-              {/* Relocation + Birth Chart - gold border + glow, badge */}
-              <div
-                className="relative bg-[#FAFAFF] border border-[#E3C567] rounded-3xl p-6 md:p-8 flex flex-col gap-3"
-                style={{ boxShadow: '0 0 28px rgba(227, 197, 103, 0.28), 0 4px 16px -4px rgba(45, 38, 64, 0.06)' }}
-              >
-                {combined.badge && (
-                  <span
-                    className="absolute -top-3 right-5.5 bg-[#E3C567] text-[#2D2640] rounded-full px-3.5 py-1.25 text-[11px] font-bold uppercase"
-                    style={{ letterSpacing: '0.08em' }}
-                  >
-                    {combined.badge}
-                  </span>
-                )}
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex w-11 h-11 rounded-full bg-[#FBF3DD] border border-[#E3C567] items-center justify-center text-xl">
-                    {combined.icon}
-                  </span>
-                  <span className="font-serif text-2xl text-[#2D2640]">{combined.price}</span>
-                </div>
-                <h3 className="font-serif text-xl text-[#2D2640]">{combined.title}</h3>
-                <p className="font-semibold text-[#A5822F] text-sm">{combined.subtitle}</p>
-                <p className="text-[#5A5472] text-sm leading-relaxed">{combined.description}</p>
-                <div className="mt-auto pt-2">
-                  <CheckoutButton
-                    productId={combined.id}
-                    label={combined.ctaText}
-                    className="block w-full text-center px-6 py-3.5 bg-[#2D2640] text-[#F0EBF8] rounded-full font-semibold transition-colors hover:bg-[#E3C567] hover:text-[#2D2640] disabled:opacity-60"
-                  />
-                </div>
-              </div>
-            </div>
-            {miniCourse && (
-              <p className="text-center text-sm text-[#5A5472] mt-8">
-                Not ready to buy?{' '}
-                <Link href={`/shop#${miniCourse.id}`} className="font-semibold underline underline-offset-2 hover:text-[#2D2640] transition-colors">
-                  Learn to read it yourself for {miniCourse.price}.
-                </Link>
-              </p>
-            )}
-          </div>
-        </section>
-
-        {/* Trust / origin story */}
-        <section
-          id="story"
-          className="relative text-[#F0EBF8] px-4 md:px-12 py-14 md:py-24 text-center mt-6 md:mt-12"
-          style={{ background: 'linear-gradient(180deg, #2D2640 0%, #1A1628 100%)' }}
-        >
-          <span className="absolute top-[22%] left-[12%] text-[#FFB8C6] text-xs" style={{ animation: 'twinkle 3s ease-in-out infinite' }} aria-hidden="true">&#10022;</span>
-          <span className="absolute top-[60%] right-[10%] text-[#A6B4FF] text-base" style={{ animation: 'twinkle 4s ease-in-out infinite 1s' }} aria-hidden="true">&#10022;</span>
-          <span className="absolute bottom-[18%] left-[28%] text-[#7EDAB9] text-xs" style={{ animation: 'twinkle 3.5s ease-in-out infinite 1.8s' }} aria-hidden="true">&#10022;</span>
-          <span className="absolute top-[15%] right-[26%] text-[#FFD4B8] text-xs" style={{ animation: 'twinkle 4.2s ease-in-out infinite .5s' }} aria-hidden="true">&#10022;</span>
-          <div className="max-w-160 mx-auto relative">
-            <span className="text-2xl inline-block" style={{ animation: 'floaty 6s ease-in-out infinite' }} aria-hidden="true">&#9789;</span>
-            <p className="mt-4 font-serif italic text-lg md:text-xl leading-relaxed">
-              &ldquo;I moved across the world because my chart nudged me toward it. Sounded unhinged. It worked. Now I help people figure out if that pull they feel is real, before they act on it.&rdquo;
+          {miniCourse && (
+            <p className="mt-8 text-center text-[15px] text-ink-soft">
+              Not ready to buy?{' '}
+              <Link href={`/shop#${miniCourse.id}`} className="text-clay-deep underline underline-offset-[3px]">
+                Learn to read it yourself for {miniCourse.price}.
+              </Link>
             </p>
-            <p className="mt-5 font-semibold">Ashleigh</p>
-            <Link
-              href="/about"
-              className="inline-block mt-1.5 text-sm text-[#B5B0C8] underline underline-offset-2 hover:text-[#FFB8C6] transition-colors"
-            >
-              Read my story
-            </Link>
+          )}
+        </section>
+
+        <SoundFamiliar />
+
+        {/* How a reading works */}
+        <section className="tlp-rise bg-paper-soft px-12 py-[72px] max-[900px]:px-5">
+          <div className="mx-auto max-w-[1040px]">
+            <h2 className={sectionTitle}>
+              How a reading <i className="text-moon-ink">works</i>
+            </h2>
+            <ol className="mt-11 grid grid-cols-3 gap-7 p-0 max-[900px]:grid-cols-1">
+              {STEPS.map((s) => (
+                <li key={s.n} className={`tone-${s.tone} list-none text-center`}>
+                  <div
+                    className="tlp-leaf mx-auto mb-[18px] h-24 w-[84px] font-serif text-[34px]"
+                    style={{ background: 'var(--t-fill)', color: 'var(--t-ink)', fontFamily: 'var(--font-display)' }}
+                    aria-hidden="true"
+                  >
+                    {s.n}
+                  </div>
+                  <h3 className="mb-2 text-[22px]">{s.t}</h3>
+                  <p className="m-0 text-[15px] text-ink-soft">{s.d}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        {/* Divider (indigo) */}
-        <div className="flex items-center justify-center gap-2 py-2 max-w-160 mx-auto">
-          <span className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(166, 180, 255, 0.5), transparent)' }} />
-          <span className="text-[#A6B4FF] text-[9px] tracking-[8px] opacity-70">&#10022; &#10022; &#10022;</span>
-          <span className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(166, 180, 255, 0.5), transparent)' }} />
-        </div>
+        {/* Why I do this */}
+        <section className="tlp-rise mx-auto max-w-[1120px] px-12 py-20 max-[900px]:px-5">
+          <div className="relative grid grid-cols-[240px_1fr] items-center gap-12 overflow-hidden rounded-feature bg-night px-14 py-[52px] text-night-text-soft max-[900px]:grid-cols-1 max-[900px]:gap-8 max-[900px]:px-6 max-[900px]:py-8">
+            <div className="tlp-storyphoto">
+              <Image
+                src="/Images/ashleigh-portrait.jpg"
+                alt="Ashleigh, eyes closed, smiling over a birthday cake"
+                width={480}
+                height={580}
+                sizes="240px"
+              />
+            </div>
+            <div>
+              <p className="tlp-eyebrow mb-3.5 text-moon">Why I do this</p>
+              <p className="m-0 font-serif text-[30px] leading-[1.3] font-light text-night-text max-[900px]:text-[24px]">
+                “I moved across the world because my chart nudged me toward it. Sounded unhinged. <i className="text-moon">It worked.</i>”
+              </p>
+              <p className="mt-[18px] mb-6 text-base">Now I help people figure out if that pull they feel is real, before they act on it.</p>
+              <Link href="/about" className="tlp-btn tlp-btn--ghostLight">
+                Read my story
+              </Link>
+            </div>
+          </div>
+        </section>
 
-        {/* "Sound familiar?" - Flip Cards */}
-        <ImagineCards />
-
-        {/* Social Proof */}
         <ReviewsMarquee />
+
+        <section className="tlp-rise mx-auto max-w-[760px] px-12 pb-24 max-[900px]:px-5">
+          <HomeEmailCapture />
+        </section>
       </main>
 
       <Footer />

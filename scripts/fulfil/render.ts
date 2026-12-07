@@ -4,8 +4,8 @@
  * Free and repeatable: no LLM calls.
  *
  * Generalised from the per-order render.ts scripts (bordj/kprato). Same
- * two-pass ToC + cover/promo merge as src/lib/reportGeneration/render/pdf.ts,
- * whose helpers aren't exported. The ToC entries for injected pages are read
+ * two-pass ToC and single CSS-paged print as src/lib/reportGeneration/render/pdf.ts
+ * (whose helpers aren't exported); fonts and logo come from render/assets.ts. The ToC entries for injected pages are read
  * from their <h2 class="section-title"> headings, so content.ts never needs
  * a separate ToC list.
  */
@@ -15,6 +15,7 @@ import path from 'path';
 import os from 'os';
 import puppeteer, { type Browser } from 'puppeteer';
 import { PDFDocument } from 'pdf-lib';
+import { inlineReportAssets } from '../../src/lib/reportGeneration/render/assets';
 import { renderReportHtml, buildTocEntries, type TocEntry, type ReportContent } from '../../src/lib/reportGeneration/render/template';
 import { polishDeep } from '../../src/lib/narrative/houseStyle';
 import { premiumCss, extraCss, handNote } from './kit';
@@ -24,12 +25,12 @@ import { presetFor, REPO_ROOT, type FulfilOrder } from './order';
 export interface ContentModule {
   /** After the Introduction page. */
   letterHtml: string;
-  /** Before "How Your Chart Travels" (natal love blueprint / career compass). */
+  /** Before "How your chart travels" (natal love blueprint / career compass). */
   blueprintHtml?: string;
   /** Before the first city (line atlas, love lines). */
   atlasHtml?: string;
   loveHtml?: string;
-  /** Appended to the "Your Cities on the Map" page, e.g. a zoomed inset. Gets the planetary lines. */
+  /** Appended to the "Your cities on the map" page, e.g. a zoomed inset. Gets the planetary lines. */
   mapInsetHtml?: (lines: ReportContent['planetaryLines']) => string;
   /** City name (exactly as in order.json) -> inner HTML of the "My take" note. */
   cityNotes: Record<string, string>;
@@ -87,7 +88,10 @@ export async function render(order: FulfilOrder, dir: string): Promise<{ pdf: st
   const content = await buildEditedContent(order, dir);
   const mod = (await import(contentPaths(dir).content)) as ContentModule;
   const preset = presetFor(order);
-  const cover = (order.coverTitle ?? preset.coverTitle).join('<br>');
+  // order.json keeps the old uppercase word list (["LOVE", "MAP"]); the Dusk garden
+  // cover sets it in title case on one line with the last word in italic gold.
+  const words = (order.coverTitle ?? preset.coverTitle).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+  const cover = words.length > 1 ? `${words.slice(0, -1).join(' ')} <i>${words[words.length - 1]}</i>` : words.join('');
 
   const buildHtml = (toc: TocEntry[]): string => {
     let html = renderReportHtml({ ...content, toc });
@@ -96,7 +100,7 @@ export async function render(order: FulfilOrder, dir: string): Promise<{ pdf: st
     html = insertAfterMainContaining(html, '<h2 class="section-title">Introduction</h2>', mod.letterHtml);
     if (mod.blueprintHtml) html = insertBefore(html, '<main class="page page-break bridge-section">', mod.blueprintHtml);
     if (mod.mapInsetHtml) {
-      const at = html.indexOf('Your Cities on the Map</h2>');
+      const at = html.indexOf('Your cities on the map</h2>');
       if (at === -1) throw new Error('map heading not found');
       const end = html.indexOf('</main>', at);
       html = html.slice(0, end) + mod.mapInsetHtml(content.planetaryLines) + html.slice(end);
@@ -110,7 +114,7 @@ export async function render(order: FulfilOrder, dir: string): Promise<{ pdf: st
       const end = html.indexOf('</section>', at);
       html = html.slice(0, end) + handNote(note) + html.slice(end);
     }
-    if (mod.rankingHtml) html = insertBefore(html, /<main class="page page-break">\s*<h2 class="section-title">Summary<\/h2>/, mod.rankingHtml);
+    if (mod.rankingHtml) html = insertBefore(html, /<main class="page page-break">\s*(?:<p class="eyebrow"[^>]*>[^<]*<\/p>\s*)?<h2 class="section-title">Summary<\/h2>/, mod.rankingHtml);
     if (mod.deeperReplacement) {
       const before = html;
       html = html.replace(/<div class="deeper-box">[\s\S]*?<\/p>\s*<\/div>/, mod.deeperReplacement);
@@ -124,7 +128,7 @@ export async function render(order: FulfilOrder, dir: string): Promise<{ pdf: st
     const out: TocEntry[] = [];
     const sub = (html?: string) => (html ? titlesIn(html).map((title) => ({ title, page: null, indent: true })) : []);
     for (const e of buildTocEntries(content)) {
-      if (e.title === 'How Your Chart Travels') out.push(...sub(mod.blueprintHtml));
+      if (e.title === 'How your chart travels') out.push(...sub(mod.blueprintHtml));
       if (e.title === 'Summary' && mod.rankingHtml) {
         const [first, ...rest] = titlesIn(mod.rankingHtml);
         if (first) out.push({ title: first, page: null });
@@ -132,46 +136,28 @@ export async function render(order: FulfilOrder, dir: string): Promise<{ pdf: st
       }
       out.push(e);
       if (e.title === 'Introduction') out.push(...sub(mod.letterHtml));
-      if (e.title === 'Your Cities on the Map') out.push(...sub((mod.atlasHtml ?? '') + (mod.loveHtml ?? '')));
+      if (e.title === 'Your cities on the map') out.push(...sub((mod.atlasHtml ?? '') + (mod.loveHtml ?? '')));
     }
     return out;
   };
 
-  const logo = `data:image/png;base64,${readFileSync(path.join(REPO_ROOT, 'public/Images/logo.png')).toString('base64')}`;
-  const glyph = `data:font/woff2;base64,${readFileSync(path.join(REPO_ROOT, 'public/fonts/noto-sans-symbols.woff2')).toString('base64')}`;
-
   const toPdf = async (html: string, browser: Browser): Promise<Uint8Array> => {
     const page = await browser.newPage();
-    // Same wait as pdf.ts, then document.fonts.ready below. Google Fonts (Caveat) can be slow, hence the long timeout.
-    await page.setContent(html.replaceAll('LOGO_SRC', logo).replaceAll('GLYPH_FONT_SRC', glyph), { waitUntil: 'load', timeout: 180000 });
+    // Google Fonts (Caveat, the hand-note face) can be slow, hence the long timeout.
+    await page.setContent(inlineReportAssets(html, REPO_ROOT), { waitUntil: 'load', timeout: 180000 });
     await page.evaluate('document.fonts.ready');
-    const zero = { top: '0mm', right: '0mm', bottom: '0mm', left: '0mm' };
-    const coverPdf = await page.pdf({ format: 'A4', printBackground: true, margin: zero, displayHeaderFooter: false });
-    const contentPdf = await page.pdf({
-      format: 'A4', printBackground: true,
-      margin: { top: '14mm', right: '16mm', bottom: '16mm', left: '16mm' },
-      displayHeaderFooter: true, headerTemplate: '<span></span>',
-      footerTemplate: `<div style="width:100%;text-align:center;font-family:Helvetica,sans-serif;font-size:8pt;color:#bbb;letter-spacing:1px;"><span class="pageNumber"></span></div>`,
-    });
+    // Page size, margins, header, page numbers and the full-bleed covers all come from the template's @page CSS.
+    const pdf = await page.pdf({ printBackground: true, preferCSSPageSize: true });
     await page.close();
-    const coverDoc = await PDFDocument.load(coverPdf);
-    const body = await PDFDocument.load(contentPdf);
-    const out = await PDFDocument.create();
-    const [c] = await out.copyPages(coverDoc, [0]);
-    out.addPage(c);
-    for (let i = 1; i < body.getPageCount() - 1; i++) {
-      const [pg] = await out.copyPages(body, [i]);
-      out.addPage(pg);
-    }
-    const [promo] = await out.copyPages(coverDoc, [coverDoc.getPageCount() - 1]);
-    out.addPage(promo);
-    return out.save();
+    return pdf;
   };
 
   const fillToc = (pdf: Uint8Array, toc: TocEntry[]): TocEntry[] => {
     const pages = pdfText(pdf).split('\f').map((t) => t.replace(/\s+/g, ' '));
     // The ToC can run to two pages: start at the Introduction's body text and only search forward.
-    let cursor = Math.max(0, pages.findIndex((t) => t.includes('Locations Analyzed:')));
+    // Anchor on the Introduction's first sentence: the details labels are letter-spaced
+    // eyebrows, which pdftotext splits into single letters ("L O C AT I O N S").
+    let cursor = Math.max(0, pages.findIndex((t) => t.includes('Thank you for your request and welcome')));
     return toc.map((e) => {
       const rel = pages.slice(cursor).findIndex((t) => t.includes(e.title));
       if (rel === -1) return e;

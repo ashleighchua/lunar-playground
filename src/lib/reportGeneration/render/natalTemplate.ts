@@ -19,7 +19,10 @@
  * delivers an AI-generated, full-chart-grounded (sign AND house) version of
  * it instead of the free tool's sign-only static lookup tables.
  */
-import { CSS, esc, renderBirthChartOverview, renderChartShowsCards, type NatalChart, type Planet, type TocEntry } from './template';
+import {
+  CSS, esc, pageCss, renderCover, renderBackCover, renderClientDetails, renderClosing, renderTocPage,
+  renderBirthChartOverview, renderChartShowsCards, PLANET_SYMBOL, type NatalChart, type Planet, type TocEntry,
+} from './template';
 import { getSectionConfig } from '../../sectionConfig';
 
 /** Shared shape for every domain section below — see generateLifeAreaInsight.ts. */
@@ -75,10 +78,11 @@ function sectionSubtitle(id: string): string {
  * sectionConfig.ts (the single source of truth also used to render each
  * section's heading below) so the two can't drift out of sync.
  */
-export function buildNatalTocEntries(): TocEntry[] {
+export function buildNatalTocEntries(chart?: NatalChart): TocEntry[] {
+  const hasChartShows = chart ? chart.planets.some((p) => p.description) : true;
   return [
     { title: 'Introduction', page: null },
-    { title: 'Your Birth Chart', page: null },
+    { title: 'Your birth chart', page: null },
     { title: sectionTitle('core-drives', 'Your Core Drives'), page: null },
     { title: sectionTitle('decision-making', 'Decision Making'), page: null },
     { title: sectionTitle('emotional-pattern', 'Emotional Pattern'), page: null },
@@ -86,37 +90,31 @@ export function buildNatalTocEntries(): TocEntry[] {
     { title: sectionTitle('relationship-blueprint', 'Relationship Blueprint'), page: null },
     { title: sectionTitle('work-style', 'Work & Impact'), page: null },
     { title: sectionTitle('shadow-growth', 'Shadow & Growth'), page: null },
-    { title: 'What Your Chart Shows', page: null, indent: true },
+    // Only Uranus/Neptune/Pluto carry descriptions here; renderChartShowsCards renders nothing without them.
+    ...(hasChartShows ? [{ title: 'What your chart shows', page: null, indent: true }] : []),
     { title: sectionTitle('takeaways', 'Practical Takeaways'), page: null },
   ];
 }
 
-function renderTocPage(toc: TocEntry[]): string {
-  return `
-<main class="page toc-section">
-  <h2 class="section-title">Contents</h2>
-  <div class="toc-list">
-    ${toc
-      .map(
-        (e) => `<div class="toc-row ${e.indent ? 'toc-indent' : ''}">
-      <span class="toc-title">${esc(e.title)}</span>
-      <span class="toc-dots"></span>
-      <span class="toc-pagenum">${e.page != null ? e.page : ''}</span>
-    </div>`
-      )
-      .join('')}
-  </div>
-</main>`;
+/** Planet glyph on a sage disc + "Mars in Aries" + house pill: the card head every domain section opens with. */
+function cardHead(card: DomainInsightCard): string {
+  const glyph = card.planet === 'Jupiter' ? '<span class="mono">JU</span>' : `${PLANET_SYMBOL[card.planet]}&#xFE0E;`;
+  return `<div class="pb-head"><span class="disc" style="width:9mm;height:9mm;background:var(--t-fill);color:var(--t-ink);font-size:11pt">${glyph}</span><h3>${esc(card.planet)} in ${esc(card.sign)}</h3><span class="pill">House ${card.house}</span></div>`;
+}
+
+function sectionHead(sectionId: string, fallback: string): string {
+  return `<p class="eyebrow">${esc(sectionSubtitle(sectionId))}</p>
+  <h2 class="section-title">${esc(sectionTitle(sectionId, fallback))}</h2>
+  <div class="orn" role="presentation"><span></span><em>✧ ☽ ✧</em><span></span></div>`;
 }
 
 function renderDomainSection(sectionId: string, fallbackTitle: string, card: DomainInsightCard): string {
   return `
 <main class="page page-break">
-  <p class="part-eyebrow">${esc(sectionSubtitle(sectionId))}</p>
-  <h2 class="section-title">${esc(sectionTitle(sectionId, fallbackTitle))}</h2>
+  ${sectionHead(sectionId, fallbackTitle)}
 
-  <div class="placement-box">
-    <h3>${esc(card.planet).toUpperCase()} IN ${esc(card.sign).toUpperCase()} <span class="angle-tag">House ${card.house}</span></h3>
+  <div class="placement-box tone-rising">
+    ${cardHead(card)}
     <p>${esc(card.pattern)}</p>
   </div>
 
@@ -138,18 +136,17 @@ function renderDomainSection(sectionId: string, fallbackTitle: string, card: Dom
 }
 
 function renderCoreDrives(cards: DomainInsightCard[]): string {
+  const tones = ['sun', 'moon', 'rising'];
   return `
 <main class="page page-break">
-  <p class="part-eyebrow">${esc(sectionSubtitle('core-drives'))}</p>
-  <h2 class="section-title">${esc(sectionTitle('core-drives', 'Your Core Drives'))}</h2>
+  ${sectionHead('core-drives', 'Your Core Drives')}
 
-  <div style="display:flex;flex-wrap:wrap;gap:16px;">
-    ${cards
-      .map(
-        (c) => `<div class="placement-box" style="flex:1 1 45%;min-width:220px;">
-      <h3>${esc(c.planet).toUpperCase()} IN ${esc(c.sign).toUpperCase()} <span class="angle-tag">House ${c.house}</span></h3>
+  ${cards
+    .map(
+      (c, i) => `<div class="placement-box tone-${tones[i % tones.length]}">
+      ${cardHead(c)}
       <p>${esc(c.pattern)}</p>
-      <p style="font-size:9.5pt;color:#888;font-style:italic;">Watch for: ${esc(c.watchFor)}</p>
+      <p class="watch-note"><strong>Watch for:</strong> ${esc(c.watchFor)}</p>
       <div class="what-to-do">
         <div class="what-to-do-label">In practice</div>
         <p>${esc(c.practice)}</p>
@@ -158,18 +155,16 @@ function renderCoreDrives(cards: DomainInsightCard[]): string {
         <div class="reflect-box-label">Reflect</div>
         <p>${esc(c.reflect)}</p>
       </div>
-    </div>`
-      )
-      .join('')}
-  </div>
+    </div>`,
+    )
+    .join('')}
 </main>`;
 }
 
 function renderPracticalTakeaways(t: PracticalTakeaways): string {
   return `
 <main class="page page-break">
-  <p class="part-eyebrow">${esc(sectionSubtitle('takeaways'))}</p>
-  <h2 class="section-title">${esc(sectionTitle('takeaways', 'Practical Takeaways'))}</h2>
+  ${sectionHead('takeaways', 'Practical Takeaways')}
 
   <div class="glossary-box">
     <div class="glossary-title">Key insight</div>
@@ -177,11 +172,11 @@ function renderPracticalTakeaways(t: PracticalTakeaways): string {
   </div>
 
   <div class="rc-row">
-    <div class="rc-box">
+    <div class="rc-box tone-rising">
       <div class="rc-label">Lean into</div>
       ${t.leanInto.map((item) => `<p>&middot; ${esc(item)}</p>`).join('')}
     </div>
-    <div class="rc-box">
+    <div class="rc-box tone-sun">
       <div class="rc-label">Watch for</div>
       ${t.watchFor.map((item) => `<p>&middot; ${esc(item)}</p>`).join('')}
     </div>
@@ -203,7 +198,7 @@ function renderPracticalTakeaways(t: PracticalTakeaways): string {
     <p>${esc(t.reflect)}</p>
   </div>
 
-  <p class="closing-italic">Let the astrology inform you. Let your instincts decide.</p>
+  <p class="closing-italic">Let the astrology inform you.<br><i>Let your instincts decide.</i></p>
 
   <div class="deeper-box">
     <div class="deeper-label">Want to go deeper?</div>
@@ -220,43 +215,37 @@ export function renderNatalReportHtml(content: NatalReportContent): string {
 <title>Natal Chart Reading | The Lunar Playground</title>
 <style>
 ${CSS}
+${pageCss(`Natal Chart Reading · ${content.client}`)}
+.watch-note { font-size: 9.4pt; font-style: italic; color: var(--ink-muted); margin: 3mm 0 0; }
+.watch-note strong { font-style: normal; }
 </style>
 </head>
 <body>
 
-<div class="cover-page">
-  <div class="cover-blob blob-1"></div>
-  <div class="cover-blob blob-2"></div>
-  <div class="cover-blob blob-3"></div>
-  <div class="cover-blob blob-4"></div>
-  <div class="cover-noise"></div>
-  <div class="cover-inner">
-    <div class="cover-rule"></div>
-    <img class="cover-logo" src="LOGO_SRC" alt="">
-    <h1 class="cover-title">NATAL CHART<br>READING</h1>
-    <p class="cover-month">${esc(content.monthYear)}</p>
-    <p class="cover-for">PREPARED FOR ${esc(content.client).toUpperCase()}</p>
-    <p class="cover-url">WWW.THELUNARPLAYGROUND.COM</p>
-  </div>
-</div>
+${renderCover({
+  eyebrow: `Birth chart reading · ${content.monthYear}`,
+  titleHtml: 'Natal Chart <i>Reading</i>',
+  forLine: `Prepared for ${content.client}`,
+})}
 
 ${content.toc ? renderTocPage(content.toc) : ''}
 
 <main class="page page-break">
+  <p class="eyebrow">Welcome</p>
   <h2 class="section-title">Introduction</h2>
-  <p class="intro-lead">Thank you for your request and welcome to <em>The Lunar Playground</em>. This is your Natal Chart Reading, a look at who you are according to the exact placement of the sky at the moment you were born: your core drives, your emotional instincts, and the patterns that shape how you move through the world.</p>
+  <div class="orn" role="presentation"><span></span><em>✧ ☽ ✧</em><span></span></div>
+  <p class="lede intro-lead">Thank you for your request and welcome to <em>The Lunar Playground</em>. This is your Natal Chart Reading, a look at who you are according to the exact placement of the sky at the moment you were born: your core drives, your emotional instincts, and the patterns that shape how you move through the world.</p>
   <!-- Used to say "Swiss Ephemeris"; the engine is astronomy-engine (src/lib/ephemeris.ts). Keep this claim true. -->
   <p>Your placements are calculated with research-grade astronomy software, and every line is checked against your real chart before it reaches you.</p>
-
-  <div class="client-info">
-    <p><strong>Client:</strong> ${esc(content.client)}</p>
-    <p><strong>Date of Birth:</strong> ${esc(content.birth.dateLabel)}</p>
-    <p><strong>Time:</strong> ${esc(content.birth.timeLabel)}</p>
-    <p><strong>Place of Birth:</strong> ${esc(content.birth.placeLabel)}</p>
-  </div>
+  ${renderClientDetails([
+    ['Client', content.client],
+    ['Date of birth', content.birth.dateLabel],
+    ['Time', content.birth.timeLabel],
+    ['Place of birth', content.birth.placeLabel],
+  ])}
 </main>
 
-${renderBirthChartOverview(content.natalChart)}
+${renderBirthChartOverview(content.natalChart, { eyebrow: 'Your blueprint' })}
 
 ${renderCoreDrives(content.coreDrives)}
 
@@ -276,32 +265,9 @@ ${renderChartShowsCards(content.natalChart)}
 
 ${renderPracticalTakeaways(content.practicalTakeaways)}
 
-<main class="page page-break closing-page">
-  <p class="closing-message">${esc(content.closingMessage)}</p>
-  <p class="signature-text">With warmth and cosmic guidance,</p>
-  <p class="signature-name">Ashleigh @ The Lunar Playground</p>
+${renderClosing({ closingMessage: content.closingMessage })}
 
-  <hr class="about-rule">
-
-  <div class="about-box">
-    <div class="about-label">About The Lunar Playground</div>
-    <p>I'm Ashleigh. I help people understand themselves and make more intentional choices, astrology just happens to be the tool I'm best at. My path has been shaped by years of meditation, a deep love of psychology, and a lifelong curiosity about how the stars mirror our inner world. Astrology, for me, isn't about prediction. It's about remembering who we are. Through birth chart and astrocartography readings, I help you tune into the places and patterns that bring you back to yourself. My work is rooted in mindfulness, compassion, and the quiet magic that unfolds when we align with our own rhythm.</p>
-  </div>
-</main>
-
-<div class="promo-page">
-  <div class="cover-blob blob-1"></div>
-  <div class="cover-blob blob-2"></div>
-  <div class="cover-blob blob-3"></div>
-  <div class="promo-card">
-    <img class="promo-logo" src="LOGO_SRC" alt="">
-    <h2 class="promo-title">Ready for your next reading?</h2>
-    <div class="promo-code">LUNAR20</div>
-    <p class="promo-sub">20% off your next reading</p>
-    <p class="promo-url">www.thelunarplayground.com</p>
-    <p class="promo-share">Share this code with friends — they'll get 20% off too.</p>
-  </div>
-</div>
+${renderBackCover()}
 
 </body>
 </html>`;

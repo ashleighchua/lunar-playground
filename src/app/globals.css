@@ -1,195 +1,213 @@
 @import "tailwindcss";
 
+/* Component classes sit in the components layer so Tailwind utilities can still override them. */
+@import "../styles/dusk-garden.css" layer(components);
+
+/*
+ * Legacy variable names still read by the free tools (BigThreeTriangle,
+ * CoreDrivesVisual, birth-report sections...). They now point at the Dusk
+ * garden palette so those pages follow the redesign without per-file edits.
+ * Big Three mapping per the brand book: Sun = clay, Moon = gold, Rising = sage.
+ * (--sun-fill, --moon-fill, --rising-fill come straight from the tokens.)
+ */
 :root {
-  /* The Lunar Playground Palette - Pastel */
-  --warm-white: #F0EBF8;
-  --deep-grey: #2D2640;
-  --dusty-lilac: #D6CFE3;
-  --muted-clay: #E8D6E8;
-  --soft-sage: #D2E0D8;
-  --powder-blue: #C9D6E3;
+  --warm-white: var(--paper);
+  --deep-grey: var(--ink);
+  --dusty-lilac: var(--line);
+  --muted-clay: var(--clay-fill);
+  --soft-sage: var(--sage-fill);
+  --powder-blue: var(--mist);
 
-  /* Semantic */
-  --background: var(--warm-white);
-  --foreground: var(--deep-grey);
-  --muted: #655E78;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted: var(--ink-muted);
 
-  /* Core Neutral System */
-  --ink-primary: #2D2640;
-  --ink-secondary: #5A5472;
-  --ink-tertiary: #655E78;
+  --ink-primary: var(--ink);
+  --ink-secondary: var(--ink-soft);
+  --ink-tertiary: var(--ink-muted);
 
-  --paper-background: #F0EBF8;
-  --paper-card: #FAFAFF;
-  --paper-muted: #E8E2F0;
+  --paper-background: var(--paper);
+  --paper-card: var(--card);
+  --paper-muted: var(--paper-soft);
 
-  --border-soft: #D6CFE3;
-  --border-medium: #C4BCD4;
+  --border-soft: var(--line);
+  --border-medium: #c9bfae;
 
-  /* Identity Triangle: Sun (Purpose, Identity) - Coral */
-  --sun-fill: #FFF0F3;
-  --sun-ring: #FFB8C6;
-  --sun-stroke: #FF8FA3;
-  --sun-glyph: #C4365A;
+  --sun-ring: var(--clay-soft);
+  --sun-stroke: var(--clay);
+  --sun-glyph: var(--clay-deep);
 
-  /* Identity Triangle: Moon (Emotion, Processing) - Peach */
-  --moon-fill: #FFF3EB;
-  --moon-ring: #FFD4B8;
-  --moon-stroke: #FFB88C;
-  --moon-glyph: #B87040;
+  --moon-ring: var(--moon);
+  --moon-stroke: #d8c394;
+  --moon-glyph: var(--moon-ink);
 
-  /* Identity Triangle: Rising (Presentation, Interface) - Mint */
-  --rising-fill: #EDFAF4;
-  --rising-ring: #B8E8D4;
-  --rising-stroke: #7EDAB9;
-  --rising-glyph: #3A8A66;
+  --rising-ring: var(--sage-soft);
+  --rising-stroke: var(--sage);
+  --rising-glyph: var(--sage-deep);
 
-  /* Triangle Structure */
-  --triangle-fill-top: #F0EBF8;
-  --triangle-fill-bottom: #EBE6F2;
-  --triangle-shadow: rgba(45, 38, 64, 0.10);
+  --triangle-fill-top: var(--paper-warm);
+  --triangle-fill-bottom: var(--paper-soft);
+  --triangle-shadow: rgba(35, 38, 58, 0.10);
   --node-glow-opacity: 0.25;
 
-  /* Interaction & UI Accents */
-  --accent-hover: #D6CFE3;
-  --accent-active: #C4BCD4;
-  --accent-focus: #655E78;
+  --accent-hover: var(--line-soft);
+  --accent-active: var(--line);
+  --accent-focus: var(--focus);
 
-  /* Core Drives: Planet Colors - Pastel */
-  --mercury-fill: #E8EDF8;
-  --mercury-ring: #A6B4FF;
-  --mercury-glyph: #5A60B0;
+  --mercury-fill: var(--mist-fill);
+  --mercury-ring: var(--mist);
+  --mercury-glyph: var(--mist-deep);
+  --venus-fill: var(--clay-fill);
+  --venus-ring: var(--clay-soft);
+  --venus-glyph: var(--clay-deep);
+  --mars-fill: var(--moon-fill);
+  --mars-ring: var(--moon);
+  --mars-glyph: var(--moon-ink);
+  --saturn-fill: var(--sage-fill);
+  --saturn-ring: var(--sage-soft);
+  --saturn-glyph: var(--sage-deep);
 
-  --venus-fill: #FFF0F3;
-  --venus-ring: #FFB8C6;
-  --venus-glyph: #C4365A;
-
-  --mars-fill: #FFF3EB;
-  --mars-ring: #FFB88C;
-  --mars-glyph: #B87040;
-
-  --saturn-fill: #EBE6F2;
-  --saturn-ring: #C4BCD4;
-  --saturn-glyph: #5A5472;
+  /* Set unlayered so it beats Tailwind's default --font-sans (the @theme block is inline). */
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-symbols: 'Noto Sans Symbols', var(--font-figtree), sans-serif;
 }
 
-/* Dark mode color scheme */
+@font-face {
+  font-family: 'Noto Sans Symbols';
+  src: url('/fonts/noto-sans-symbols.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Dark mode (DarkModeToggle on the free tools): night surfaces from the same palette. */
 .dark {
-  --warm-white: #1A1628;
-  --deep-grey: #F0EBF8;
-  --dusty-lilac: #3D3654;
-  --muted-clay: #3D3040;
-  --soft-sage: #2D3530;
-  --powder-blue: #2A3040;
-
-  --background: var(--warm-white);
-  --foreground: var(--deep-grey);
-  --muted: #9A94B0;
-
-  --ink-primary: #F0EBF8;
-  --ink-secondary: #B5B0C8;
-  --ink-tertiary: #8A84A0;
-
-  --paper-background: #1A1628;
-  --paper-card: #242030;
-  --paper-muted: #2D2640;
-
-  --border-soft: #3A3450;
-  --border-medium: #4A4460;
-
-  /* Sun - Coral (adjusted for dark) */
-  --sun-fill: #2E1820;
-  --sun-ring: #5A2035;
-  --sun-stroke: #FF8FA3;
-  --sun-glyph: #FFB8C6;
-
-  /* Moon - Peach (adjusted for dark) */
-  --moon-fill: #2A2018;
-  --moon-ring: #4A3525;
-  --moon-stroke: #FFB88C;
-  --moon-glyph: #FFD4B8;
-
-  /* Rising - Mint (adjusted for dark) */
-  --rising-fill: #1E2820;
-  --rising-ring: #2D4035;
-  --rising-stroke: #7EDAB9;
-  --rising-glyph: #A8F0D4;
-
-  --triangle-fill-top: #252030;
-  --triangle-fill-bottom: #2A2535;
+  --background: var(--night-deep);
+  --foreground: var(--night-text);
+  --muted: var(--night-text-muted);
+  --ink-primary: var(--night-text);
+  --ink-secondary: var(--night-text-soft);
+  --ink-tertiary: var(--night-text-muted);
+  --paper-background: var(--night-deep);
+  --paper-card: var(--night);
+  --paper-muted: var(--night-soft);
+  --border-soft: var(--night-line);
+  --border-medium: rgba(243, 238, 228, 0.24);
+  --triangle-fill-top: var(--night);
+  --triangle-fill-bottom: var(--night-soft);
   --triangle-shadow: rgba(0, 0, 0, 0.40);
   --node-glow-opacity: 0.4;
-
-  --accent-hover: #3A3450;
-  --accent-active: #4A4460;
-  --accent-focus: #5A5470;
-
-  /* Core Drives for dark mode */
-  --mercury-fill: #1E2030;
-  --mercury-ring: #3A4060;
-  --mercury-glyph: #A6B4FF;
-
-  --venus-fill: #281820;
-  --venus-ring: #4A2035;
-  --venus-glyph: #FFB8C6;
-
-  --mars-fill: #282018;
-  --mars-ring: #4A3525;
-  --mars-glyph: #FFB88C;
-
-  --saturn-fill: #222030;
-  --saturn-ring: #3A3450;
-  --saturn-glyph: #9A94B0;
 }
 
+/*
+ * Tokens exposed as Tailwind utilities: bg-paper, text-ink, bg-night,
+ * text-clay-deep, rounded-leaf, shadow-soft... Radii use their own names
+ * (rounded-card, rounded-panel, rounded-leaf) so the stock rounded-sm/md/lg/xl
+ * scale the free tools rely on is untouched.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-paper-warm: var(--paper-warm);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-night: var(--night);
+  --color-night-deep: var(--night-deep);
+  --color-night-soft: var(--night-soft);
+  --color-night-text: var(--night-text);
+  --color-night-text-soft: var(--night-text-soft);
+  --color-night-text-muted: var(--night-text-muted);
+  --color-clay: var(--clay);
+  --color-clay-deep: var(--clay-deep);
+  --color-clay-soft: var(--clay-soft);
+  --color-clay-fill: var(--clay-fill);
+  --color-moon: var(--moon);
+  --color-moon-deep: var(--moon-deep);
+  --color-moon-ink: var(--moon-ink);
+  --color-moon-fill: var(--moon-fill);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-fill: var(--sage-fill);
+  --color-mist: var(--mist);
+  --color-mist-deep: var(--mist-deep);
+  --color-mist-fill: var(--mist-fill);
+  --radius-panel: var(--tlp-radius-md);
+  --radius-card: var(--tlp-radius-lg);
+  --radius-feature: var(--tlp-radius-xl);
+  --radius-leaf: 52px 14px 52px 14px;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
   --font-sans: var(--font-figtree);
   --font-serif: var(--font-fraunces);
+  --font-display: var(--font-fraunces);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Element defaults live in the base layer so utilities (leading-*, font-*) win over them. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-/* Clickable elements */
-a, button, [role="button"], input[type="submit"], summary {
-  cursor: pointer;
-}
+  /* Clickable elements */
+  a, button, [role="button"], input[type="submit"], summary {
+    cursor: pointer;
+  }
 
-/* Editorial typography */
-h1, h2, h3, h4 {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
+  /* Editorial typography */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
 
-p {
-  line-height: 1.75;
-}
+  /* One italic word per headline carries the emphasis (brand book); never bold. */
+  h1 i, h2 i, h3 i, h1 em, h2 em {
+    font-style: italic;
+  }
 
-::selection {
-  background: var(--dusty-lilac);
-  color: var(--deep-grey);
-}
+  html {
+    scroll-padding-top: 72px;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--dusty-lilac);
-  outline-offset: 2px;
-}
+  body {
+    overflow-x: clip;
+  }
 
-img {
-  max-width: 100%;
-  height: auto;
+  p {
+    line-height: 1.75;
+  }
+
+  ::selection {
+    background: var(--moon);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* Container */
@@ -272,64 +290,44 @@ img {
    ESOTERIC DESIGN UTILITIES
    ================================ */
 
-/* Gradient text - coral-to-peach for key headlines */
+/* Legacy utility names, restyled for Dusk garden (still used by the free tools).
+   The brand allows only two gradients (dusk sky, moon), so "gradient" text is flat. */
 .text-gradient-gold {
-  background: linear-gradient(135deg, #FF8FA3 0%, #FFB88C 50%, #FF8FA3 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--clay-deep);
 }
 
-/* Lighter variant for dark backgrounds */
 .text-gradient-gold-light {
-  background: linear-gradient(135deg, #FF8FA3 0%, #FFB8C6 50%, #FF8FA3 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--moon);
 }
 
-/* Pastel glow shadows */
 .shadow-glow-gold {
-  box-shadow: 0 0 20px rgba(255, 143, 163, 0.12), 0 4px 16px -4px rgba(45, 38, 64, 0.06);
+  box-shadow: var(--shadow-soft);
 }
 
 .shadow-glow-gold-hover {
-  box-shadow: 0 0 30px rgba(255, 143, 163, 0.20), 0 8px 24px -4px rgba(45, 38, 64, 0.08);
+  box-shadow: var(--shadow-lift);
 }
 
-/* Glassmorphism card */
 .glass-card {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: var(--card);
+  border: 1px solid var(--line-soft);
 }
 
-/* Subtle star field background */
+/* No random star fields any more: decoration is a real constellation or a planet on its orbit. */
 .bg-starfield {
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, rgba(255, 143, 163, 0.3) 0%, transparent 100%),
-    radial-gradient(1px 1px at 80% 10%, rgba(166, 180, 255, 0.25) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 30% 70%, rgba(126, 218, 185, 0.25) 0%, transparent 100%),
-    radial-gradient(1px 1px at 90% 60%, rgba(255, 184, 140, 0.2) 0%, transparent 100%),
-    radial-gradient(1px 1px at 50% 40%, rgba(255, 143, 163, 0.2) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 70% 85%, rgba(166, 180, 255, 0.25) 0%, transparent 100%),
-    radial-gradient(1px 1px at 15% 90%, rgba(126, 218, 185, 0.2) 0%, transparent 100%),
-    radial-gradient(1px 1px at 60% 15%, rgba(255, 184, 140, 0.2) 0%, transparent 100%);
+  background-image: none;
 }
 
-/* Atmospheric radial gradient for hero sections */
 .bg-hero-atmosphere {
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 143, 163, 0.25) 0%, transparent 65%),
-              radial-gradient(ellipse at 80% 50%, rgba(166, 180, 255, 0.20) 0%, transparent 55%);
+  background: var(--gradient-dusk);
 }
 
-/* Mystic divider */
+/* Mystic divider: a hairline either side of the glyphs. */
 .divider-mystic {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 14px;
   padding: 0.5rem 0;
 }
 .divider-mystic::before,
@@ -337,13 +335,13 @@ img {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 143, 163, 0.3), transparent);
+  background: var(--line);
 }
 .divider-mystic .divider-star {
-  color: #FF8FA3;
-  font-size: 8px;
-  opacity: 0.5;
-  letter-spacing: 6px;
+  color: var(--clay);
+  font-family: var(--font-symbols);
+  font-size: 12px;
+  letter-spacing: 0.45em;
 }
 
 /* Twinkle animation */
@@ -375,8 +373,8 @@ img {
 
 /* Pulsing glow on the hero moon */
 @keyframes moonglow {
-  0%, 100% { box-shadow: 0 0 80px 20px rgba(166, 180, 255, 0.35), inset -28px -18px 0 6px rgba(26, 22, 40, 0.35); }
-  50% { box-shadow: 0 0 120px 34px rgba(166, 180, 255, 0.5), inset -28px -18px 0 6px rgba(26, 22, 40, 0.35); }
+  0%, 100% { box-shadow: 0 0 0 8px rgba(232, 217, 181, 0.14), 0 0 40px rgba(232, 217, 181, 0.30); }
+  50% { box-shadow: 0 0 0 14px rgba(232, 217, 181, 0.10), 0 0 70px rgba(232, 217, 181, 0.42); }
 }
 
 /* Slow ring rotation */
@@ -484,7 +482,7 @@ img {
 
   /* Executive summary for print */
   .bg-gradient-to-br {
-    background: #2D2640 !important;
+    background: #23263A !important;
   }
 
   /* Better table of contents for print */

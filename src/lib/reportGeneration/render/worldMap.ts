@@ -19,11 +19,11 @@
  * of the report already uses.
  */
 import type { SummaryCity, ReportContent } from './template';
+import { PLANET_COLOR } from './palette';
 
-const PLANET_COLOR: Record<string, string> = {
-  Sun: '#D9A441', Moon: '#7B93B8', Mercury: '#5B8A6B', Venus: '#C4577B', Mars: '#B8503F',
-  Jupiter: '#4A5F9E', Saturn: '#7A8699', Uranus: '#3F9E96', Neptune: '#6A5AC4', Pluto: '#8A4F92',
-};
+// Same tag colours as every line tag in the report, so a line on the map
+// matches its tag in the legend and on the city pages.
+export { PLANET_COLOR as LINE_COLOR };
 
 // Real astrological glyphs, not emoji — the same vocabulary the rest of the
 // report already leans on (nickname/tagline copy, italic serif accents).
@@ -183,7 +183,7 @@ function renderLine(line: ReportContent['planetaryLines'][number], index: number
         const { x, y } = projectLatLon(p.lat, p.lon);
         return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
       }).join(' ');
-      return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.25" opacity="0.8" stroke-linecap="round" />`;
+      return `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" />`;
     })
     .join('');
 
@@ -196,7 +196,7 @@ function renderLine(line: ReportContent['planetaryLines'][number], index: number
   const tag = `
     <g transform="translate(${x.toFixed(1)}, ${(y + dy).toFixed(1)})">
       <rect x="${-tagWidth / 2}" y="-10" width="${tagWidth}" height="20" rx="10" fill="${color}" />
-      <text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#fff">${glyph} ${line.angle}</text>
+      <text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-family="'Figtree', 'Noto Sans Symbols', sans-serif" font-size="11" font-weight="700" fill="#23263A">${glyph} ${line.angle}</text>
     </g>`;
 
   return paths + tag;
@@ -205,7 +205,7 @@ function renderLine(line: ReportContent['planetaryLines'][number], index: number
 export function renderWorldMapSvg(cities: SummaryCity[], lines: ReportContent['planetaryLines']): string {
   const landPaths = LANDMASSES.map((land) => {
     const projected = land.points.map(([lat, lon]) => projectLatLon(lat, lon));
-    return `<path d="${smoothClosedPath(projected)}" fill="#F6E4C6" stroke="#D9B65C" stroke-width="1.25" />`;
+    return `<path d="${smoothClosedPath(projected)}" fill="#33364D" stroke="#4A4D66" stroke-width="1.5" />`;
   }).join('');
 
   const linePaths = lines.filter((l) => l.points.length > 0).map((l, i) => renderLine(l, i)).join('');
@@ -213,18 +213,42 @@ export function renderWorldMapSvg(cities: SummaryCity[], lines: ReportContent['p
   const rawCityPoints: LabeledPoint[] = cities.map((c) => ({ ...projectLatLon(c.lat, c.lon), name: c.name }));
   const labeled = placeLabels(rawCityPoints);
 
+  // Cities a few hundred miles apart land within a few pixels at world scale
+  // and their names print on top of each other. Then one callout ("Your three
+  // cities") replaces the names; each city page gives the real distances.
+  const lats = cities.map((c) => c.lat);
+  const lons = cities.map((c) => c.lon);
+  const clustered = cities.length > 1 && Math.max(...lats) - Math.min(...lats) < 12 && Math.max(...lons) - Math.min(...lons) < 12;
+  const COUNT = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  let callout = '';
+  if (clustered) {
+    const cx = rawCityPoints.reduce((a, p) => a + p.x, 0) / rawCityPoints.length;
+    const cy = rawCityPoints.reduce((a, p) => a + p.y, 0) / rawCityPoints.length;
+    const label = `Your ${COUNT[cities.length] ?? cities.length} cities`;
+    const w = 150;
+    const left = cx + 60 + w > MAP_WIDTH;
+    const bx = left ? cx - 60 - w : cx + 60;
+    const by = Math.max(8, cy - 46);
+    const ex = left ? bx + w : bx;
+    callout = `
+    <path d="M ${cx.toFixed(1)} ${cy.toFixed(1)} Q ${((cx + ex) / 2).toFixed(1)} ${(by + 14).toFixed(1)} ${ex.toFixed(1)} ${(by + 18).toFixed(1)}" fill="none" stroke="#E8D9B5" stroke-width="1.2" />
+    <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w}" height="36" rx="18" fill="#FFFDF8" />
+    <text x="${(bx + w / 2).toFixed(1)}" y="${(by + 18).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="'Figtree', sans-serif" font-size="14" font-weight="600" fill="#23263A">${label}</text>`;
+  }
+
   const markers = labeled
     .map((c) => `
-    <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="13" fill="#cba135" opacity="0.22" />
-    <path d="${sparklePath(c.x, c.y, 7)}" fill="#cba135" stroke="#1a1a2e" stroke-width="0.75" />
-    <text x="${c.x.toFixed(1)}" y="${(c.y + c.dy).toFixed(1)}" text-anchor="middle" font-family="'Playfair Display', serif" font-size="13" font-weight="600" fill="#1a1a2e">${c.name}</text>`)
+    <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="12" fill="#E8D9B5" opacity="0.18" />
+    <path d="${sparklePath(c.x, c.y, 7)}" fill="#E8D9B5" stroke="#23263A" stroke-width="0.75" />
+    ${clustered ? '' : `<text x="${c.x.toFixed(1)}" y="${(c.y + c.dy).toFixed(1)}" text-anchor="middle" font-family="'Fraunces', serif" font-size="14" fill="#F3EEE4" stroke="#23263A" stroke-width="3" paint-order="stroke">${c.name}</text>`}`)
     .join('');
 
   return `
   <svg viewBox="0 0 ${MAP_WIDTH} ${MAP_HEIGHT}" style="width:100%;display:block;overflow:hidden;border-radius:12px;">
-    <rect x="0" y="0" width="${MAP_WIDTH}" height="${MAP_HEIGHT}" fill="#EEF0F8" />
+    <rect x="0" y="0" width="${MAP_WIDTH}" height="${MAP_HEIGHT}" fill="#23263A" />
     ${landPaths}
     ${linePaths}
     ${markers}
+    ${callout}
   </svg>`;
 }

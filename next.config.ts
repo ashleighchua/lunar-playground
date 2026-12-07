@@ -51,6 +51,10 @@ const nextConfig: NextConfig = {
       './node_modules/@napi-rs/canvas*/**',
       './node_modules/pdfjs-dist/legacy/build/**',
       './node_modules/geo-tz/data/**',
+      // The report PDF embeds these as data URIs (render/assets.ts). The paths
+      // are built at runtime, so the tracer can't see them on its own.
+      './public/fonts/**',
+      './public/Images/logo.png',
     ],
   },
   images: {

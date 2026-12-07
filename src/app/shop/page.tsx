@@ -2,120 +2,92 @@ import Link from 'next/link';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { CheckoutButton } from '@/components/CheckoutButton';
+import { ProductCard } from '@/components/site/ProductCard';
+import { MysticDivider } from '@/components/site/MysticDivider';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion';
 import { products } from '@/data/products';
 
 export const metadata = {
   title: 'Readings | The Lunar Playground',
-  description: 'A natal chart reading, a relocation report, or the tools to read your own chart. No bundles, no jargon.',
+  description: 'A natal chart reading, a relocation report, or both together. Plus a $5 course to read your own chart. No jargon.',
 };
 
+const READING_IDS = ['natal-chart', 'astrocartography', 'relocation-birth-chart'];
+
+const QUESTIONS = [
+  { q: 'How long does delivery take?', a: 'Every paid reading, plus the Read Your Own Chart course, is delivered instantly.' },
+  {
+    q: 'What do I need to provide?',
+    a: 'Your date of birth, time of birth (as accurate as possible), and place of birth. For relocation readings, it helps to know cities you’re interested in.',
+  },
+];
+
 export default function ShopPage() {
+  // The prototype shows three cards (natal, relocation, course). The combined
+  // reading was priced after it was drawn, so the three readings share the row
+  // and the course gets its own quieter card underneath instead of being dropped.
+  const readings = READING_IDS.map((id) => products.find((p) => p.id === id)).filter((p) => p !== undefined);
+  const course = products.find((p) => p.id === 'mini-course');
+
   return (
-    <div className="min-h-screen bg-[#F0EBF8]">
+    <div className="flex min-h-screen flex-col bg-paper">
       <Navigation currentPage="shop" />
 
-      {/* Hero */}
-      <section className="container-editorial pt-8 pb-12 md:pt-12 md:pb-16">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs uppercase tracking-widest text-[#655E78] mb-4">Pick one.</p>
-          <h1 className="font-serif text-4xl md:text-5xl mb-4">
-            <span className="text-gradient-gold">Know yourself, or know where to go.</span>
+      <main className="flex-1">
+        <section className="tlp-rise mx-auto max-w-[720px] px-6 pt-20 pb-10 text-center max-[900px]:px-5 max-[900px]:pt-14">
+          <p className="tlp-eyebrow mb-3.5 text-clay-deep">The readings</p>
+          <h1 className="mb-4 text-[56px] leading-[1.05] font-light tracking-[-0.01em] max-[900px]:text-[clamp(34px,9vw,56px)]">
+            Know yourself, or know <i className="text-clay-deep">where to go.</i>
           </h1>
-          <p className="text-[#655E78] leading-relaxed">
-            No bundles. No jargon. Just the answer you came for.
-          </p>
-        </div>
-      </section>
+          <p className="m-0 text-lg text-ink-soft">No jargon. Just the answer you came for.</p>
+        </section>
 
-      {/* Divider */}
-      <div className="container-editorial">
-        <div className="divider-mystic">
-          <span className="divider-star">&#10022; &#10022; &#10022;</span>
-        </div>
-      </div>
-
-      {/* Readings */}
-      <section className="container-editorial py-12 md:py-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-6">
-            {products.map((product) => (
-              <div
-                key={product.id}
-                id={product.id}
-                className="bg-white rounded-3xl border border-[#2D2640]/5 p-8 shadow-glow-gold hover:shadow-glow-gold-hover transition-all relative flex flex-col"
-              >
-                {product.badge && (
-                  <span className="absolute top-4 right-4 px-3 py-1 bg-[#FF8FA3]/15 text-[#C4365A] text-xs tracking-wider uppercase rounded-full">
-                    {product.badge}
-                  </span>
-                )}
-                <span className="text-3xl mb-4 block text-center">{product.icon}</span>
-                <h3 className="font-serif text-xl text-[#2D2640] mb-1 text-center">{product.title}</h3>
-                <p className="text-sm text-[#655E78] mb-4 text-center">{product.subtitle}</p>
-                <p className="text-[#655E78] leading-relaxed mb-6 text-center text-sm">{product.description}</p>
-                <ul className="space-y-2 mb-8">
-                  {product.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-[#2D2640]/80">
-                      <span className="text-[#FF8FA3] mt-0.5">&#10022;</span>
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto text-center">
-                  <div className="mb-4">
-                    <span className="font-serif text-2xl text-[#2D2640]">{product.price}</span>
-                    {product.priceNote && (
-                      <span className="text-sm text-[#655E78] ml-2">{product.priceNote}</span>
-                    )}
-                  </div>
-                  <CheckoutButton productId={product.id} label={product.ctaText} />
-                </div>
-              </div>
+        <section className="tlp-rise mx-auto max-w-[1120px] px-12 pt-6 pb-[72px] max-[900px]:px-5">
+          <div className="grid grid-cols-3 items-stretch gap-6 max-[900px]:grid-cols-1">
+            {readings.map((p) => (
+              <ProductCard key={p.id} product={p} showFeatures />
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Divider */}
-      <div className="container-editorial">
-        <div className="divider-mystic">
-          <span className="divider-star">&#10022; &#10022; &#10022;</span>
-        </div>
-      </div>
+          {course && (
+            <article id={course.id} className="tlp-card tone-rising mt-6 grid grid-cols-[auto_1fr_auto] items-center gap-6 p-6 max-[900px]:grid-cols-1 max-[900px]:gap-4">
+              <div className="tlp-leaf h-[72px] w-[64px] text-[26px]" style={{ background: 'var(--t-fill)', color: 'var(--t-ink)' }} aria-hidden="true">
+                ☽
+              </div>
+              <div>
+                <h3 className="mb-1 text-[22px] leading-[1.2]">{course.title}</h3>
+                <p className="m-0 text-[13.5px] font-semibold text-sage-deep">{course.subtitle}</p>
+                <p className="mt-1.5 mb-0 text-sm text-ink-soft">{course.description}</p>
+              </div>
+              <div className="flex items-center gap-4 max-[900px]:justify-between">
+                <span className="font-serif text-2xl">{course.price}</span>
+                <CheckoutButton productId={course.id} label={course.ctaText} className="tlp-btn tlp-btn--sm tlp-btn--outline" />
+              </div>
+            </article>
+          )}
+        </section>
 
-      {/* FAQ Preview */}
-      <section className="container-editorial py-16 md:py-20">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="font-serif text-2xl text-[#2D2640] text-center mb-8">Common questions</h2>
-          <div className="space-y-6">
-            <div>
-              <h3 className="font-medium text-[#2D2640] mb-2">How long does delivery take?</h3>
-              <p className="text-sm text-[#655E78] leading-relaxed">
-                Every paid reading, plus the Read Your Own Chart course, is delivered instantly.
-              </p>
-            </div>
-            <div className="h-px bg-[#2D2640]/5" />
-            <div>
-              <h3 className="font-medium text-[#2D2640] mb-2">What do I need to provide?</h3>
-              <p className="text-sm text-[#655E78] leading-relaxed">
-                Your date of birth, time of birth (as accurate as possible), and place of birth. For relocation readings, it helps to know cities you&apos;re interested in.
-              </p>
-            </div>
-            <div className="h-px bg-[#2D2640]/5" />
-            <div>
-              <h3 className="font-medium text-[#2D2640] mb-2">Who writes the readings?</h3>
-              <p className="text-sm text-[#655E78] leading-relaxed">
-                I designed this system myself. Your chart is calculated with Swiss Ephemeris (the same gold-standard tool real astrologers use), then turned into plain English true to your exact placements. Every line gets checked against your real chart before it reaches you. Nothing generic, nothing templated.
-              </p>
-            </div>
-          </div>
-          <div className="text-center mt-8">
-            <Link href="/faq" className="text-sm text-[#655E78] hover:text-[#2D2640] transition-colors">
-              View all FAQ &rarr;
+        <div className="mx-auto max-w-[720px] px-12 max-[900px]:px-5">
+          <MysticDivider tone="sage" />
+        </div>
+
+        <section className="tlp-rise mx-auto max-w-[680px] px-6 pt-16 pb-24 max-[900px]:px-5">
+          <h2 className="mb-7 text-center text-[34px] font-[350]">Common questions</h2>
+          <Accordion type="single" collapsible>
+            {QUESTIONS.map((item, i) => (
+              <AccordionItem key={item.q} value={`q-${i}`}>
+                <AccordionTrigger>{item.q}</AccordionTrigger>
+                <AccordionContent>{item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="mt-7 text-center">
+            <Link href="/faq" className="tlp-btn tlp-btn--outline">
+              View all questions
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>
