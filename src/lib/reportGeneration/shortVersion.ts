@@ -56,11 +56,39 @@ export interface ShortVersion {
   themePhrase: string;
 }
 
+/**
+ * Lines that serve a theme indirectly, on top of LIFE_THEMES. Kept here, not
+ * in LIFE_THEMES, because cityScorer's algorithmic top-city ranking also
+ * reads LIFE_THEMES and shouldn't change with this page. Venus on the
+ * Midheaven or IC is still a Venus line: the Box Hill Fiverr ranking put
+ * Kyoto (Venus MC) second for love, "love through your public life", where
+ * LIFE_THEMES alone ranked it last as "not a love line".
+ */
+const INDIRECT: Partial<Record<ThemeName, { planet: string; angle: Angle; weight: number; label: string }[]>> = {
+  love: [
+    { planet: 'Venus', angle: 'MC', weight: 0.4, label: 'Love through your public life' },
+    { planet: 'Venus', angle: 'IC', weight: 0.4, label: 'Love through home and family' },
+  ],
+};
+
+function indirectFor(theme: ThemeName, planet: string, angle: string) {
+  return INDIRECT[theme]?.find((x) => x.planet === planet && x.angle === angle);
+}
+
 function lineScore(theme: ThemeName, planet: string, angle: string, miles: number): number {
   const tier = tierForMiles(miles);
   if (!tier) return 0;
-  const w = LIFE_THEMES[theme].find((tw) => tw.planet === planet && (!tw.angle || tw.angle === angle))?.weight ?? 0;
+  const w = LIFE_THEMES[theme].find((tw) => tw.planet === planet && (!tw.angle || tw.angle === angle))?.weight ?? indirectFor(theme, planet, angle)?.weight ?? 0;
   return w * TIER_WEIGHT[tier];
+}
+
+/** What a line is good for, for the client's themes first: "Love through your public life", else the general theme label. */
+function lineLabel(themes: ThemeName[], line: LineRef): string {
+  for (const t of themes) {
+    const ind = indirectFor(t, line.planet, line.angle);
+    if (ind && !LIFE_THEMES[t].some((tw) => tw.planet === line.planet && (!tw.angle || tw.angle === line.angle))) return ind.label;
+  }
+  return themeLabelFor(line.planet, line.angle as AstroAngle) ?? '';
 }
 
 function bestLineFor(city: CityFacts, themes: ThemeName[]): { line: LineRef; score: number } | null {
@@ -123,10 +151,14 @@ export function buildShortVersion(themes: ThemeName[], facts: OrderFacts, opts: 
     }
     const [first, second] = scored;
     named.add(`${first.city.name}|${first.best.line.planet}|${first.best.line.angle}`);
-    let sentence = `For ${phrase}, look at ${first.city.name} first: ${describe(first.best.line)}.`;
+    const via = (l: LineRef) => {
+      const ind = indirectFor(theme, l.planet, l.angle);
+      return ind ? `, which brings ${ind.label.charAt(0).toLowerCase()}${ind.label.slice(1)}` : '';
+    };
+    let sentence = `For ${phrase}, look at ${first.city.name} first: ${describe(first.best.line)}${via(first.best.line)}.`;
     if (second && second.best.score >= first.best.score * 0.6) {
       named.add(`${second.city.name}|${second.best.line.planet}|${second.best.line.angle}`);
-      sentence += ` ${second.city.name} is next, with ${describe(second.best.line)}.`;
+      sentence += ` ${second.city.name} is next, with ${describe(second.best.line)}${via(second.best.line)}.`;
     }
     answers.push(sentence);
   }
@@ -152,7 +184,7 @@ export function buildShortVersion(themes: ThemeName[], facts: OrderFacts, opts: 
   const themeNames = joinPhrases(themes.map((t) => THEME_PHRASE[t]));
   const ranking: RankedCity[] = ranked.map(({ c, best, closest: cl }, i) => {
     if (best) {
-      const label = themeLabelFor(best.line.planet, best.line.angle as AstroAngle) ?? '';
+      const label = lineLabel(themes, best.line);
       const tier = tierForMiles(best.line.miles)!;
       return { rank: i + 1, city: c.name, country: c.country, line: best.line, why: `${label} · ${TIER_WORD[tier]}` };
     }

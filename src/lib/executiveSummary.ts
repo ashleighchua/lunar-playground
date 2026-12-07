@@ -297,7 +297,7 @@ export function generateSynthesis(
   if (sunMoonHarmony && sunRisingHarmony) {
     return `Your three core placements flow together naturally. The ${sunEssence.quality} identity you're building finds emotional support from your ${moonEssence.quality} inner world, while your ${risingEssence.quality} presence gives others an authentic glimpse of who you are. When you're in alignment, there's an ease to how you move through the world.`;
   } else if (!sunMoonHarmony && !sunRisingHarmony) {
-    return `Your three core placements create productive tension. Your ${sunEssence.quality} drive to ${sunEssence.verb} meets a ${moonEssence.quality} emotional landscape and a ${risingEssence.quality} outer presence, each pulling in different directions. This isn't a flaw; it's range. You contain multitudes, and learning to honor each part is your ongoing work.`;
+    return `Your three core placements create productive tension. Your ${sunEssence.quality} drive to ${sunEssence.verb} meets a ${moonEssence.quality} emotional landscape and a ${risingEssence.quality} outer presence, each pulling in different directions. That's range. You contain multitudes, and learning to honor each part is your ongoing work.`;
   } else {
     return `Your chart holds both harmony and creative tension. Your ${sunEssence.quality} core ${sunMoonHarmony ? 'suits' : 'challenges'} your ${moonEssence.quality} inner world, while your ${risingEssence.quality} presence ${sunRisingHarmony ? 'reflects' : 'contrasts with'} your deeper nature. This complexity gives you flexibility, and you can adapt to many situations while staying true to yourself.`;
   }

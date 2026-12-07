@@ -370,7 +370,7 @@ export const moonPhaseFelt: Record<string, { name: string; feeling: string }> = 
   },
   'Waning Crescent': {
     name: 'Waning Crescent',
-    feeling: `The energy is turning inward. Rest is not optional; it is preparation. The old cycle is ending and the new one has not yet begun. Be gentle with yourself.`,
+    feeling: `The energy is turning inward. Rest is preparation. The old cycle is ending and the new one has not yet begun. Be gentle with yourself.`,
   },
 };
 

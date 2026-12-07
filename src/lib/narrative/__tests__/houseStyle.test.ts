@@ -102,6 +102,14 @@ describe('AI tells', () => {
     expect(findStyleViolations('You lead with taste rather than force. People may notice.')).toEqual([]);
   });
 
+  it('catches the softer contrasts the Box Hill test run still produced', () => {
+    // Both are verbatim from the 2026-12-07 test run.
+    expect(findAiTells("In Kyoto, being likable and having good taste isn't incidental, it's part of your reputation here.")[0].reason).toMatch(/isn't X, it's Y/);
+    const tails = findStyleViolations("It's a city that rewards grace, not pushiness. You lead with charm, not force.").map((v) => v.reason);
+    expect(tails.some((r) => r.includes('", not X"'))).toBe(true);
+    expect(findStyleViolations('It is a reflective tool, not a verdict.')).toEqual([]);
+  });
+
   it('feeds into findStyleViolations so narration retries on them', () => {
     expect(findStyleViolations('Embrace the energy here.').some((v) => v.reason === 'uses AI-sounding vocabulary')).toBe(true);
   });

@@ -28,7 +28,7 @@ describe('buildShortVersion', () => {
   it("answers each theme the client chose with the city whose line fits it best, from facts only", () => {
     const sv = buildShortVersion(['love'], facts(cities), { hasNatalChart: false });
     expect(sv.answers[0]).toBe('For love, look at Bali first: Venus on your Descendant, about 40 miles away.');
-    expect(sv.ranking.map((r) => r.city)).toEqual(['Bali', 'Prague', 'Kyoto']);
+    expect(sv.ranking.map((r) => r.city)).toEqual(['Bali', 'Kyoto', 'Prague']);
     expect(sv.ranking[0].why).toBe('Love & Relationships · strong');
   });
 
@@ -36,6 +36,23 @@ describe('buildShortVersion', () => {
     const sv = buildShortVersion(['love'], facts(cities), { hasNatalChart: false });
     expect(sv.answers.some((a) => a.startsWith('Your closest line overall is Jupiter on your Ascendant, about 4 miles away in Prague'))).toBe(true);
     expect(sv.ranking.find((r) => r.city === 'Prague')!.why).toMatch(/^Not a love line/);
+  });
+
+  it('counts Venus on the Midheaven as an indirect love line, ranked below a direct one (the Box Hill case)', () => {
+    const boxHill = [
+      city('Kyoto', [['Venus', 'MC', 105]]),
+      city('Chiang Mai', [['Mars', 'AC', 1]]),
+      city('Prague', [['Jupiter', 'AC', 4]]),
+      city('Tbilisi', [['Venus', 'AC', 85]]),
+    ];
+    const sv = buildShortVersion(['love'], facts(boxHill), { hasNatalChart: false });
+    expect(sv.answers[0]).toBe(
+      'For love, look at Tbilisi first: Venus on your Ascendant, about 85 miles away. Kyoto is next, with Venus on your Midheaven, about 105 miles away, which brings love through your public life.',
+    );
+    expect(sv.ranking.slice(0, 2).map((r) => [r.city, r.why])).toEqual([
+      ['Tbilisi', 'Love & Relationships · strong'],
+      ['Kyoto', 'Love through your public life · strong'],
+    ]);
   });
 
   it('says plainly when no city has a line for a theme, instead of inventing one', () => {

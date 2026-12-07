@@ -137,7 +137,7 @@ export const decisionReframe: Record<string, string> = {
   Virgo: "Imperfect action beats perfect paralysis. You can course-correct, but only if you start moving.",
   Libra: "Choosing is not the same as closing doors forever. Most decisions are more reversible than they feel.",
   Scorpio: "Not every choice is life-or-death. Some things can just be... choices. Let some decisions be light.",
-  Sagittarius: "Commitment isn't a cage; it's a launchpad. The best adventures require saying no to some things.",
+  Sagittarius: "Commitment can be a launchpad. The best adventures require saying no to some things.",
   Capricorn: "Not every decision needs to be strategic. Sometimes the right choice is just the one that makes you come alive.",
   Aquarius: "Being different isn't always better. Sometimes the conventional path exists because it genuinely works.",
   Pisces: "Your intuition is real, but so is reality. The best decisions honor both your inner knowing and outer circumstances.",
