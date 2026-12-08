@@ -210,7 +210,7 @@ export const deepRestNeeds: Record<string, string> = {
   Libra: "When you're running on empty, you need beauty and harmony without effort, environments and people who are already peaceful. You can't create balance when you have none.",
   Scorpio: "When you're running on empty, you need significant solitude for emotional processing, plus at least one person who can hold space for your full intensity without flinching.",
   Sagittarius: "When you're running on empty, you need to reconnect with meaning. Not productivity, meaning. What makes life worth living for you? Return there.",
-  Capricorn: "When you're running on empty, you need to remember that your worth isn't tied to achievement. Rest is not laziness; it's maintenance on the machine that does the achieving.",
+  Capricorn: "When you're running on empty, you need to remember that your worth isn't tied to achievement. Rest is maintenance on the machine that does the achieving.",
   Aquarius: "When you're running on empty, you need extended freedom from expectation: social, emotional, practical. Space to exist without being anything for anyone.",
   Pisces: "When you're running on empty, you need boundaries (yes, really) plus transcendent experiences. Protect yourself from absorbing more while releasing what you've already absorbed.",
 };
@@ -225,7 +225,7 @@ export const restMistakes: Record<string, string> = {
   Libra: "Prioritizing others' rest over your own, or avoiding rest because it requires making choices for yourself.",
   Scorpio: "Brooding instead of processing, or isolating so long you lose perspective. Depth requires occasional surfacing.",
   Sagittarius: "Escaping instead of restoring. Travel, substances, endless content: if it's running from rather than returning to, it's not rest.",
-  Capricorn: "Telling yourself you'll rest 'after this next thing.' There's always a next thing. Rest is not a reward; it's a requirement.",
+  Capricorn: "Telling yourself you'll rest 'after this next thing.' There's always a next thing. Rest is a requirement, and you're allowed it before you've earned it.",
   Aquarius: "Intellectualizing your need for rest instead of actually resting. Understanding why you're tired doesn't make you less tired.",
   Pisces: "Using rest as escape from reality rather than restoration for reality. You have to come back eventually.",
 };

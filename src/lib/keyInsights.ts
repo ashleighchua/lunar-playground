@@ -45,7 +45,7 @@ export const operatingSystemInsights: Record<string, Record<string, string>> = {
     Scorpio: "Curious mind, probing heart. You can go deeper than most, so don't stay on the surface.",
     Sagittarius: "You gather information; you seek meaning. Together, they make you a natural teacher.",
     Capricorn: "Ideas need structure to become real. You have both, so build something with your thoughts.",
-    Aquarius: "You're wired for innovation. Your unconventional thinking isn't a bug, it's your purpose.",
+    Aquarius: "You're wired for innovation. Your unconventional thinking is part of your purpose.",
     Pisces: "Logical and intuitive, analytical and imaginative. Let both halves of your brain lead.",
   },
   Cancer: {
@@ -198,14 +198,14 @@ export const emotionalPatternInsights: Record<ZodiacSign, string> = {
   Taurus: "You need time to process feelings. Your slow emotional rhythm is wisdom, not avoidance.",
   Gemini: "You think about feelings rather than feel them directly. Both paths to understanding are valid.",
   Cancer: "You feel everything strongly. Your emotional sensitivity is your greatest strength when honored.",
-  Leo: "Your emotions want expression and witness. Sharing how you feel isn't weakness; it's courage.",
+  Leo: "Your emotions want expression and witness. Sharing how you feel takes courage.",
   Virgo: "You analyze your emotions carefully. Sometimes feelings just need to be felt, not fixed.",
   Libra: "You seek emotional equilibrium. Remember that all feelings, including difficult ones, are welcome.",
   Scorpio: "You feel with extraordinary intensity. This depth is a gift, so don't try to make yourself smaller.",
   Sagittarius: "You process emotions through meaning-making. Finding the lesson helps you move forward.",
   Capricorn: "You may delay emotions for productivity. Schedule time for the feelings you're postponing.",
   Aquarius: "You observe your emotions from a distance. This perspective helps, but don't forget to feel.",
-  Pisces: "You absorb emotions from everywhere. Regular boundaries aren't walls; they're survival.",
+  Pisces: "You absorb emotions from everywhere. Regular boundaries are how you survive.",
 };
 
 // Relationship Blueprint Key Insights (based on Venus/Moon)
@@ -228,7 +228,7 @@ export const relationshipInsights: Record<ZodiacSign, string> = {
 export const workInsights: Record<ZodiacSign, string> = {
   Aries: "You're built to start things and lead the charge. Make sure you have finishers on your team.",
   Taurus: "You build things that last through patient persistence. Trust your timeline.",
-  Gemini: "You're meant to communicate, connect, and share ideas. Variety isn't distraction; it's fuel.",
+  Gemini: "You're meant to communicate, connect, and share ideas. Variety is fuel for you.",
   Cancer: "You create safe spaces for others to thrive. Your care is leadership.",
   Leo: "You're here to shine and inspire. Your visibility serves others, so don't dim yourself.",
   Virgo: "You improve everything you touch. Apply your standards with compassion, especially to yourself.",
@@ -285,7 +285,7 @@ export function getTakeawaysInsight(sunSign: string, moonSign: string | null): s
     return `Your inner and outer selves support each other naturally. When you're aligned, you move through the world with ease. Notice what that alignment feels like.`;
   }
 
-  return `Your inner world and outer expression create productive tension. This isn't a problem to solve; it's a range to inhabit. You contain more than most.`;
+  return `Your inner world and outer expression create productive tension. Think of it as a range to live in, more than a problem to solve. You contain more than most.`;
 }
 
 function getElement(sign: ZodiacSign): string {

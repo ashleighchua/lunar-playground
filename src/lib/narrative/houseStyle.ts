@@ -33,9 +33,11 @@ HOUSE STYLE (the reading is sold as written by a person; these keep it sounding 
 - Never say or imply what the client is planning, weighing or moving for (a job, a partner, a career move) unless the prompt states it as a fact. Their reasons shape tone only.
 - Plain text only: no HTML, no markdown, no escape sequences.
 - Sound like Ashleigh talking to a friend: plain words, short sentences, say the thing directly. No warm-up openers ("Here's the thing", "It's worth noting"), no summing up what you just said.
-- Don't build sentences on a contrast ("not just X, but Y", "it isn't about X, it's about Y", "less X, more Y"). State the point itself.
+- Don't build sentences on a contrast ("not just X, but Y", "it isn't about X, it's about Y", "X isn't Y, it's Z", "less X, more Y", "rewards grace, not pushiness"). State the point itself.
 - Don't use these words: delve, tapestry, unlock, journey, navigate, embrace, resonate, cosmic, truly, deeply, quietly. They read as machine-written.
-- Avoid lists of three ("warmth, depth, and connection"). One or two specific things beat three vague ones.`;
+- Avoid lists of three ("warmth, depth, and connection"). One or two specific things beat three vague ones.
+- Use "rather than" at most once in a piece.
+- Match certainty to the line. Close and strong lines get plain statements ("you'll notice"), not "you may likely tend to". At most two hedge words (may, might, likely, tend to, could, perhaps) in a piece.`;
 
 /**
  * Phrases that make prose read as machine-written (from the deslop catalogue,
@@ -52,6 +54,8 @@ export const AI_TELLS: { pattern: RegExp; reason: string }[] = [
   { pattern: /\b(here[’']?s the thing|let that sink in|it[’']?s worth noting|in conclusion)\b/i, reason: 'uses a filler phrase' },
   { pattern: /\bnot (just|only|merely) [^.!?]{1,70}?\bbut\b/i, reason: 'builds the sentence on a "not just X but Y" contrast' },
   { pattern: /\b(isn[’']?t|is not|it[’']?s not) about [^.!?]{1,70}?[.,;:]\s*it[’']?s about\b/i, reason: "builds the sentence on an \"it isn't about X, it's about Y\" contrast" },
+  // "Freedom isn't a luxury; it's oxygen." / "being likable isn't incidental, it's part of your reputation"
+  { pattern: /\b(isn[’']?t|is not|aren[’']?t|are not)\b[^.!?;]{1,60}?[,;]\s*(it|they|this|that)(['’]s|['’]re| is| are)\b/i, reason: "builds the sentence on an \"isn't X, it's Y\" contrast" },
   // Only as a sentence opener ("Whether you're X or Y, ..."); mid-sentence "whether you're" is plain English.
   { pattern: /(?:^|[.!?]\s+|["'`]\s*)Whether you[’']?re\b/, reason: 'opens with a "whether you\'re X or Y" hedge' },
 ];
@@ -181,6 +185,16 @@ export function findStyleViolations(text: string, ctx: StyleContext = {}): Style
   if (intent) violations.push({ text: intent[0], reason: "states the client's plans or reasons as fact; their reasons shape tone only" });
 
   violations.push(...findAiTells(text));
+
+  // The Box Hill run (2026-11) used "rather than" 36 times and ~50 hedges in one report.
+  const ratherThan = text.match(/\brather than\b/gi)?.length ?? 0;
+  if (ratherThan > 1) violations.push({ text: `"rather than" x${ratherThan}`, reason: 'leans on "rather than" contrasts; use it at most once' });
+  // "It's a city that rewards grace, not pushiness." One is a choice; a habit of them reads as generated.
+  const notTails = text.match(/,\s+not\s+(?!just\b|only\b)[^,.!?;]{1,30}[.!?]/gi)?.length ?? 0;
+  if (notTails > 1) violations.push({ text: `", not X." x${notTails}`, reason: 'ends sentences on ", not X" contrasts; state the point and drop the foil' });
+  const hedges = text.match(/\b(may|might|likely|tends? to|could|perhaps)\b/gi)?.length ?? 0;
+  const allowed = Math.max(2, paragraphs.length * 2);
+  if (hedges > allowed) violations.push({ text: `${hedges} hedge words`, reason: `hedges too much (${hedges}); say strong lines plainly and keep to ${allowed} or fewer` });
 
   return violations;
 }

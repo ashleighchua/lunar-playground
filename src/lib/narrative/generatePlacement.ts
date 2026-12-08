@@ -25,12 +25,16 @@ import { HOUSE_STYLE_RULES, findStyleViolations, styleRetryNote, type StyleViola
  */
 
 const PLACEMENT_SCHEMA = z.object({
-  body: z.string().describe('2-4 sentences on what this placement means for the client in this city.'),
-  whatToDo: z.string().describe('1-2 sentences of concrete, practical guidance for engaging with this placement here.'),
+  body: z
+    .string()
+    .describe(
+      '2-3 sentences, at most 60 words, on what this line means for the client in this city. Start with what they will notice. Do not define the planet or the angle (the report explains them once on its own page) and do not mention the distance (it is printed on the card).',
+    ),
+  whatToDo: z.string().describe('1-2 sentences, at most 40 words: one concrete thing to do or try here.'),
   reflect: z
     .string()
     .describe(
-      '1 open-ended question inviting the client to notice this in their own experience of the place — a genuine question to sit with, not another instruction or a restated fact.'
+      '1 open-ended question, at most 25 words, inviting the client to notice this in their own experience of the place: a genuine question to sit with, not another instruction or a restated fact.'
     ),
 });
 
@@ -42,7 +46,8 @@ STRICT RULES — breaking any of these makes the reading wrong, not just stylist
 - Only reference the ONE planet+angle placement given in the facts below. Do not name any other planet, sign, house, or angle, even in passing.
 - Do not hedge ("might," "could," "perhaps") — state what this placement means directly and specifically.
 - Write in second person, warm but direct, psychologically grounded — not generic horoscope language.
-- Write for someone with no astrology background. If a term they might not know comes up (house, angle, retrograde, etc.), explain what it means in plain words right where you use it — don't assume prior knowledge, and don't lean on jargon to sound authoritative.
+- Write for someone with no astrology background, in plain words. The report already explains every planet and angle on its own page, so don't define them here ("Venus is the planet of...", "The Midheaven is..."); say what this line means for this person in this place.
+- Keep to the word limits. Every sentence should tell them something new.
 - reflect is an actual open-ended question, not a restated instruction — something they answer for themselves, not something you answer for them. It must not name any other planet, sign, house, or angle.
 - Frame this as a pattern worth noticing about themselves in this place, not a verdict — invite their own reflection rather than declaring a fixed truth.
 - You may use ordinary astrological adjectives (mercurial, jovial, saturnine, etc.) as color/tone without that counting as a placement claim.`;

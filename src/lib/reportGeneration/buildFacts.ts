@@ -86,12 +86,18 @@ function computeCityLineActivations(lat: number, lon: number, lines: AstroLine[]
   return activations;
 }
 
+/**
+ * The cities a report covers when the customer didn't name their own.
+ * Spread out (cityScorer.ts pickSpreadCities): plain top-N clustered on one
+ * stretch of one line, e.g. Manchester, Birmingham and Edinburgh for a
+ * career report, which reads as one place three times.
+ */
 function rankTopCities(themes: ThemeName[], lines: AstroLine[], limit: number) {
   const cities = citiesData as CityData[];
   if (themes.length > 1) {
-    return scoreCitiesForCombinedThemes(cities, lines, themes.map((t) => LIFE_THEMES[t]), limit);
+    return scoreCitiesForCombinedThemes(cities, lines, themes.map((t) => LIFE_THEMES[t]), limit, true);
   }
-  return scoreCitiesForTheme(cities, lines, LIFE_THEMES[themes[0]], limit);
+  return scoreCitiesForTheme(cities, lines, LIFE_THEMES[themes[0]], limit, true);
 }
 
 /**
