@@ -1192,6 +1192,16 @@ main.page > .reflect-box { margin-top: 5mm; padding: 4mm 5mm; }
 .closing-italic { font-family: var(--serif); font-weight: 300; font-size: 19pt; line-height: 1.3; text-align: center; color: var(--ink); margin: 8mm 6mm 5mm; }
 .closing-italic i { color: var(--clay-deep); }
 
+/* ---------- keep closing pieces with what they close ----------
+   A bottom-line card, the end of a table or the "go deeper" box alone on a
+   page read as leftovers (Ashleigh's own sample, 2026-12-08). Ask Chrome to
+   carry the previous block over with them instead. */
+.bottom-line, .deeper-box, .closing-italic { break-before: avoid; }
+.lines-table tr, .lines-table thead { break-inside: avoid; }
+.lines-table { break-inside: avoid; }
+/* A heading never ends a page; it goes with the block it introduces. */
+h2, h3, .sub-title, .section-title, .orn, .eyebrow { break-after: avoid; }
+
 /* ---------- the short version ---------- */
 .short-version .answers p { margin: 0 0 3mm; }
 .short-version .answers p:not(.lede) { font-size: 10.6pt; color: var(--ink); }
