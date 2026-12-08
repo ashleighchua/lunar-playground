@@ -170,7 +170,7 @@ export async function narrateOrder(input: RelocationOrderInput, facts: OrderFact
   if ((input.reportTier === 'combined' || input.reportTier === 'natal-only') && facts.identityFacts && facts.perPlanetIdentityFacts) {
     const introResult = await generateSection({
       payload: facts.identityFacts,
-      promptTemplate: `Write a short (3-4 sentence) introduction to the client's birth chart, previewing the overall pattern across the placements below.${addressNote}${motivationContext(input)}${natalMotivationContext(input)}`,
+      promptTemplate: `Write a short (2-3 sentence, at most 60 words) introduction to the client's birth chart: the overall pattern in everyday words, as in which parts of life the chart leans on. Don't walk through the placements or list houses one by one; the pages that follow do that.${addressNote}${motivationContext(input)}${natalMotivationContext(input)}`,
       tier: modelTier,
       style,
     });
@@ -188,7 +188,7 @@ export async function narrateOrder(input: RelocationOrderInput, facts: OrderFact
         const label = fact.type === 'planet-placement' ? fact.planet : 'Ascendant';
         const result = await generateSection({
           payload,
-          promptTemplate: `Write a short (2-3 sentence) description of what this single placement means for the client.${addressNote} This payload contains only ONE placement — do not mention any other planet, sign, house, or angle, including a sign's traditional ruling planet or any other astrological association not listed in the facts below.`,
+          promptTemplate: `Write a short (2-3 sentence, at most 55 words) description of what this single placement means for the client.${addressNote} This payload contains only ONE placement — do not mention any other planet, sign, house, or angle, including a sign's traditional ruling planet or any other astrological association not listed in the facts below.`,
           tier: modelTier,
           style,
         });
@@ -216,7 +216,7 @@ export async function narrateOrder(input: RelocationOrderInput, facts: OrderFact
         if (FLAT_DESCRIPTION_LABELS.has(label)) {
           const result = await generateSection({
             payload,
-            promptTemplate: `Write a short (2-3 sentence) description of what this single placement means for the client.${addressNote} This payload contains only ONE placement — do not mention any other planet, sign, house, or angle, including a sign's traditional ruling planet or any other astrological association not listed in the facts below.`,
+            promptTemplate: `Write a short (2-3 sentence, at most 55 words) description of what this single placement means for the client.${addressNote} This payload contains only ONE placement — do not mention any other planet, sign, house, or angle, including a sign's traditional ruling planet or any other astrological association not listed in the facts below.`,
             tier: modelTier,
             style,
           });

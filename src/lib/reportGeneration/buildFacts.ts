@@ -3,13 +3,13 @@ import { calculateRelocatedHouses, type RelocatedChart } from '../houses';
 import { calculatePlanetLines, type AstroLine } from '../astrocartography/lineCalculator';
 import {
   scoreCitiesForTheme,
-  scoreCitiesForCombinedThemes,
+  pickCitiesForThemes,
   distanceToLine,
   MILES_PER_DEGREE,
   type CityData,
   type LineActivation,
 } from '../astrocartography/cityScorer';
-import { LIFE_THEMES, type ThemeName } from '../astrocartography/themes';
+import { LIFE_THEMES, reportThemeWeights, type ThemeName } from '../astrocartography/themes';
 import {
   buildBirthChartIdentityFacts,
   buildRelocatedHouseShiftFacts,
@@ -93,11 +93,17 @@ function computeCityLineActivations(lat: number, lon: number, lines: AstroLine[]
  * career report, which reads as one place three times.
  */
 function rankTopCities(themes: ThemeName[], lines: AstroLine[], limit: number) {
-  const cities = citiesData as CityData[];
+  // Rising/setting (AC/DC) lines bunch together toward the poles, so a city
+  // above ~60 degrees sits near most of them and scores as "close" to
+  // everything: Anchorage came up for Ashleigh's love + career sample within
+  // 371 miles of nine lines. Automatic picks stay below that; a city the
+  // customer names is never filtered.
+  const cities = (citiesData as CityData[]).filter((c) => Math.abs(c.lat) <= 60);
   if (themes.length > 1) {
-    return scoreCitiesForCombinedThemes(cities, lines, themes.map((t) => LIFE_THEMES[t]), limit, true);
+    // One guaranteed city per theme before the blend fills the rest (pickCitiesForThemes).
+    return pickCitiesForThemes(cities, lines, themes.map((t) => reportThemeWeights(t)), limit);
   }
-  return scoreCitiesForTheme(cities, lines, LIFE_THEMES[themes[0]], limit, true);
+  return scoreCitiesForTheme(cities, lines, reportThemeWeights(themes[0]), limit, true);
 }
 
 /**

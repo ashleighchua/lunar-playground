@@ -1,8 +1,9 @@
 import { generateObject } from 'ai';
+import { formatRetryNote } from './formatRetry';
 import { z } from 'zod';
 import type { FactsPayload } from '../reportFacts/types';
 import { checkGrounding, type GroundingViolation } from './groundingCheck';
-import { HOUSE_STYLE_RULES } from './houseStyle';
+import { HOUSE_STYLE_RULES, findStyleViolations, styleRetryNote, type StyleViolation } from './houseStyle';
 import type { ModelTier } from './generateSection';
 
 /**
@@ -26,13 +27,13 @@ import type { ModelTier } from './generateSection';
  */
 
 const LIFE_AREA_INSIGHT_SCHEMA = z.object({
-  pattern: z.string().describe('2-3 sentences: what this placement means for the client in this specific life area.'),
-  watchFor: z.string().describe('1-2 sentences: the trap or blind spot this placement tends to create here.'),
-  practice: z.string().describe('1 sentence: one concrete, specific thing the client can actually do about it.'),
+  pattern: z.string().describe('2-3 sentences, at most 60 words: what this placement means for the client in this specific life area, in everyday terms.'),
+  watchFor: z.string().describe('1-2 sentences, at most 35 words: the trap or blind spot this placement tends to create here.'),
+  practice: z.string().describe('1 sentence, at most 30 words: one concrete, specific thing the client can actually do about it.'),
   reflect: z
     .string()
     .describe(
-      '1 open-ended question inviting the client to notice this pattern in their own life — a genuine question to sit with, not another instruction or a restated fact.'
+      '1 open-ended question, at most 25 words, inviting the client to notice this pattern in their own life: a genuine question to sit with, not another instruction or a restated fact.'
     ),
 });
 
@@ -63,6 +64,8 @@ export interface GenerateLifeAreaInsightResult {
   attempts: number;
   heldForReview: boolean;
   lastViolations?: GroundingViolation[];
+  /** House-style problems still present after retries; reported, never a hold. */
+  styleViolations?: StyleViolation[];
 }
 
 const MODEL_BY_TIER: Record<ModelTier, string> = {
@@ -82,24 +85,53 @@ export async function generateLifeAreaInsight(options: GenerateLifeAreaInsightOp
 
   let attempts = 0;
   let lastViolations: GroundingViolation[] | undefined;
+  let lastStyle: StyleViolation[] = [];
+  let fallback: LifeAreaInsightObject | null = null; // grounded but off-style, same pattern as generatePlacement.ts
+
+  let formatNote = '';
 
   while (attempts <= maxRetries) {
     attempts++;
 
-    const { object } = await generateObject({
-      model,
-      instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
-      schema: LIFE_AREA_INSIGHT_SCHEMA,
-      prompt,
-    });
+    // Retries used to resend the identical prompt; feed back what failed (grounding and house style).
+    const retryNote =
+      (lastViolations?.length
+        ? `\n\nYOUR PREVIOUS ATTEMPT FAILED THE GROUNDING CHECK. Do not repeat these:\n${lastViolations.map((v) => `- "${v.sentence}": ${v.reason}`).join('\n')}`
+        : '') + styleRetryNote(lastStyle);
+
+    let object: LifeAreaInsightObject;
+    try {
+      ({ object } = await generateObject({
+        model,
+        instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
+        schema: LIFE_AREA_INSIGHT_SCHEMA,
+        prompt: prompt + retryNote + formatNote,
+      }));
+    } catch (e) {
+      // A format mismatch is a failed attempt, not a failed order (formatRetry.ts).
+      const note = formatRetryNote(e);
+      if (note === null) throw e;
+      formatNote = note;
+      continue;
+    }
+    formatNote = '';
 
     const combinedProse = `${object.pattern}\n${object.watchFor}\n${object.practice}\n${object.reflect}`;
     const check = checkGrounding(combinedProse, payload);
-    if (check.grounded) {
-      return { insight: object, attempts, heldForReview: false };
+    if (!check.grounded) {
+      lastViolations = check.violations;
+      lastStyle = [];
+      continue;
     }
-    lastViolations = check.violations;
+    lastViolations = undefined;
+    lastStyle = findStyleViolations(combinedProse);
+    if (lastStyle.length === 0) return { insight: object, attempts, heldForReview: false };
+    fallback ??= object;
   }
 
+  if (fallback) {
+    const combined = `${fallback.pattern}\n${fallback.watchFor}\n${fallback.practice}\n${fallback.reflect}`;
+    return { insight: fallback, attempts, heldForReview: false, styleViolations: findStyleViolations(combined) };
+  }
   return { insight: null, attempts, heldForReview: true, lastViolations };
 }

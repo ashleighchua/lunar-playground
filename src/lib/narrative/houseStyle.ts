@@ -37,6 +37,7 @@ HOUSE STYLE (the reading is sold as written by a person; these keep it sounding 
 - Don't use these words: delve, tapestry, unlock, journey, navigate, embrace, resonate, cosmic, truly, deeply, quietly. They read as machine-written.
 - Avoid lists of three ("warmth, depth, and connection"). One or two specific things beat three vague ones.
 - Use "rather than" at most once in a piece.
+- Talk about life areas in everyday words. Mention a house number at most once in a piece, always with what it means ("your 3rd house, the part of your chart about how you talk and think"), and never list house numbers together ("the 2nd, 3rd and 11th").
 - Match certainty to the line. Close and strong lines get plain statements ("you'll notice"), not "you may likely tend to". At most two hedge words (may, might, likely, tend to, could, perhaps) in a piece.`;
 
 /**
@@ -185,6 +186,12 @@ export function findStyleViolations(text: string, ctx: StyleContext = {}): Style
   if (intent) violations.push({ text: intent[0], reason: "states the client's plans or reasons as fact; their reasons shape tone only" });
 
   violations.push(...findAiTells(text));
+
+  // Ashleigh's own natal sample (2026-12-08) opened with "your third house (Sun, Jupiter, Uranus)... your
+  // second house (Mercury, Venus, Neptune)..." and summed up with "the 2nd, 3rd, and 11th".
+  const houseRefs = text.match(/\b(\d{1,2}(st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) house\b/gi)?.length ?? 0;
+  const houseList = /\b\d{1,2}(st|nd|rd|th),\s*(the\s+)?\d{1,2}(st|nd|rd|th)\b/i.test(text);
+  if (houseList || houseRefs > 2) violations.push({ text: houseList ? 'a list of house numbers' : `${houseRefs} house numbers`, reason: 'leans on house numbers; name the life area in everyday words and mention a house at most once' });
 
   // The Box Hill run (2026-11) used "rather than" 36 times and ~50 hedges in one report.
   const ratherThan = text.match(/\brather than\b/gi)?.length ?? 0;

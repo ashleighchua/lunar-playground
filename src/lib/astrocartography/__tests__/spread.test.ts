@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { pickSpreadCities, kmBetween, type ScoredCity } from '../cityScorer';
+import { pickSpreadCities, pickCitiesForThemes, kmBetween, type ScoredCity } from '../cityScorer';
+import type { AstroLine } from '../lineCalculator';
 
 function c(name: string, lat: number, lon: number, totalScore: number): ScoredCity {
   return { name, country: name, lat, lon, population: 1, totalScore, activationCount: 1, lineActivations: [], bestActivation: null };
@@ -38,5 +39,26 @@ describe('pickSpreadCities', () => {
   it('measures real distances', () => {
     expect(Math.round(kmBetween(ranked[0], ranked[1]))).toBeGreaterThan(100);
     expect(Math.round(kmBetween(ranked[0], ranked[1]))).toBeLessThan(130);
+  });
+});
+
+describe('pickCitiesForThemes', () => {
+  // Two straight north-south lines: a strong career line (Saturn MC) at lon 0 and a love line (Venus DC) at lon 100.
+  const meridian = (planet: string, angle: string, lon: number): AstroLine =>
+    ({ planet, angle, points: Array.from({ length: 121 }, (_, i) => ({ lat: -60 + i, lon })) }) as unknown as AstroLine;
+  const lines = [meridian('Saturn', 'MC', 0), meridian('Venus', 'DC', 100)];
+  const cities = [
+    { name: 'CareerA', country: 'X', lat: 50, lon: 0.1, population: 1 },
+    { name: 'CareerB', country: 'X', lat: 20, lon: 0.2, population: 1 },
+    { name: 'CareerC', country: 'X', lat: -10, lon: 0.1, population: 1 },
+    { name: 'LoveA', country: 'Y', lat: 30, lon: 101, population: 1 },
+  ];
+  const career = [{ planet: 'Saturn', angle: 'MC' as const, weight: 1 }];
+  const love = [{ planet: 'Venus', angle: 'DC' as const, weight: 0.5 }];
+
+  it('gives every chosen theme at least one city, even when another theme scores higher everywhere', () => {
+    const names = pickCitiesForThemes(cities, lines, [love, career], 3).map((c) => c.name);
+    expect(names).toContain('LoveA');
+    expect(names).toHaveLength(3);
   });
 });

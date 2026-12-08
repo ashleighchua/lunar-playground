@@ -70,6 +70,26 @@ export const THEME_LABELS: Record<ThemeName, string> = {
   adventure: 'Adventure & Freedom',
 };
 
+/**
+ * Lines that serve a theme indirectly, on top of LIFE_THEMES, at a lower
+ * weight. Venus on the Midheaven or IC is still a Venus line: the Box Hill
+ * Fiverr ranking put Kyoto (Venus MC) second for love, and Ashleigh's own
+ * chart has Venus MC 5 miles from Portland. Used by the report's automatic
+ * city pick and its "short version"; LIFE_THEMES itself (the free tool's
+ * scoring) is unchanged.
+ */
+export const SECONDARY_THEME_LINES: Partial<Record<ThemeName, (ThemeWeight & { angle: AstroAngle; label: string })[]>> = {
+  love: [
+    { planet: 'Venus', angle: 'MC', weight: 0.4, label: 'Love through your public life' },
+    { planet: 'Venus', angle: 'IC', weight: 0.4, label: 'Love through home and family' },
+  ],
+};
+
+/** LIFE_THEMES plus the theme's secondary lines, for the report's city pick. */
+export function reportThemeWeights(theme: ThemeName): ThemeWeight[] {
+  return [...LIFE_THEMES[theme], ...(SECONDARY_THEME_LINES[theme] ?? [])];
+}
+
 export function isThemeName(value: string): value is ThemeName {
   return value in LIFE_THEMES;
 }
