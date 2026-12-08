@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderNextSteps, buildTocEntries, type CitySection, type ReportContent } from './template';
 
-function city(name: string, whatToDo: string[]): CitySection {
+function city(name: string, whatToDo: string[], planet: CitySection['placements'][number]['planet'] = 'Venus'): CitySection {
   return {
     name,
     country: 'Testland',
@@ -9,22 +9,36 @@ function city(name: string, whatToDo: string[]): CitySection {
     tagline: '',
     badges: [],
     intro: '',
-    placements: whatToDo.map((w) => ({ planet: 'Venus', angle: 'DC', header: 'VENUS ON DESCENDANT', body: '', whatToDo: w, reflect: '' })),
+    placements: whatToDo.map((w) => ({ planet, angle: 'DC', header: 'VENUS ON DESCENDANT', body: '', whatToDo: w, reflect: '' })),
     combinedEnergy: [],
     bottomLine: '',
   };
 }
 
 describe('renderNextSteps (relocation)', () => {
-  it("reuses each city's first grounded whatToDo verbatim and nothing else from the placements", () => {
-    const html = renderNextSteps([city('Lisbon', ['Walk the river at sunset.', 'Second step.']), city('Porto', ['Book a cooking class.'])]);
-    expect(html).toContain('<strong>Lisbon:</strong> Walk the river at sunset.');
-    expect(html).toContain('<strong>Porto:</strong> Book a cooking class.');
-    expect(html).not.toContain('Second step.');
+  it("groups cities by their main line's planet, one experiment per side, cities named in report order", () => {
+    const html = renderNextSteps([
+      city('Portland', ['x'], 'Venus'),
+      city('Punta del Este', ['x'], 'Saturn'),
+      city('Paramaribo', ['x'], 'Saturn'),
+    ]);
+    expect(html).toContain('<strong>Being liked for your taste and warmth</strong> <span class="try-cities">(Portland)</span>');
+    expect(html).toContain('<strong>Being respected for solid, finished work</strong> <span class="try-cities">(Punta del Este, Paramaribo)</span>');
+    expect(html).toContain('Pick one experiment');
   });
 
-  it('escapes the reused prose', () => {
-    expect(renderNextSteps([city('A', ['Try <b>this</b> & that'])])).toContain('Try &lt;b&gt;this&lt;/b&gt; &amp; that');
+  it("doesn't reuse the city pages' \"what to do here\" lines, which mean doing it in the city", () => {
+    expect(renderNextSteps([city('Lisbon', ['Walk the river at sunset.'])])).not.toContain('Walk the river');
+  });
+
+  it('says so when every city brings out the same side, instead of offering a choice', () => {
+    const html = renderNextSteps([city('A', ['x'], 'Saturn'), city('B', ['x'], 'Saturn')]);
+    expect(html).toContain('All your cities bring out the same side of you');
+    expect(html).not.toContain('Pick one experiment');
+  });
+
+  it('escapes city names', () => {
+    expect(renderNextSteps([city('A & <B>', ['x'])])).toContain('A &amp; &lt;B&gt;');
   });
 
   it('renders nothing, and adds no ToC row, when no city has a full placement', () => {
