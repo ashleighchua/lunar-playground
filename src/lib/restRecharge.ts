@@ -1,7 +1,7 @@
 // Rest & Recharge content based on Moon sign (emotional needs) and element
 
 export const restStyle: Record<string, string> = {
-  Aries: `You recharge through movement and action, not passive rest. Sitting still when you're depleted often makes it worse. You need to burn off the stagnant energy before you can truly relax.
+  Aries: `You recharge through movement and action, not passive rest. Sitting still when you're depleted often makes it worse. You need to burn off the stagnant energy before you can properly relax.
 
 Your kind of rest looks like: a hard workout, a spontaneous adventure, starting a new project that excites you. It's active recovery, not stillness.`,
 
@@ -152,7 +152,7 @@ export const quickResets: Record<string, string[]> = {
   ],
   Leo: [
     "Do something purely for joy, not productivity",
-    "Reach out to someone who truly sees you",
+    "Reach out to someone who really sees you",
     "Create something small, just for you",
     "Celebrate a small win you've been ignoring",
   ],
@@ -201,18 +201,18 @@ export const quickResets: Record<string, string[]> = {
 };
 
 export const deepRestNeeds: Record<string, string> = {
-  Aries: "When truly depleted, you need extended time for physical recovery plus something to genuinely look forward to. Rest alone isn't enough. You need rest WITH anticipation.",
-  Taurus: "When truly depleted, you need to return to basics: sleep, food, comfort, nature. Strip away everything non-essential and let your body remember it's safe.",
-  Gemini: "When truly depleted, you need both mental stimulation AND permission to not figure anything out. Interesting inputs, no required outputs.",
-  Cancer: "When truly depleted, you need to feel held, by people, rituals, or places that have proven safe. This is not the time to push your comfort zone.",
-  Leo: "When truly depleted, you need genuine recognition from people whose opinions matter, plus creative play with no audience. Both isolation and performance worsen it.",
-  Virgo: "When truly depleted, you need order around you (not perfection, just manageable order) and radical self-compassion. Ease the inner critic first.",
-  Libra: "When truly depleted, you need beauty and harmony without effort, environments and people who are already peaceful. You can't create balance when you have none.",
-  Scorpio: "When truly depleted, you need significant solitude for emotional processing, plus at least one person who can hold space for your full intensity without flinching.",
-  Sagittarius: "When truly depleted, you need to reconnect with meaning. Not productivity, meaning. What makes life worth living for you? Return there.",
-  Capricorn: "When truly depleted, you need to remember that your worth isn't tied to achievement. Rest is not laziness; it's maintenance on the machine that does the achieving.",
-  Aquarius: "When truly depleted, you need extended freedom from expectation: social, emotional, practical. Space to exist without being anything for anyone.",
-  Pisces: "When truly depleted, you need boundaries (yes, really) plus transcendent experiences. Protect yourself from absorbing more while releasing what you've already absorbed.",
+  Aries: "When you're running on empty, you need extended time for physical recovery plus something to genuinely look forward to. Rest alone isn't enough. You need rest WITH anticipation.",
+  Taurus: "When you're running on empty, you need to return to basics: sleep, food, comfort, nature. Strip away everything non-essential and let your body remember it's safe.",
+  Gemini: "When you're running on empty, you need both mental stimulation AND permission to not figure anything out. Interesting inputs, no required outputs.",
+  Cancer: "When you're running on empty, you need to feel held, by people, rituals, or places that have proven safe. This is not the time to push your comfort zone.",
+  Leo: "When you're running on empty, you need genuine recognition from people whose opinions matter, plus creative play with no audience. Both isolation and performance worsen it.",
+  Virgo: "When you're running on empty, you need order around you (not perfection, just manageable order) and radical self-compassion. Ease the inner critic first.",
+  Libra: "When you're running on empty, you need beauty and harmony without effort, environments and people who are already peaceful. You can't create balance when you have none.",
+  Scorpio: "When you're running on empty, you need significant solitude for emotional processing, plus at least one person who can hold space for your full intensity without flinching.",
+  Sagittarius: "When you're running on empty, you need to reconnect with meaning. Not productivity, meaning. What makes life worth living for you? Return there.",
+  Capricorn: "When you're running on empty, you need to remember that your worth isn't tied to achievement. Rest is not laziness; it's maintenance on the machine that does the achieving.",
+  Aquarius: "When you're running on empty, you need extended freedom from expectation: social, emotional, practical. Space to exist without being anything for anyone.",
+  Pisces: "When you're running on empty, you need boundaries (yes, really) plus transcendent experiences. Protect yourself from absorbing more while releasing what you've already absorbed.",
 };
 
 export const restMistakes: Record<string, string> = {

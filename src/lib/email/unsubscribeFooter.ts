@@ -15,7 +15,7 @@ export function unsubscribeFooter(email: string): string {
   if (!secret) return '';
   const encoded = Buffer.from(email).toString('base64url');
   const sig = createHmac('sha256', secret).update(email).digest('base64url');
-  return `<p style="color: #9E98AD; font-size: 11px; text-align: center; margin: 24px 0 0;">
-    You're on my occasional updates list. <a href="https://www.thelunarplayground.com/api/unsubscribe?e=${encoded}&s=${sig}" style="color: #9E98AD;">Unsubscribe</a>
+  return `<p style="color: #9A9AA2; font-size: 11px; text-align: center; margin: 24px 0 0;">
+    You're on my occasional updates list. <a href="https://www.thelunarplayground.com/api/unsubscribe?e=${encoded}&s=${sig}" style="color: #9A9AA2;">Unsubscribe</a>
   </p>`;
 }

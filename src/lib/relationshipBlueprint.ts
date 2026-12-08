@@ -34,7 +34,7 @@ Carelessness feels more threatening than imperfection. You need effort, attentio
 
 Harmony matters to you, not because you fear conflict, but because imbalance feels destabilising. Beauty, care, and thoughtful exchange help you relax into connection.`,
 
-  Scorpio: `You feel safest in relationships that are deeply honest and fully committed.
+  Scorpio: `You feel safest in relationships that are completely honest and fully committed.
 
 Surface-level connection feels more threatening than intensity. You need trust that's been tested, loyalty that's been proven, and someone brave enough for real intimacy. Half-measures don't work for you.`,
 
@@ -71,7 +71,7 @@ You show interest, ask questions, and stay curious about your partner's inner wo
 
   Cancer: `You express care through nurturing and emotional attunement.
 
-You anticipate needs, create safety, and remember everything that matters to the people you love. Partners feel deeply cared for, though they may sometimes feel overwhelmed by your emotional intensity.`,
+You anticipate needs, create safety, and remember everything that matters to the people you love. Partners feel well cared for, though they may sometimes feel overwhelmed by your emotional intensity.`,
 
   Leo: `You express care through generosity and celebration.
 
@@ -79,11 +79,11 @@ You make partners feel special, create memorable experiences, and love with your
 
   Virgo: `You express care through attentiveness and effort.
 
-You notice what improves the relationship and work toward it quietly. Partners feel supported and valued, even if you don't always verbalise your depth of feeling.`,
+You notice what improves the relationship and work toward it without fuss. Partners feel supported and valued, even if you don't always verbalise your depth of feeling.`,
 
   Libra: `You express care through attentiveness and effort.
 
-You notice what improves the relationship and work toward it quietly. Your love often shows up as consistency rather than intensity. Partners tend to feel valued and supported, even if you don't always verbalise your depth of feeling.`,
+You notice what improves the relationship and work toward it without fuss. Your love often shows up as consistency rather than intensity. Partners tend to feel valued and supported, even if you don't always verbalise your depth of feeling.`,
 
   Scorpio: `You express care through loyalty and emotional depth.
 
@@ -103,7 +103,7 @@ You honour your partner's individuality, offer unique perspectives, and stay cur
 
   Pisces: `You express care through empathy and unconditional acceptance.
 
-You feel what your partner feels, offer compassion without judgment, and love without conditions. Partners feel deeply understood, though they may need to help you maintain boundaries.`,
+You feel what your partner feels, offer compassion without judgment, and love without conditions. Partners feel understood, though they may need to help you maintain boundaries.`,
 };
 
 // Pattern that causes misunderstanding by Moon sign
@@ -134,7 +134,7 @@ The real issue is not neediness, but different emotional languages.`,
 
   Leo: `Because you value recognition, you may interpret inattention as lack of love.
 
-Expressiveness can be misread as drama. Need for appreciation can be mistaken for vanity. Your warmth may overwhelm partners who express love more quietly.
+Expressiveness can be misread as drama. Need for appreciation can be mistaken for vanity. Your warmth may overwhelm partners who express love more softly.
 
 The real issue is not attention-seeking, but different love languages.`,
 
@@ -221,7 +221,7 @@ The strain shows up as relationships that work perfectly but feel lifeless.`,
 
   Libra: `You can stay connected on the surface while slowly disconnecting internally.
 
-When your needs are repeatedly adjusted for the sake of balance, resentment may build quietly. By the time it surfaces, it can surprise both you and your partner.
+When your needs are repeatedly adjusted for the sake of balance, resentment may build under the surface. By the time it surfaces, it can surprise both you and your partner.
 
 The strain shows up as sudden distance in previously harmonious relationships.`,
 

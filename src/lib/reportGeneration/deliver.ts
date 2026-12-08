@@ -45,7 +45,7 @@ export async function deliverReport(options: DeliverReportOptions): Promise<void
   // orchestrate.ts's failure-convergence catch actually see this failure
   // and hold the job for review instead of marking it 'ready'.
   if (error) {
-    throw new Error(`Resend delivery to ${customerEmail} failed: ${error.name} — ${error.message}`);
+    throw new Error(`Resend delivery to ${customerEmail} failed: ${error.name}: ${error.message}`);
   }
 
   if (subscribeToMailingList) {
@@ -75,20 +75,20 @@ export async function notifyOwnerHeldForReview(options: { orderId: number; jobId
   const { error } = await resend.emails.send({
     from: 'The Lunar Playground <noreply@thelunarplayground.com>',
     to: ['thelunarplayground@gmail.com'],
-    subject: `Report held for review — order #${orderId}`,
+    subject: `Report held for review: order #${orderId}`,
     html: `
       <!DOCTYPE html>
       <html>
       <head><meta charset="utf-8"></head>
-      <body style="margin: 0; padding: 0; background-color: #F0EBF8; font-family: Georgia, 'Times New Roman', serif;">
+      <body style="margin: 0; padding: 0; background-color: #F3EEE4; font-family: Georgia, 'Times New Roman', serif;">
         <div style="max-width: 560px; margin: 0 auto; padding: 48px 24px;">
-          <div style="text-align: center; font-size: 20px; color: #8A8099; margin-bottom: 16px;">&#10022;</div>
-          <div style="text-align: center; font-size: 22px; color: #2D2640; margin-bottom: 4px;">Held for Review</div>
-          <div style="text-align: center; color: #655E78; font-size: 14px; margin-bottom: 32px;">Order #${orderId} · Job #${jobId}</div>
-          <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; border: 1px solid #E8E4DE;">
+          <div style="text-align: center; font-size: 20px; color: #8FA58A; margin-bottom: 16px;">&#10022;</div>
+          <div style="text-align: center; font-size: 22px; color: #23263A; margin-bottom: 4px;">Held for Review</div>
+          <div style="text-align: center; color: #6A6C78; font-size: 14px; margin-bottom: 32px;">Order #${orderId} · Job #${jobId}</div>
+          <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; border: 1px solid #D9D1C2;">
             <tr>
-              <td style="padding: 10px 12px; color: #655E78; font-size: 13px; white-space: nowrap; vertical-align: top;">Reason</td>
-              <td style="padding: 10px 12px; color: #2D2640; font-size: 13px; word-break: break-word;">${escapeHtml(reason)}</td>
+              <td style="padding: 10px 12px; color: #6A6C78; font-size: 13px; white-space: nowrap; vertical-align: top;">Reason</td>
+              <td style="padding: 10px 12px; color: #23263A; font-size: 13px; word-break: break-word;">${escapeHtml(reason)}</td>
             </tr>
           </table>
         </div>
@@ -104,7 +104,7 @@ export async function notifyOwnerHeldForReview(options: { orderId: number; jobId
   // this runs (see orchestrate.ts), so a persistent alert failure doesn't
   // lose that state even if this step ultimately exhausts its retries.
   if (error) {
-    throw new Error(`Resend owner alert for order #${orderId} failed: ${error.name} — ${error.message}`);
+    throw new Error(`Resend owner alert for order #${orderId} failed: ${error.name}: ${error.message}`);
   }
 }
 
@@ -116,44 +116,47 @@ function generateReportReadyEmail(email: string, productTitle: string): string {
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
-    <body style="margin: 0; padding: 0; background-color: #F0EBF8; font-family: Georgia, 'Times New Roman', serif;">
+    <body style="margin: 0; padding: 0; background-color: #F3EEE4; font-family: Georgia, 'Times New Roman', serif;">
       <div style="max-width: 560px; margin: 0 auto; padding: 48px 24px;">
 
-        <div style="text-align: center; font-size: 20px; color: #8A8099; margin-bottom: 24px;">&#10022;</div>
+        <div style="text-align: center; font-size: 20px; color: #8FA58A; margin-bottom: 24px;">&#10022;</div>
 
         <div style="text-align: center; margin-bottom: 8px;">
-          <div style="font-size: 26px; color: #2D2640; letter-spacing: 0.5px;">The Lunar Playground</div>
+          <div style="font-size: 26px; color: #23263A; letter-spacing: 0.5px;">The Lunar Playground</div>
         </div>
 
-        <div style="text-align: center; color: #8A8099; font-size: 14px; letter-spacing: 6px; margin-bottom: 36px;">
+        <div style="text-align: center; color: #8FA58A; font-size: 14px; letter-spacing: 6px; margin-bottom: 36px;">
           &#9789; &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212; &#9790;
         </div>
 
-        <p style="color: #2D2640; font-size: 17px; line-height: 1.8; text-align: center; margin: 0 0 28px;">
+        <p style="color: #23263A; font-size: 17px; line-height: 1.8; text-align: center; margin: 0 0 28px;">
           Your reading is ready.
         </p>
-        <p style="color: #4A4A4A; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 28px;">
-          Your <strong style="color: #2D2640;">${productTitle}</strong> is attached — it's yours to keep.
+        <p style="color: #4A4D5E; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 28px;">
+          Your <strong style="color: #23263A;">${productTitle}</strong> is attached. It's yours to keep.
         </p>
-        <p style="color: #4A4A4A; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 28px;">
-          If anything comes up, I'm at
-          <a href="mailto:thelunarplayground@gmail.com" style="color: #2D2640;">thelunarplayground@gmail.com</a>.
+        <p style="color: #4A4D5E; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 28px;">
+          Read it through once, then turn to <em>Your next 30 days</em> near the end and pick one thing to try this week.
         </p>
-        <p style="color: #2D2640; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 36px;">
+        <p style="color: #4A4D5E; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 28px;">
+          If anything comes up, just reply to this email, or write to
+          <a href="mailto:thelunarplayground@gmail.com" style="color: #23263A;">thelunarplayground@gmail.com</a>.
+        </p>
+        <p style="color: #23263A; font-size: 15px; line-height: 1.8; text-align: center; margin: 0 0 36px;">
           Ashleigh
         </p>
 
-        <div style="text-align: center; color: #8A8099; font-size: 14px; letter-spacing: 6px; margin-bottom: 24px;">
+        <div style="text-align: center; color: #8FA58A; font-size: 14px; letter-spacing: 6px; margin-bottom: 24px;">
           &#8212;&#8212;&#8212;&#8212;&#8212; &#10022; &#8212;&#8212;&#8212;&#8212;&#8212;
         </div>
 
         <div style="text-align: center;">
-          <p style="color: #655E78; font-size: 13px; font-style: italic; margin: 0 0 12px;">
+          <p style="color: #6A6C78; font-size: 13px; font-style: italic; margin: 0 0 12px;">
             "A playground, not a prophecy."
           </p>
-          <p style="color: #2D2640; font-size: 14px; margin: 0 0 4px;">The Lunar Playground</p>
-          <p style="color: #655E78; font-size: 12px; margin: 0 0 12px;">Multiple systems. One full picture.</p>
-          <a href="https://www.thelunarplayground.com" style="color: #655E78; font-size: 12px; text-decoration: none;">
+          <p style="color: #23263A; font-size: 14px; margin: 0 0 4px;">The Lunar Playground</p>
+          <p style="color: #6A6C78; font-size: 12px; margin: 0 0 12px;">Your chart won't change your life. What you do with it might.</p>
+          <a href="https://www.thelunarplayground.com" style="color: #6A6C78; font-size: 12px; text-decoration: none;">
             www.thelunarplayground.com
           </a>
         </div>

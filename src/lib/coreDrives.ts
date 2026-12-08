@@ -62,7 +62,7 @@ export const marsActing: Record<string, string> = {
   Sagittarius: "You move through action optimistically and enthusiastically. You're motivated by meaning and possibility. Conflict is handled directly and then forgotten. You work on what inspires you.",
   Capricorn: "You move through action strategically and with discipline. You play the long game. Conflict is handled carefully, and you prefer to win through persistence and positioning. You work extremely hard.",
   Aquarius: "You move through action independently and unconventionally. You're motivated by ideas and ideals. Conflict is approached intellectually. You want to be right, not just victorious.",
-  Pisces: "You move through action intuitively and passively until something truly matters. You're motivated by meaning and feeling. Conflict drains you, and you'd rather flow around obstacles than fight through them.",
+  Pisces: "You move through action intuitively and passively until something really matters. You're motivated by meaning and feeling. Conflict drains you, and you'd rather flow around obstacles than fight through them.",
 };
 
 // Saturn - where pressure shapes you over time
@@ -227,7 +227,7 @@ function getCoherentInteraction(mode: DriveMode): string {
   const interactions: Record<DriveMode, string> = {
     depth: `Your depth of thought, seriousness in connection, and precision in action all reinforce each other.
 
-When aligned, you're focused, dependable, and quietly formidable.
+When aligned, you're focused, dependable, and more formidable than you look.
 When misaligned, you may overthink, hold back emotionally, and demand too much from yourself at once.`,
     speed: `Your quick thinking, direct connecting, and active pursuing all reinforce each other.
 
@@ -239,7 +239,7 @@ When aligned, you're reliable, trustworthy, and able to build things that last.
 When misaligned, you may resist necessary changes, hold onto what no longer serves, and mistake stubbornness for strength.`,
     flow: `Your adaptive thinking, harmonious connecting, and responsive acting all reinforce each other.
 
-When aligned, you're graceful, perceptive, and able to navigate complex situations with ease.
+When aligned, you're graceful, perceptive, and able to handle complicated situations with ease.
 When misaligned, you may lose your center, accommodate too much, and struggle to know what you actually want.`,
   };
   return interactions[mode];
@@ -359,7 +359,7 @@ export function generateStrengthStatement(
 
   // Dominant flow
   if ([mercuryMode, venusMode, marsMode].filter(m => m === 'flow').length >= 2) {
-    return "Your strength is not force or persistence. It's responsiveness and the ability to navigate.";
+    return "Your strength is not force or persistence. It's responsiveness and the ability to adjust course.";
   }
 
   // Mixed

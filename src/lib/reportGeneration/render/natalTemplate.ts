@@ -203,7 +203,7 @@ function renderPracticalTakeaways(t: PracticalTakeaways): string {
 
   <div class="deeper-box">
     <div class="deeper-label">Want to go deeper?</div>
-    <p>A <strong>Relocation Report</strong> maps this exact chart across the globe, revealing which cities amplify your career, your relationships, and your growth. If you're weighing a move, it shows you where these same placements come alive most strongly.</p>
+    <p>The <strong>Relocation Report</strong> lays this same chart over a map, so you can see which cities turn up your work, your love life or your growth. Handy if you're thinking about moving.</p>
   </div>
 </main>`;
 }
@@ -275,9 +275,9 @@ ${content.toc ? renderTocPage(content.toc) : ''}
   <p class="eyebrow">Welcome</p>
   <h2 class="section-title">Introduction</h2>
   <div class="orn" role="presentation"><span></span><em>✧ ☽ ✧</em><span></span></div>
-  <p class="lede intro-lead">Thank you for your request and welcome to <em>The Lunar Playground</em>. This is your Natal Chart Reading, a look at who you are according to the exact placement of the sky at the moment you were born: your core drives, your emotional instincts, and the patterns that shape how you move through the world.</p>
+  <p class="lede intro-lead">Thanks for trusting me with this. This is your Natal Chart Reading: the sky at the minute you were born, and what it says about how you decide, feel, love and work.</p>
   <!-- Used to say "Swiss Ephemeris"; the engine is astronomy-engine (src/lib/ephemeris.ts). Keep this claim true. -->
-  <p>Your placements are calculated with research-grade astronomy software, and every line is checked against your real chart before it reaches you.</p>
+  <p>Your chart is calculated from precise planetary positions, and every line is checked against it before this reaches you.</p>
   ${renderClientDetails([
     ['Client', content.client],
     ['Date of birth', content.birth.dateLabel],

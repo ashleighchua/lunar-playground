@@ -142,7 +142,7 @@ export function SectionView({
         <div className="bg-gradient-to-br from-ink to-[#3D3D3D] rounded-2xl p-6 md:p-8 text-center mb-8">
           <p className="text-paper/60 text-xs uppercase tracking-wider mb-2">Go deeper</p>
           <h3 className="font-serif text-xl text-paper mb-3">
-            Unlock all 9 sections of your natal chart
+            Get all 9 sections of your natal chart
           </h3>
           <p className="text-paper/70 text-sm mb-5 max-w-md mx-auto">
             Get your decision-making style, emotional patterns, relationship blueprint, and more in a comprehensive personalized reading.

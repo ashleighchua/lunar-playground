@@ -141,7 +141,7 @@ You're drawn to work that rewards discipline, builds authority, and creates lega
 
 You tend to lose interest when effort isn't respected.`,
 
-  Aquarius: `Your ambition isn't about climbing ladders. It's about impact.
+  Aquarius: `Your ambition is aimed at impact more than at climbing ladders.
 
 You're drawn to work that allows autonomy, experimentation, and intellectual challenge. Traditional paths can feel restrictive, not because you reject structure, but because you want freedom to think differently within it.
 
@@ -214,7 +214,7 @@ Your frustration with authority shows up as philosophical challenge and escape a
 
 You respect leaders who've climbed through merit and maintain standards. Politics without substance triggers contempt. When you respect leadership, you support it completely.
 
-Your frustration with authority shows up as quietly building your own path.`,
+Your frustration with authority shows up as building your own path without asking permission.`,
 
   Aquarius: `You don't respond well to authority based purely on hierarchy.
 
@@ -417,7 +417,7 @@ That's the cue to reconnect with genuine expression before the performance becom
 
 That's the cue to accept imperfection before the standards become self-destruction.`,
 
-  Libra: `If you find yourself agreeing while quietly resenting, burnout is likely already underway.
+  Libra: `If you find yourself agreeing while secretly resenting, burnout is likely already underway.
 
 That's the cue to honour your own needs before the balance becomes self-erasure.`,
 

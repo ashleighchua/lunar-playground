@@ -40,11 +40,11 @@ You're not intellectualising. You're making sense of experience.
 
 This makes you articulate and adaptable, but it can mean feelings get analysed before they're fully felt.`,
 
-  Cancer: `You process emotions through memory and connection. When feelings arise, they resonate with everything you've felt before.
+  Cancer: `You process emotions through memory and connection. When feelings arise, they echo everything you've felt before.
 
 You're not being dramatic. You're feeling the full weight.
 
-This makes you deeply empathic, but it can mean past feelings get confused with present ones.`,
+This makes you very empathic, but it can mean past feelings get confused with present ones.`,
 
   Leo: `You process emotions through expression and recognition. When feelings arise, you need them witnessed and validated.
 
@@ -92,7 +92,7 @@ This makes you calm in crisis, but it can mean you intellectualise feelings rath
 
 You're not being oversensitive. You're being permeable.
 
-This makes you deeply compassionate, but it can mean you lose track of which feelings are actually yours.`,
+This makes you very compassionate, but it can mean you lose track of which feelings are actually yours.`,
 };
 
 // Pattern under pressure by Moon sign
@@ -137,7 +137,7 @@ The risk is that fixing can become avoiding. Some feelings don't have solutions.
 
 You analyse what's happening, look for fairness, and search for the most reasonable path forward. This keeps things calm and contained in the moment.
 
-Over time, however, unexpressed feelings can accumulate. What stays unspoken doesn't disappear. It settles quietly in the background.`,
+Over time, however, unexpressed feelings can accumulate. What stays unspoken doesn't disappear. It settles into the background.`,
 
   Scorpio: `When emotional intensity rises, your first move is to go deeper.
 

@@ -40,10 +40,10 @@ function SectionCard({
   locked: boolean;
   onSelect: () => void;
 }) {
-  const [unlocking, setUnlocking] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
 
   const handleUnlock = async () => {
-    setUnlocking(true);
+    setRedirecting(true);
     try {
       const res = await fetch('/api/checkout', {
         method: 'POST',
@@ -55,7 +55,7 @@ function SectionCard({
         window.location.href = data.url;
       }
     } catch {
-      setUnlocking(false);
+      setRedirecting(false);
     }
   };
 
@@ -81,10 +81,10 @@ function SectionCard({
             <p className="text-sm text-ink/30 leading-relaxed mb-3">{section.description}</p>
             <button
               onClick={handleUnlock}
-              disabled={unlocking}
+              disabled={redirecting}
               className="text-xs text-clay-deep hover:text-clay-deep transition-colors disabled:opacity-50"
             >
-              {unlocking ? 'Redirecting...' : 'Unlock with full reading \u2192'}
+              {redirecting ? 'Redirecting...' : 'Get the full reading \u2192'}
             </button>
           </div>
         </div>

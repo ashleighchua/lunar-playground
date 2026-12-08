@@ -32,7 +32,7 @@ async function getStatusBody(sessionId: string | undefined): Promise<string[]> {
     switch (job?.status) {
       case 'ready':
         return [
-          "Your report is ready — we've sent it to the email you used at checkout. Check your inbox (and spam folder, just in case).",
+          "Your report is ready. I've sent it to the email you used at checkout. Check your inbox (and spam folder, just in case).",
         ];
       case 'held-for-review':
         return [
@@ -42,7 +42,7 @@ async function getStatusBody(sessionId: string | undefined): Promise<string[]> {
       case 'generating':
       default:
         return [
-          "Your report is generating now — most are ready within a few minutes. We'll email it to you as soon as it's done.",
+          "Your report is being made now. Most are ready within a few minutes. We'll email it to you as soon as it's done.",
         ];
     }
   }
@@ -56,7 +56,7 @@ async function getStatusBody(sessionId: string | undefined): Promise<string[]> {
       const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       if (session.metadata?.productId === 'mini-course') {
-        return ["Your guide is on its way — we've emailed it to the address you used at checkout."];
+        return ["Your guide is on its way. I've emailed it to the address you used at checkout."];
       }
     } catch {
       // Bad/expired session id, API error, etc. — fall through to the safe default.

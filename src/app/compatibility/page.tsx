@@ -449,7 +449,7 @@ export default function Compatibility2Page() {
             </div>
 
               <p className="text-xs text-ink-soft mt-8 text-center">
-                This is meant for reflection, not professional guidance. Take what resonates, leave what doesn&apos;t.
+                This is meant for reflection, not professional guidance. Keep what fits, leave what doesn&apos;t.
               </p>
           </section>
         )}
@@ -462,40 +462,40 @@ export default function Compatibility2Page() {
                 <div className="text-center mb-8">
                   <span className="text-xs tracking-[0.15em] uppercase text-clay-deep">Go deeper</span>
                   <h2 className="font-serif text-3xl md:text-4xl text-ink mt-4 mb-4">
-                    Get your full relationship blueprint
+                    Want to know why you love the way you do?
                   </h2>
                   <p className="text-lg text-ink-soft leading-relaxed max-w-lg mx-auto">
-                    This free tool shows sun sign compatibility. Your full report analyses both birth charts for a complete picture.
+                    This free tool compares Sun signs. I don&apos;t do couples readings right now, but if you want to understand your own side of it, the Natal Chart Reading goes through your whole birth chart in plain English and ends with a 30-day plan to put it to use.
                   </p>
                 </div>
 
                 <ul className="max-w-sm mx-auto mb-6 space-y-3">
                   <li className="flex items-start gap-2 text-ink/70 text-sm">
                     <span className="text-clay-deep mt-0.5">&#183;</span>
-                    Full birth chart compatibility, not just sun signs
+                    Your Sun, Moon and Rising, explained simply
                   </li>
                   <li className="flex items-start gap-2 text-ink/70 text-sm">
                     <span className="text-clay-deep mt-0.5">&#183;</span>
-                    Venus, Mars, and Moon sign dynamics explored
+                    What drives you, and how you make decisions
                   </li>
                   <li className="flex items-start gap-2 text-ink/70 text-sm">
                     <span className="text-clay-deep mt-0.5">&#183;</span>
-                    Communication styles and emotional needs mapped
+                    How you love, rest and work, and where you get stuck
                   </li>
                   <li className="flex items-start gap-2 text-ink/70 text-sm">
                     <span className="text-clay-deep mt-0.5">&#183;</span>
-                    Delivered as a detailed PDF report
+                    A 30-day plan to try it in real life
                   </li>
                 </ul>
 
                 <div className="text-center">
                   <Link
-                    href="/shop"
+                    href="/shop#natal-chart"
                     className="inline-block px-8 py-3.5 bg-ink text-paper rounded-lg text-sm font-medium hover:bg-night-soft transition-colors"
                   >
-                    See every layer of your chart &mdash; $139
+                    See the Natal Chart Reading ($15)
                   </Link>
-                  <p className="text-xs text-ink-soft mt-4">Personalised report delivered within 48 hours</p>
+                  <p className="text-xs text-ink-soft mt-4">Arrives in your inbox as a PDF, usually within minutes</p>
                 </div>
               </div>
             </div>

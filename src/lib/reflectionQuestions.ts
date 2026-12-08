@@ -24,7 +24,7 @@ export const operatingSystemQuestions: Record<ZodiacSign, string[]> = {
   Cancer: [
     "Where do you feel most at home, and what makes it feel that way?",
     "How do you know when you're nurturing others versus avoiding your own needs?",
-    "What does it take for you to feel truly safe with someone?",
+    "What does it take for you to feel safe with someone?",
   ],
   Leo: [
     "What kind of recognition actually feeds your soul?",
@@ -32,7 +32,7 @@ export const operatingSystemQuestions: Record<ZodiacSign, string[]> = {
     "How do you feel when no one is watching?",
   ],
   Virgo: [
-    "What's something you've improved that you're quietly proud of?",
+    "What's something you've improved that you're secretly proud of?",
     "When does your attention to detail help, and when does it hold you back?",
     "How do you treat yourself when you don't meet your own standards?",
   ],
@@ -47,7 +47,7 @@ export const operatingSystemQuestions: Record<ZodiacSign, string[]> = {
     "When has letting go transformed something in your life?",
   ],
   Sagittarius: [
-    "What question has driven much of your life journey?",
+    "What question has driven most of your life so far?",
     "How do you balance your need for freedom with your commitments?",
     "When has an adventure taught you something you couldn't learn any other way?",
   ],
@@ -57,7 +57,7 @@ export const operatingSystemQuestions: Record<ZodiacSign, string[]> = {
     "What would you build if you knew you couldn't fail?",
   ],
   Aquarius: [
-    "What makes you feel like you truly belong?",
+    "What makes you feel like you belong?",
     "How do you balance being different with being connected?",
     "What change do you want to see that you're uniquely positioned to contribute to?",
   ],
@@ -128,7 +128,7 @@ export const relationshipQuestions: Record<ZodiacSign, string[]> = {
   ],
   Taurus: [
     "How do you stay open to change in a long-term relationship?",
-    "What does it take for you to feel truly provided for?",
+    "What does it take for you to feel provided for?",
   ],
   Gemini: [
     "How do you maintain connection when conversation alone isn't enough?",

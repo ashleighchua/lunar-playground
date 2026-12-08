@@ -321,7 +321,7 @@ export function renderBackCover(deeperHtml = ''): string {
     <p class="promo-sub">20% off your next reading</p>
     <div class="perf"></div>
     <p class="promo-url">www.thelunarplayground.com</p>
-    <p class="promo-share">Share this code with friends — they'll get 20% off too.</p>
+    <p class="promo-share">Share it with a friend. They get 20% off too.</p>
   </div>
   <div class="cv-hill" style="bottom:-196mm"></div>
   <div style="position:absolute;left:30mm;bottom:27mm">${catSvg(86)}</div>
@@ -377,14 +377,14 @@ export function renderClosing(opts: { reflection?: string; closingMessage: strin
   }
   <div class="signoff">
     <p class="closing-message">${esc(closingMessage)}</p>
-    <p class="signature-text">With warmth and cosmic guidance,</p>
+    <p class="signature-text">Warmly,</p>
     <p class="signature-name">Ashleigh @ The Lunar Playground</p>
   </div>
   <div class="about-box">
     <span class="disc about-logo"><img src="LOGO_SRC" alt=""></span>
     <div>
       <p class="eyebrow" style="color:var(--sage-deep)">About The Lunar Playground</p>
-      <p>I'm Ashleigh. I help people understand themselves and make more intentional choices, astrology just happens to be the tool I'm best at. My path has been shaped by years of meditation, a deep love of psychology, and a lifelong curiosity about how the stars mirror our inner world. Astrology, for me, isn't about prediction. It's about remembering who we are. Through birth chart and astrocartography readings, I help you tune into the places and patterns that bring you back to yourself. My work is rooted in mindfulness, compassion, and the quiet magic that unfolds when we align with our own rhythm.</p>
+      <p>I'm Ashleigh. I got into astrology the way most people do: someone sent me a meme about my sign and it was annoyingly accurate. Years of meditation and a soft spot for psychology later, I use it to help people understand themselves and then make choices on purpose. I once moved countries because my chart pointed somewhere. It worked. Yours won't decide anything for you, but it can show you where to look.</p>
     </div>
   </div>
 </main>`;
@@ -431,7 +431,7 @@ export function renderBirthChartOverview(chart: NatalChart, opts: { eyebrow?: st
   ${sectionHead({ eyebrow: opts.eyebrow ?? 'Part one · Your birth chart', title: 'Your birth', italic: 'chart' })}
   <p class="lede">${esc(chart.intro)}</p>
 
-  <div class="tip chart-primer"><span class="k">A quick primer</span>Each planet sits in a <strong>sign</strong> (its flavor) and a <strong>house</strong> — one of 12 life areas, like relationships, career, or rest, that a placement shows up in. Your <strong>Ascendant</strong> and <strong>Midheaven</strong> are two more points on the chart, not planets: the Ascendant is how you tend to come across first, the Midheaven is the direction you're oriented toward publicly.</div>
+  <div class="tip chart-primer"><span class="k">A quick primer</span>Each planet sits in a <strong>sign</strong>, which sets its flavour, and a <strong>house</strong>, one of 12 areas of life such as relationships, work or rest. Your <strong>Ascendant</strong> and <strong>Midheaven</strong> are points on the chart rather than planets. The Ascendant is how you come across at first. The Midheaven is where you're headed in public life.</div>
 
   ${
     wheel
@@ -492,8 +492,8 @@ export function renderChartTravelsBridge(): string {
   return `
 <main class="page page-break bridge-section">
   ${sectionHead({ eyebrow: 'Part one · Your birth chart', title: 'How your chart', italic: 'travels' })}
-  <p class="lede">Your birth chart is anchored to one place and one moment: the exact time and location given at the front of this report. It describes who you are wherever you go, your Sun, Moon, and every planet above stay exactly where they are in your chart no matter where you're standing.</p>
-  <p>Astrocartography works with those same planets, but asks a different question: at the moment you were born, where else on Earth would each one have been rising, setting, culminating overhead, or at its lowest point? Wherever one of those lines crosses is a place where that planet's themes become more active and more visible, not because you become a different person there, but because that placement gets called forward by the location itself.</p>
+  <p class="lede">Your birth chart belongs to one moment and one place: the time and city at the front of this report. It describes you wherever you go. Your Sun, Moon and every planet above stay put in your chart, wherever you're standing.</p>
+  <p>Astrocartography asks a different question about the same planets. At the moment you were born, where else on Earth was each one rising, setting, overhead or underfoot? Those places become lines on a map. Near a line, that planet's part of you gets more room. You're still you there, with that side of you turned up.</p>
   <div class="grid2" style="margin-top:9mm">
     <div class="card tone-sun"><div class="k">So far</div><p class="serif-note">The pages so far told you what each planet means for you, personally, wherever you are.</p></div>
     <div class="card tone-rising"><div class="k">Next</div><p class="serif-note">The pages that follow tell you where in the world those same meanings get amplified.</p></div>
@@ -590,7 +590,7 @@ function renderCity(city: CitySection, i: number, total: number): string {
     ? `
     <div class="softer-influences">
       <div class="softer-label">Softer influences</div>
-      <p class="softer-intro">${city.softerInfluences.length === 1 ? 'One planetary line passes' : 'These planetary lines pass'} through the wider field of this city, present at a softer register than a defining force.</p>
+      <p class="softer-intro">${city.softerInfluences.length === 1 ? 'This line runs further out from the city, so it sits in the background here.' : 'These lines run further out from the city, so they sit in the background here.'}</p>
       ${city.softerInfluences
         .map((s) => `<p class="softer-line">${lineTag(s.planet, s.angle)} <span class="mi">${Math.round(s.miles)} miles away</span><br>${esc(s.note)}</p>`)
         .join('')}
@@ -719,11 +719,11 @@ function renderThemeHighlights(highlights: ThemeHighlight[]): string {
   return `
 <main class="page page-break">
   ${sectionHead({ eyebrow: 'At a glance', title: 'Your strongest', italic: 'themes' })}
-  <p class="lede">At a glance, before the full breakdown: the single strongest planetary line in each location you're considering.</p>
+  <p class="lede">Before the detail: the strongest line in each place you're considering.</p>
   <div class="grid3" style="margin-top:7mm">
     ${highlights.map(renderThemeHighlight).join('')}
   </div>
-  <div class="tip" style="margin-top:10mm"><span class="k">Reading the line tags</span>Each tag pairs a planet (its glyph and colour) with the angle it sits on, so <b>Venus · DC</b> means Venus on your Descendant. The same tags and colours appear on the map and on each city page.</div>
+  <div class="tip" style="margin-top:10mm"><span class="k">Reading the line tags</span>Each tag shows a planet (its glyph and colour) and the angle it sits on, so <b>Venus · DC</b> means Venus on your Descendant. You'll see the same tags and colours on the map and the city pages.</div>
 </main>`;
 }
 
@@ -787,7 +787,7 @@ export function renderNextSteps(cities: CitySection[]): string {
 export function renderReportHtml(content: ReportContent): string {
   const deeper = `<div class="deeper-box">
     <div class="deeper-label">Want to go deeper?</div>
-    <p>A <strong>Relocation Chart Reading</strong> examines how your entire birth chart reshapes when cast for a specific location, revealing which life areas your planets occupy there, how your Ascendant and Midheaven shift, and what themes become most active in your daily life there. If you're seriously considering a move, this deeper analysis can illuminate the full picture.</p>
+    <p>Serious about one city? A <strong>Relocation Chart Reading</strong> recasts your whole chart for that place, so you can see which parts of your life land where and how your Ascendant and Midheaven shift. Reply to your delivery email and ask me about it.</p>
   </div>`;
   const n = content.summaryCities.length;
 
@@ -813,10 +813,10 @@ ${content.toc ? renderTocPage(content.toc) : ''}
 
 <main class="page page-break">
   ${sectionHead({ eyebrow: 'Welcome', title: 'Introduction' })}
-  <p class="lede intro-lead">Thank you for your request and welcome to <em>The Lunar Playground</em>. This reading explores the energetic influences of different locations using astrocartography, the art of mapping your birth chart onto the world to discover where specific planetary energies are strongest for you.</p>
-  <p>Astrocartography works from a simple idea: we don't experience life the same way everywhere. Different places can bring different sides of you forward, more ease in relationships in one, more momentum at work in another. This reading traces your <strong>planetary lines</strong> — the specific paths where one of your planet's themes becomes more active if you're near it — through the locations you're considering, as a way to notice that in advance, not a guarantee of what will happen there.</p>
+  <p class="lede intro-lead">Thanks for trusting me with this. This reading lays your birth chart over a map of the world, so you can see where each part of it gets louder.</p>
+  <p>The idea is simple. You aren't quite the same person everywhere. One city makes love feel easier, another gets your work moving. Each <strong>planetary line</strong> marks where one part of your chart gets turned up, and this reading checks which lines run through the places you're considering. Treat it as a heads-up about what tends to come up there. It can't promise what will happen.</p>
   <!-- Used to say "Swiss Ephemeris"; the engine is astronomy-engine (src/lib/ephemeris.ts). Keep this claim true. -->
-  <p>Your placements are calculated with research-grade astronomy software, and every line is checked against your real chart before it reaches you. Here's what's running through your areas of interest: <strong>${esc(content.citiesListLabel)}</strong>. Each location carries a distinct pattern worth noticing, not a fixed script for how things will go.</p>
+  <p>Your chart is calculated from precise planetary positions, and every line is checked against it before this reaches you. The places in this reading: <strong>${esc(content.citiesListLabel)}</strong>.</p>
   ${renderClientDetails([
     ['Client', content.client],
     ['Date of birth', content.birth.dateLabel],
@@ -832,8 +832,8 @@ ${content.natalChart ? renderNatalChart(content.natalChart) : ''}
 
 <main class="page page-break">
   ${sectionHead({ eyebrow: content.natalChart ? 'Part two · Astrocartography' : 'The method', title: 'What is', italic: 'astrocartography?', eyebrowTone: 'var(--sage-deep)' })}
-  <p class="lede">Your birth chart${content.natalChart ? ', on the previous pages,' : ''} captures the positions of the planets at the exact moment you were born, as seen from ${esc(content.birth.placeLabel)}. But if you had been born at that same moment in a different location, those planets would have appeared in different positions relative to you.</p>
-  <p>Astrocartography maps those differences across the globe. It shows where each planet was rising, setting, or at its peak at your birth moment. When you visit or live near one of these lines, that planet's themes become more active in your life. The four angles below are the same Ascendant, Descendant, Midheaven, and IC from your birth chart, just traced as lines across the world instead of fixed points at one location.</p>
+  <p class="lede">Your birth chart${content.natalChart ? ' on the previous pages' : ''} shows where the planets were at the moment you were born, seen from ${esc(content.birth.placeLabel)}. Born at that same moment somewhere else, you'd have seen them in different spots in your sky.</p>
+  <p>Astrocartography maps those differences across the world. Each line marks where a planet was rising, setting, overhead or underfoot at your birth. Spend time near one and that planet's themes tend to show up more. The four angles below are the same ones in your birth chart, drawn as lines across the map.</p>
 
   <h3 class="sub-title">Quick reference: the four angles</h3>
   <div class="grid2 glossary-grid">
@@ -873,7 +873,7 @@ ${content.cities.map((c, i) => renderCity(c, i, content.cities.length)).join('\n
   ${sectionHead({ eyebrow: 'Bringing it together', title: 'Summary' })}
   ${content.summaryCities.map(renderSummaryCity).join('\n')}
   <p class="closing-italic">Let the astrology inform you.<br><i>Let your instincts decide.</i></p>
-  <p class="center">These are favourable conditions, not guarantees. The planetary lines open doors; walking through them is up to you.</p>
+  <p class="center">These lines show where things tend to come easier. You still choose which doors to walk through.</p>
 
   <div class="reflect-box">
     <div class="reflect-box-label">Reflect</div>

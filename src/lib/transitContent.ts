@@ -49,7 +49,7 @@ This isn't vanity. It's the emotional weather right now.`,
 
 This isn't criticism as a habit. It's the emotional weather right now.`,
 
-  Libra: `You're likely to feel the weight of imbalance today. Unfairness or conflict that you usually navigate gracefully may feel more distressing. The pull toward harmony is stronger.
+  Libra: `You're likely to feel the weight of imbalance today. Unfairness or conflict that you usually handle gracefully may feel more distressing. The pull toward harmony is stronger.
 
 This isn't people-pleasing. It's the emotional weather right now.`,
 
@@ -504,7 +504,7 @@ export const phaseArcGuidance: Record<string, string> = {
   waxing: `The moon is waxing, building toward fullness. Energy is expanding outward. This week supports growth, action, and manifestation. Momentum is available for what you want to build.`,
   full: `The full moon illuminates the middle of the week. This is culmination energy. What you have been building becomes visible. Good for completion, clarity, and sometimes release.`,
   waning: `The moon is waning, turning attention inward. This is a week for adjusting, releasing, and preparing rather than launching something new. Momentum comes from refinement, not expansion.`,
-  new: `The new moon falls this week, marking a reset. This is seeding energy, good for setting intentions and beginning quietly. Don't expect immediate visibility.`,
+  new: `The new moon falls this week, marking a reset. This is seeding energy, good for setting intentions and starting small. Don't expect immediate visibility.`,
 };
 
 // Weekly anchor questions by dominant element

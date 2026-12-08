@@ -74,7 +74,7 @@ export const sectionConfigs: SectionConfig[] = [
     accentColor: '#9CB896',
     accentBg: '#EDF4ED',
     loadingMessages: [
-      'Understanding what truly restores you...',
+      'Understanding what actually restores you...',
       'Finding your depletion signals...',
       'Mapping your recharge pattern...',
     ],

@@ -61,14 +61,14 @@ export default async function OrderIntakePage({ searchParams }: { searchParams: 
     return (
       <StatusPage
         title="Still setting up your order"
-        body="This is taking a little longer than usual. Refresh this page in a few seconds — if it still doesn't show up, email us and we'll sort it out."
+        body="This is taking a little longer than usual. Refresh this page in a few seconds. If it still doesn't show up, email me and I'll sort it out."
       />
     );
   }
 
   if (order.birthData) {
     return (
-      <StatusPage title="Already on it" body="We've already got your details for this order — your reading is on the way." />
+      <StatusPage title="Already on it" body="I've already got your details for this order, so your reading is on the way." />
     );
   }
 

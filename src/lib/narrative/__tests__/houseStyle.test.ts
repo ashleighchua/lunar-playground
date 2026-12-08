@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { polishProse, polishDeep, findStyleViolations } from '../houseStyle';
+import { polishProse, polishDeep, findStyleViolations, findAiTells } from '../houseStyle';
 import { strengthLabel, lineStrengthList } from '../../reportGeneration/narrate';
 
 // Inputs below are real sentences (or close paraphrases) that reached Fiverr PDFs before hand edits.
@@ -78,6 +78,25 @@ describe('findStyleViolations', () => {
   it('flags dashes and decimal miles that slipped through', () => {
     const reasons = findStyleViolations('Close — 26.9 miles away.').map((x) => x.reason);
     expect(reasons).toEqual(['uses an em/en dash', 'gives a distance with decimals; use whole miles']);
+  });
+});
+
+describe('AI tells', () => {
+  it('flags machine-sounding vocabulary, filler adverbs and contrast scaffolds', () => {
+    expect(findAiTells('This city lets you truly unlock your journey.').map((v) => v.reason)).toEqual(
+      expect.arrayContaining(['uses AI-sounding vocabulary', 'leans on a filler adverb']),
+    );
+    expect(findAiTells("It's not just a place to live, but a place to grow.")[0].reason).toMatch(/not just X but Y/);
+    expect(findAiTells("It isn't about the city. It's about you.")[0].reason).toMatch(/isn't about X/);
+  });
+
+  it('leaves plain, specific prose alone (including Pluto transformation and section names)', () => {
+    expect(findAiTells('Pluto on your MC brings transformation at work. Your Relationship Blueprint shows why.')).toEqual([]);
+    expect(findAiTells('Lisbon runs your Venus line about 20 miles away. Try a week of evenings out.')).toEqual([]);
+  });
+
+  it('feeds into findStyleViolations so narration retries on them', () => {
+    expect(findStyleViolations('Embrace the energy here.').some((v) => v.reason === 'uses AI-sounding vocabulary')).toBe(true);
   });
 });
 

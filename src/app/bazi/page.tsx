@@ -639,40 +639,40 @@ export default function BaZiPage() {
                     <div className="text-center mb-8">
                       <span className="text-xs tracking-[0.15em] uppercase text-clay-deep">Go deeper</span>
                       <h2 className="font-serif text-3xl md:text-4xl text-ink mt-4 mb-4">
-                        Unlock your full BaZi reading
+                        Want it written up properly?
                       </h2>
                       <p className="text-lg text-ink-soft leading-relaxed max-w-lg mx-auto">
-                        Your BaZi shows the timing and structure. Your natal chart shows the why. The full reading connects both and reveals how to work with your elemental balance.
+                        I don&apos;t offer paid BaZi readings right now. If you want the full written version of you, the Natal Chart Reading goes through your whole birth chart in plain English and ends with a 30-day plan to put it to use.
                       </p>
                     </div>
 
                     <ul className="max-w-sm mx-auto mb-6 space-y-3">
                       <li className="flex items-start gap-2 text-ink/70 text-sm">
                         <span className="text-clay-deep mt-0.5">&#183;</span>
-                        Day Master strength and what it means for you
+                        Your Sun, Moon and Rising, explained simply
                       </li>
                       <li className="flex items-start gap-2 text-ink/70 text-sm">
                         <span className="text-clay-deep mt-0.5">&#183;</span>
-                        Favorable elements, lucky colors, directions and numbers
+                        What drives you, and how you make decisions
                       </li>
                       <li className="flex items-start gap-2 text-ink/70 text-sm">
                         <span className="text-clay-deep mt-0.5">&#183;</span>
-                        Personality, career, and relationship insights
+                        How you love, rest and work, and where you get stuck
                       </li>
                       <li className="flex items-start gap-2 text-ink/70 text-sm">
                         <span className="text-clay-deep mt-0.5">&#183;</span>
-                        Your unique chart pattern interpreted
+                        A 30-day plan to try it in real life
                       </li>
                     </ul>
 
                     <div className="text-center">
                       <Link
-                        href="/shop"
+                        href="/shop#natal-chart"
                         className="inline-block px-8 py-3.5 bg-ink text-paper rounded-lg text-sm font-medium hover:bg-night-soft transition-colors"
                       >
-                        Get your BaZi reading &mdash; $50
+                        See the Natal Chart Reading ($15)
                       </Link>
-                      <p className="text-xs text-ink-soft mt-4">Or save with The Complete Architecture &mdash; $139</p>
+                      
                     </div>
                   </div>
                 </div>

@@ -8,7 +8,7 @@ import Link from 'next/link';
 // pointed at the reading that looks at it. Copy is from the approved prototype.
 const FAM = [
   { t: 'Should I move?', c: 'var(--clay)', a: 'Some places make you feel like yourself. Others slowly drain you. Your relocation lines show which is which, before you pack a box.', r: 'Relocation Report', id: 'astrocartography', g: '☍' },
-  { t: 'Why do I feel stuck?', c: 'var(--moon)', a: 'Real talk, it might not be you. It might be where you are. Some places quietly press on the parts of your chart that need room.', r: 'Relocation Report', id: 'astrocartography', g: '☽' },
+  { t: 'Why do I feel stuck?', c: 'var(--moon)', a: 'Real talk, it might not be you. It might be where you are. Some places press on the parts of you that need room.', r: 'Relocation Report', id: 'astrocartography', g: '☽' },
   { t: 'Tokyo or London?', c: 'var(--mist)', a: 'Different places bring out different sides of you, and not at random. Put both cities side by side and see what each one turns up in you.', r: 'Relocation Report', id: 'astrocartography', g: '◈' },
   { t: 'Same relationship, again?', c: 'var(--sage)', a: 'There’s a pattern. Your chart shows what you’re drawn to and why. Once you see it, you can actually break it.', r: 'Natal Chart Reading', id: 'natal-chart', g: '♡' },
   { t: 'Wrong job, every time?', c: 'var(--clay-soft)', a: 'Some work fits how you’re built. Some really doesn’t. Your chart shows how you like to work, so you can stop forcing it.', r: 'Natal Chart Reading', id: 'natal-chart', g: '⬡' },

@@ -169,7 +169,7 @@ const archetypes: Record<string, string> = {
   'Cancer-Sagittarius': 'The Adventurous Homebody',
   'Cancer-Capricorn': 'The Ambitious Caretaker',
   'Cancer-Aquarius': 'The Humanitarian Protector',
-  'Cancer-Pisces': 'The Deeply Intuitive',
+  'Cancer-Pisces': 'The Born Intuitive',
 
   'Scorpio-Aries': 'The Powerful Catalyst',
   'Scorpio-Taurus': 'The Sensual Investigator',
@@ -299,7 +299,7 @@ export function generateSynthesis(
   } else if (!sunMoonHarmony && !sunRisingHarmony) {
     return `Your three core placements create productive tension. Your ${sunEssence.quality} drive to ${sunEssence.verb} meets a ${moonEssence.quality} emotional landscape and a ${risingEssence.quality} outer presence, each pulling in different directions. This isn't a flaw; it's range. You contain multitudes, and learning to honor each part is your ongoing work.`;
   } else {
-    return `Your chart holds both harmony and creative tension. Your ${sunEssence.quality} core ${sunMoonHarmony ? 'resonates with' : 'challenges'} your ${moonEssence.quality} inner world, while your ${risingEssence.quality} presence ${sunRisingHarmony ? 'reflects' : 'contrasts with'} your deeper nature. This complexity gives you flexibility, and you can adapt to many situations while staying true to yourself.`;
+    return `Your chart holds both harmony and creative tension. Your ${sunEssence.quality} core ${sunMoonHarmony ? 'suits' : 'challenges'} your ${moonEssence.quality} inner world, while your ${risingEssence.quality} presence ${sunRisingHarmony ? 'reflects' : 'contrasts with'} your deeper nature. This complexity gives you flexibility, and you can adapt to many situations while staying true to yourself.`;
   }
 }
 

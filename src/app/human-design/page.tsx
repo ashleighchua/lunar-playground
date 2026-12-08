@@ -779,44 +779,40 @@ export default function HumanDesignPage() {
                   <div className="text-center mb-8">
                     <span className="text-xs tracking-[0.15em] uppercase text-clay-deep">Go deeper</span>
                     <h2 className="font-serif text-3xl md:text-4xl text-ink mt-4 mb-4">
-                      Understand what your design actually means
+                      Want it written up properly?
                     </h2>
                     <p className="text-lg text-ink-soft leading-relaxed max-w-lg mx-auto">
-                      Human Design shows how you&apos;re wired. Your natal chart shows why. The full reading connects both systems so you can actually use your design in real life.
+                      I don&apos;t offer paid Human Design readings right now. If you want the full written version of you, the Natal Chart Reading goes through your whole birth chart in plain English and ends with a 30-day plan to put it to use.
                     </p>
                   </div>
 
                   <ul className="max-w-sm mx-auto mb-6 space-y-3">
                     <li className="flex items-start gap-2 text-ink/70 text-sm">
                       <span className="text-clay-deep mt-0.5">&#183;</span>
-                      How your authority shapes decision-making
+                      Your Sun, Moon and Rising, explained simply
                     </li>
                     <li className="flex items-start gap-2 text-ink/70 text-sm">
                       <span className="text-clay-deep mt-0.5">&#183;</span>
-                      What each defined and open center means for you
+                      What drives you, and how you make decisions
                     </li>
                     <li className="flex items-start gap-2 text-ink/70 text-sm">
                       <span className="text-clay-deep mt-0.5">&#183;</span>
-                      Gate and channel interpretations
+                      How you love, rest and work, and where you get stuck
                     </li>
                     <li className="flex items-start gap-2 text-ink/70 text-sm">
                       <span className="text-clay-deep mt-0.5">&#183;</span>
-                      Strengths, challenges, career, and relationships
-                    </li>
-                    <li className="flex items-start gap-2 text-ink/70 text-sm">
-                      <span className="text-clay-deep mt-0.5">&#183;</span>
-                      Incarnation cross and life purpose deep dive
+                      A 30-day plan to try it in real life
                     </li>
                   </ul>
 
                   <div className="text-center">
                     <Link
-                      href="/shop"
+                      href="/shop#natal-chart"
                       className="inline-block px-8 py-3.5 bg-ink text-paper rounded-lg text-sm font-medium hover:bg-night-soft transition-colors"
                     >
-                      Get your Human Design reading &mdash; $35
+                      See the Natal Chart Reading ($15)
                     </Link>
-                    <p className="text-xs text-ink-soft mt-4">Personalised report delivered within 48 hours</p>
+                    <p className="text-xs text-ink-soft mt-4">Arrives in your inbox as a PDF, usually within minutes</p>
                   </div>
                 </div>
               </div>
