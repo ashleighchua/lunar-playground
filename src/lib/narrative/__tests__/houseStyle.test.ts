@@ -110,6 +110,14 @@ describe('AI tells', () => {
     expect(findStyleViolations('It is a reflective tool, not a verdict.')).toEqual([]);
   });
 
+  it('flags house-number lists and piles of house numbers, but allows one explained house', () => {
+    // From Ashleigh's own natal sample (2026-12-08).
+    const reason = 'leans on house numbers; name the life area in everyday words and mention a house at most once';
+    expect(findStyleViolations('Your chart clusters heavily in the houses of thinking, earning, and friendship (the 2nd, 3rd, and 11th).').map((v) => v.reason)).toContain(reason);
+    expect(findStyleViolations('A stack of planets in your third house. Next to that, your second house. Then your eleventh house.').map((v) => v.reason)).toContain(reason);
+    expect(findStyleViolations('Your Sun sits in your 3rd house, the part of your chart about how you talk and think.')).toEqual([]);
+  });
+
   it('feeds into findStyleViolations so narration retries on them', () => {
     expect(findStyleViolations('Embrace the energy here.').some((v) => v.reason === 'uses AI-sounding vocabulary')).toBe(true);
   });

@@ -417,6 +417,8 @@ function signLabel(sign: string): string {
  */
 export function renderBirthChartOverview(chart: NatalChart, opts: { eyebrow?: string } = {}): string {
   const wheel = renderChartWheelSvg(chart);
+  // ~560 characters is what fits beside the wheel at A4; past that the side column spills.
+  const longBigThree = chart.bigThree.reduce((n, b) => n + b.description.length, 0) > 560;
   const bigThree = chart.bigThree
     .map((b) => {
       const s = BIG_THREE_STYLE[b.label];
@@ -440,9 +442,12 @@ export function renderBirthChartOverview(chart: NatalChart, opts: { eyebrow?: st
   <div class="tip chart-primer"><span class="k">A quick primer</span>Each planet sits in a <strong>sign</strong>, which sets its flavour, and a <strong>house</strong>, one of 12 areas of life such as relationships, work or rest. Your <strong>Ascendant</strong> and <strong>Midheaven</strong> are points on the chart rather than planets. The Ascendant is how you come across at first. The Midheaven is where you're headed in public life.</div>
 
   ${
-    wheel
-      ? `<div class="chartrow"><div class="chart-wheel-wrap">${wheel}</div><div class="big-three-col">${bigThree}</div></div>`
-      : `<div class="grid3 big-three-row">${bigThree}</div>`
+    !wheel
+      ? `<div class="grid3 big-three-row">${bigThree}</div>`
+      : longBigThree
+        ? // Long descriptions outgrow a side column (Ashleigh's natal sample pushed Rising onto its own page): wheel on top, cards full width below.
+          `<div class="chart-wheel-wrap wheel-centred">${wheel}</div><div class="big-three-stack">${bigThree}</div>`
+        : `<div class="chartrow"><div class="chart-wheel-wrap">${wheel}</div><div class="big-three-col">${bigThree}</div></div>`
   }
 
   <h3 class="sub-title page-top">Your planets</h3>
@@ -822,14 +827,14 @@ export function renderNextSteps(cities: CitySection[]): string {
     </li>
     <li class="week tone-mist">
       <span class="wk">Week 4</span>
-      <div><h3>Choose your next step</h3><p>Read your Week 1 notes again and see what changed. You don't have to decide on a move. Decide on the next step: another visit, a longer stay, or letting it go.</p></div>
+      <div><h3>Choose your next step</h3><p>Read your Week 1 notes again and see what changed. You don't have to decide on a move. Decide on the next step: another visit, a longer stay, or letting it go.</p>
+        <div class="reflect-box">
+          <div class="reflect-box-label">Day 30 check-in</div>
+          <p>After a month of living with the idea, which place still feels like yours? What's the smallest real step toward it?</p>
+        </div>
+      </div>
     </li>
   </ol>
-
-  <div class="reflect-box">
-    <div class="reflect-box-label">Day 30 check-in</div>
-    <p>After a month of living with the idea, which place still feels like yours? What's the smallest real step toward it?</p>
-  </div>
 </main>`;
 }
 
@@ -1107,6 +1112,9 @@ main.page > .reflect-box { margin-top: 5mm; padding: 4mm 5mm; }
 .big-three-degree { font-size: 8.6pt; color: var(--ink-muted); }
 .big-three-card p { grid-column: 1 / -1; margin: 2mm 0 0; font-size: 9.4pt; }
 .big-three-row .big-three-card { margin-bottom: 0; }
+.wheel-centred { width: 115mm; margin: 0 auto 6mm; }
+.big-three-stack .big-three-card { grid-template-columns: 11mm 42mm 1fr; align-items: start; }
+.big-three-stack .big-three-card p { grid-column: 3; margin: 0; }
 .natal-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
 .natal-table th { font-size: 7.6pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); text-align: left; padding: 0 2mm 2mm; border-bottom: 1px solid var(--line); }
 .natal-table td { padding: 2.2mm 2mm; border-bottom: 1px solid var(--line-soft); color: var(--ink); }
@@ -1201,13 +1209,15 @@ main.page > .reflect-box { margin-top: 5mm; padding: 4mm 5mm; }
 .pb-head .mi { margin-left: auto; white-space: nowrap; }
 
 /* ---------- your next 30 days ---------- */
-.weeks { list-style: none; margin: 2mm 0 6mm; padding: 0; display: grid; gap: 4mm; }
-.week { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 4.5mm 6mm; display: grid; grid-template-columns: 22mm 1fr; gap: 0 5mm; align-items: start; break-inside: avoid; }
+/* The Day 30 check-in sits inside the Week 4 card, so it can't be stranded alone on a page. */
+.weeks { list-style: none; margin: 2mm 0 0; padding: 0; display: grid; gap: 3.5mm; }
+.week { background: var(--card); border-radius: 5mm; box-shadow: var(--shadow); padding: 4mm 5.5mm; display: grid; grid-template-columns: 22mm 1fr; gap: 0 5mm; align-items: start; break-inside: avoid; }
 .week .wk { display: inline-flex; align-items: center; justify-content: center; height: 9mm; border-radius: 999px; background: var(--t-fill); color: var(--t-ink); font-size: 7.6pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .week h3 { font-family: var(--serif); font-size: 14.5pt; line-height: 1.2; color: var(--ink); margin: 1mm 0 1.5mm; }
 .week p { margin: 0; }
 .week p + p { margin-top: 1.5mm; }
-.try-list { margin: 2mm 0 0; padding-left: 4.5mm; display: grid; gap: 1.5mm; font-size: 9.6pt; }
+.try-list { margin: 2mm 0 0; padding-left: 4.5mm; display: grid; gap: 1.5mm; font-size: 9.4pt; }
+.week .reflect-box { margin-top: 3mm; }
 .try-list li::marker { color: var(--t-ink); }
 
 /* deeper box on paper (natal takeaways) */

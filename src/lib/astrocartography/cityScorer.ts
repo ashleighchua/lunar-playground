@@ -409,12 +409,12 @@ export interface SpreadOptions {
  * so the customer always gets their full count and never a weak city picked
  * just for being far away.
  */
-export function pickSpreadCities(ranked: ScoredCity[], limit: number, opts: SpreadOptions = {}): ScoredCity[] {
+export function pickSpreadCities(ranked: ScoredCity[], limit: number, opts: SpreadOptions = {}, seed: ScoredCity[] = []): ScoredCity[] {
   const { minKm = 1000, minScoreRatio = 0.4, fallbackMinKm = 500 } = opts;
-  if (ranked.length === 0) return [];
+  if (ranked.length === 0) return [...seed];
   const floor = ranked[0].totalScore * minScoreRatio;
-  const picked: ScoredCity[] = [];
-  const farFromPicked = (c: ScoredCity, km: number) => picked.every((p) => kmBetween(p, c) >= km);
+  const picked: ScoredCity[] = [...seed];
+  const farFromPicked = (c: ScoredCity, km: number) => picked.every((p) => p.name !== c.name && kmBetween(p, c) >= km);
 
   for (const c of ranked) {
     if (picked.length >= limit) break;
@@ -426,9 +426,41 @@ export function pickSpreadCities(ranked: ScoredCity[], limit: number, opts: Spre
   }
   for (const c of ranked) {
     if (picked.length >= limit) break;
-    if (!picked.includes(c)) picked.push(c);
+    if (!picked.some((p) => p.name === c.name)) picked.push(c);
   }
-  return picked.sort((a, b) => b.totalScore - a.totalScore);
+  // Seeded picks keep their place at the front (one per theme, see pickCitiesForThemes).
+  return seed.length ? picked : picked.sort((a, b) => b.totalScore - a.totalScore);
+}
+
+/**
+ * City picks for a customer who chose more than one theme. Scoring the themes
+ * as one blend let a single strong line take every slot: Ashleigh's own
+ * love + career sample (2026-12-08) got three Saturn MC cities and a short
+ * version that had to say "For love, none of these cities has a line close
+ * enough to count". Now each theme first gets its own best city (spread from
+ * the others where possible), then the remaining slots are filled from the
+ * blended ranking with the usual spread rules.
+ */
+export function pickCitiesForThemes(
+  cities: CityData[],
+  allLines: AstroLine[],
+  themeWeightSets: ThemeWeight[][],
+  limit: number,
+  opts: SpreadOptions = {}
+): ScoredCity[] {
+  const { minKm = 1000, minScoreRatio = 0.4 } = opts;
+  const seed: ScoredCity[] = [];
+  for (const weights of themeWeightSets) {
+    if (seed.length >= limit) break;
+    const ranked = scoreCitiesForTheme(cities, allLines, weights, 200);
+    if (ranked.length === 0) continue;
+    const floor = ranked[0].totalScore * minScoreRatio;
+    const free = (c: ScoredCity, km: number) => seed.every((s) => s.name !== c.name && kmBetween(s, c) >= km);
+    const choice = ranked.find((c) => c.totalScore >= floor && free(c, minKm)) ?? ranked.find((c) => free(c, 0));
+    if (choice) seed.push(choice);
+  }
+  const blended = scoreCitiesForTheme(cities, allLines, themeWeightSets.flat(), 200);
+  return pickSpreadCities(blended, limit, opts, seed).slice(0, limit);
 }
 
 /**

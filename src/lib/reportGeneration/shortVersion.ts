@@ -7,8 +7,10 @@
  * line distances. No LLM call, so nothing on this page needs grounding and
  * nothing on it can say more than the chart does.
  */
-import { LIFE_THEMES, THEME_LABELS, themeLabelFor, type ThemeName, type AstroAngle } from '../astrocartography/themes';
+import { LIFE_THEMES, THEME_LABELS, SECONDARY_THEME_LINES, themeLabelFor, type ThemeName, type AstroAngle } from '../astrocartography/themes';
 import { tierForMiles, type OrbTier } from './tiers';
+import { distanceToLine, MILES_PER_DEGREE, type CityData } from '../astrocartography/cityScorer';
+import citiesData from '../../data/cities.json';
 import type { CityFacts, OrderFacts } from './buildFacts';
 import type { Planet, Angle } from './render/template';
 
@@ -56,20 +58,8 @@ export interface ShortVersion {
   themePhrase: string;
 }
 
-/**
- * Lines that serve a theme indirectly, on top of LIFE_THEMES. Kept here, not
- * in LIFE_THEMES, because cityScorer's algorithmic top-city ranking also
- * reads LIFE_THEMES and shouldn't change with this page. Venus on the
- * Midheaven or IC is still a Venus line: the Box Hill Fiverr ranking put
- * Kyoto (Venus MC) second for love, "love through your public life", where
- * LIFE_THEMES alone ranked it last as "not a love line".
- */
-const INDIRECT: Partial<Record<ThemeName, { planet: string; angle: Angle; weight: number; label: string }[]>> = {
-  love: [
-    { planet: 'Venus', angle: 'MC', weight: 0.4, label: 'Love through your public life' },
-    { planet: 'Venus', angle: 'IC', weight: 0.4, label: 'Love through home and family' },
-  ],
-};
+/** Secondary lines (themes.ts), e.g. Venus on the MC counts toward love as "love through your public life". */
+const INDIRECT = SECONDARY_THEME_LINES;
 
 function indirectFor(theme: ThemeName, planet: string, angle: string) {
   return INDIRECT[theme]?.find((x) => x.planet === planet && x.angle === angle);
@@ -114,6 +104,33 @@ function describe(line: LineRef): string {
   return `${line.planet} on your ${ANGLE_NAME[line.angle]}, about ${line.miles} ${line.miles === 1 ? 'mile' : 'miles'} away`;
 }
 
+/**
+ * When none of the report's cities has a line for a theme, the nearest big
+ * city (cities.json) to any of that theme's lines, within 600 miles. Only a
+ * pointer for the client to look into: it isn't one of the report's cities.
+ * Ashleigh's love + career sample (2026-12-08): her love lines cross open
+ * sea, and Halifax (324 mi from Venus DC) was the closest big city.
+ */
+function nearestCityToTheme(theme: ThemeName, facts: OrderFacts): { city: CityData; line: LineRef } | null {
+  const lines = facts.allLines ?? [];
+  const wanted = [
+    ...LIFE_THEMES[theme].map((t) => ({ planet: t.planet, angle: t.angle })),
+    ...(INDIRECT[theme] ?? []).map((t) => ({ planet: t.planet, angle: t.angle })),
+  ];
+  let best: { city: CityData; line: LineRef } | null = null;
+  for (const w of wanted) {
+    for (const line of lines.filter((l) => l.planet === w.planet && (!w.angle || l.angle === w.angle))) {
+      for (const c of citiesData as CityData[]) {
+        const miles = distanceToLine(c.lat, c.lon, line) * MILES_PER_DEGREE;
+        if (miles <= 600 && (!best || miles < best.line.miles)) {
+          best = { city: c, line: { planet: line.planet as Planet, angle: line.angle as Angle, miles: Math.round(miles) } };
+        }
+      }
+    }
+  }
+  return best;
+}
+
 function joinPhrases(parts: string[]): string {
   return parts.length <= 1 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
 }
@@ -145,7 +162,13 @@ export function buildShortVersion(themes: ThemeName[], facts: OrderFacts, opts: 
 
     const phrase = THEME_PHRASE[theme];
     if (scored.length === 0) {
-      answers.push(`For ${phrase}, none of these cities has a line close enough to count.`);
+      const nearest = nearestCityToTheme(theme, facts);
+      answers.push(
+        `For ${phrase}, none of these cities has a line close enough to count.` +
+          (nearest
+            ? ` The nearest big city to one is ${nearest.city.name}, ${nearest.city.country}, about ${nearest.line.miles} miles from your ${nearest.line.planet} on your ${ANGLE_NAME[nearest.line.angle]} line.`
+            : ''),
+      );
       honest.push(`None of your cities sits near a ${phrase} line. That doesn't make them bad places to be, it just means ${phrase} isn't what the map is pointing at there.`);
       continue;
     }
@@ -156,6 +179,8 @@ export function buildShortVersion(themes: ThemeName[], facts: OrderFacts, opts: 
       return ind ? `, which brings ${ind.label.charAt(0).toLowerCase()}${ind.label.slice(1)}` : '';
     };
     let sentence = `For ${phrase}, look at ${first.city.name} first: ${describe(first.best.line)}${via(first.best.line)}.`;
+    // 150-300 miles: say it's a gentle lean so the first line of the report doesn't oversell it.
+    if (tierForMiles(first.best.line.miles) === 'notable') sentence += ' That line is on the softer side, so expect a gentle lean in that direction.';
     if (second && second.best.score >= first.best.score * 0.6) {
       named.add(`${second.city.name}|${second.best.line.planet}|${second.best.line.angle}`);
       sentence += ` ${second.city.name} is next, with ${describe(second.best.line)}${via(second.best.line)}.`;

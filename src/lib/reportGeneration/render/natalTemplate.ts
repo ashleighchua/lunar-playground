@@ -235,16 +235,15 @@ function renderNextSteps(c: NatalReportContent): string {
       .map(
         (w, i) => `<li class="week tone-${w.tone}">
       <span class="wk">Week ${i + 1}</span>
-      <div><h3>${esc(w.title)}</h3>${w.body}</div>
+      <div><h3>${esc(w.title)}</h3>${w.body}${
+        i === weeks.length - 1
+          ? `<div class="reflect-box"><div class="reflect-box-label">Day 30 check-in</div><p>What did you actually try? What felt like you, and what felt forced? Pick one pattern to keep working on next month.</p></div>`
+          : ''
+      }</div>
     </li>`,
       )
       .join('')}
   </ol>
-
-  <div class="reflect-box">
-    <div class="reflect-box-label">Day 30 check-in</div>
-    <p>What did you actually try? What felt like you, and what felt forced? Pick one pattern to keep working on next month.</p>
-  </div>
 </main>`;
 }
 
