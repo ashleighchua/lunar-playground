@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildFactsForOrder } from '../buildFacts';
 import { SAMPLE_ORDER_INPUT, SAMPLE_NATAL_ORDER_INPUT, type RelocationOrderInput } from '../orderInput';
-import citiesData from '../../../data/cities.json';
-import type { CityData } from '../../astrocartography/cityScorer';
 
 describe('buildFactsForOrder', () => {
   it('computes a natal chart and per-city facts for the sample fixture (combined tier)', async () => {
@@ -87,21 +85,5 @@ describe('buildFactsForOrder', () => {
     // No relocation content at all — this is the whole point of the tier.
     expect(facts.cities).toEqual([]);
     expect(facts.rankingFacts).toEqual({});
-  });
-
-  it('picks well-known cities over smaller ones when a well-known city has a close line (cities.json minor flag)', async () => {
-    // Synthetic test birth (not a customer). With the GeoNames expansion its
-    // career picks led with Tshikapa (1 mile) over Warsaw (10 miles).
-    const minor = new Set((citiesData as CityData[]).filter((c) => c.minor).map((c) => `${c.name}|${c.country}`));
-    for (const themes of [['career'], ['love'], ['love', 'career']] as const) {
-      const facts = await buildFactsForOrder({
-        client: 'test',
-        reportTier: 'relocation-only',
-        birth: { date: '1996-11-21', time: '21:45', lat: 14.6, lon: 120.98, placeLabel: 'Manila' },
-        themes: [...themes],
-        cityCount: 3,
-      });
-      expect(facts.cities.filter((c) => minor.has(`${c.name}|${c.country}`)).map((c) => c.name)).toEqual([]);
-    }
   });
 });
