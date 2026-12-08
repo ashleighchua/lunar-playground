@@ -839,10 +839,10 @@ export default function TravelPage() {
                           href="/shop"
                           className="inline-block px-8 py-3.5 bg-ink text-paper rounded-lg text-sm font-medium hover:bg-night-soft transition-colors"
                         >
-                          Get your relocation report &mdash; $15
+                          Get your relocation report ($15)
                         </a>
                         <p className="text-xs text-ink-soft mt-4">Delivered instantly</p>
-                        <p className="text-xs text-ink-soft mt-1">Calculated with Swiss Ephemeris, true to your exact chart</p>
+                        <p className="text-xs text-ink-soft mt-1">Calculated from exact planetary positions for your birth time</p>
                       </div>
                     </div>
                   </div>
@@ -872,6 +872,9 @@ export default function TravelPage() {
           </>
         )}
 
+        <p className="px-5 pb-8 text-center text-xs text-ink-soft">
+          City data from <a href="https://www.geonames.org" className="underline">GeoNames</a>, licensed under CC BY 4.0.
+        </p>
       </main>
 
       <Footer />

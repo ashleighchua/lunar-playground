@@ -97,8 +97,9 @@ export function calculateAstrocartography(
   // Calculate all 4 lines (MC, IC, AC, DC) for this planet
   const lines = calculatePlanetLines(planetName, equatorial, jd);
 
-  // Score all cities against these lines
-  const cities = citiesData as CityData[];
+  // Score the well-known cities against these lines (smaller "minor" ones
+  // are for report pointers; a free-tool headline should name a place people know).
+  const cities = (citiesData as CityData[]).filter((c) => !c.minor);
   const topCities = scoreCities(cities, lines, category, 1);
 
   if (topCities.length === 0) return null;

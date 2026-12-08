@@ -98,7 +98,21 @@ function rankTopCities(themes: ThemeName[], lines: AstroLine[], limit: number) {
   // everything: Anchorage came up for Ashleigh's love + career sample within
   // 371 miles of nine lines. Automatic picks stay below that; a city the
   // customer names is never filtered.
-  const cities = (citiesData as CityData[]).filter((c) => Math.abs(c.lat) <= 60);
+  const all = (citiesData as CityData[]).filter((c) => Math.abs(c.lat) <= 60);
+  // Picks come from well-known cities (minor flag in cityScorer.ts). A
+  // smaller city joins the pool only as the best city for a theme that none
+  // of the well-known ones has a strong line for (within 150 miles).
+  const cities = all.filter((c) => !c.minor);
+  for (const t of themes) {
+    // Any well-known city with a close theme line, not just the top scorer:
+    // the top scorer can win on several distant lines and have no close one.
+    const known = scoreCitiesForTheme(cities, lines, reportThemeWeights(t), cities.length);
+    if (known.some((c) => c.lineActivations.some((a) => a.distance <= 150))) continue;
+    const fallback = scoreCitiesForTheme(all, lines, reportThemeWeights(t), 1)[0];
+    if (fallback?.minor && fallback.bestActivation && fallback.bestActivation.distance <= 150) {
+      cities.push(all.find((c) => c.name === fallback.name && c.country === fallback.country)!);
+    }
+  }
   if (themes.length > 1) {
     // One guaranteed city per theme before the blend fills the rest (pickCitiesForThemes).
     return pickCitiesForThemes(cities, lines, themes.map((t) => reportThemeWeights(t)), limit);

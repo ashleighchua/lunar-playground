@@ -14,6 +14,14 @@ export interface CityData {
   lat: number;
   lon: number;
   population: number;
+  /**
+   * A smaller city (under 1M, not a capital, not in the original hand-picked
+   * list). Kept so named-city lookups and "nearest city" pointers can reach
+   * more of the map, but automatic picks only use one when no better-known
+   * city has a line close enough: a 1-mile line in Tshikapa isn't more useful
+   * to a client than a 20-mile line in Warsaw.
+   */
+  minor?: boolean;
 }
 
 export interface LineActivation {
@@ -265,6 +273,10 @@ const EXCLUDED_COUNTRIES = new Set([
   'Myanmar', 'Libya', 'Somalia', 'Afghanistan', 'Iraq', 'North Korea',
   'Iran', 'Venezuela', 'Haiti', 'Central African Republic',
   'Mali', 'Burkina Faso', 'Niger', 'Ethiopia', 'Pakistan', 'Lebanon', 'Israel',
+  // Added with the GeoNames expansion (2026-12-08), which brought these
+  // countries into cities.json for the first time. Same bar as above: active
+  // conflict, or close to impossible to move to.
+  'Palestinian Territory', 'Democratic Republic of the Congo', 'Chad', 'Eritrea', 'Turkmenistan',
 ]);
 
 /**
