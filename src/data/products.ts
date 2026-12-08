@@ -5,6 +5,8 @@ export interface Product {
   title: string;
   subtitle: string;
   description: string;
+  /** One short line for the home page card, where the full description is too much to scan. */
+  hook?: string;
   price: string;
   priceAmount: number; // price in cents for Stripe
   priceNote?: string;
@@ -22,6 +24,7 @@ export const products: Product[] = [
     title: 'Natal Chart Reading',
     subtitle: 'Who you are at your core',
     description: 'Why you decide, love and burn out the way you do, in plain English. Then a month of small experiments to put it to work.',
+    hook: 'Why you decide, love and burn out the way you do.',
     price: '$15',
     priceAmount: 1500,
     features: [
@@ -39,6 +42,7 @@ export const products: Product[] = [
     title: 'Relocation Report',
     subtitle: 'Find the city where everything clicks',
     description: 'See which cities light up your work, your love life or your growth, and which ones drain you. Then test-drive your favourite before you pack a box.',
+    hook: 'Which cities light you up, and which ones drain you.',
     price: '$15',
     priceAmount: 1500,
     features: [
@@ -57,6 +61,7 @@ export const products: Product[] = [
     title: 'Relocation + Birth Chart',
     subtitle: 'Know yourself, then know where to go',
     description: 'Both readings in one: why you are the way you are, then where in the world that works best for you.',
+    hook: 'Both readings, for $20 instead of $30.',
     price: '$20',
     priceAmount: 2000,
     features: [

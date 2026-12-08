@@ -38,12 +38,9 @@ export default function HomePage() {
           <h2 className={sectionTitle}>
             Choose where to <i className="text-clay-deep">begin</i>
           </h2>
-          <p className="mx-auto mt-3.5 mb-11 max-w-[520px] text-center text-[17px] text-ink-soft">
-            One to understand yourself. One to know where to go. Or get both in one.
-          </p>
-          <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
+          <div className="mt-10 grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
             {readings.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} compact />
             ))}
           </div>
           {miniCourse && (
