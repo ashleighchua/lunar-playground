@@ -67,10 +67,6 @@ function sectionTitle(id: string, fallback: string): string {
   return getSectionConfig(id)?.title ?? fallback;
 }
 
-function sectionSubtitle(id: string): string {
-  return getSectionConfig(id)?.subtitle ?? '';
-}
-
 /**
  * Titles used both as ToC entries and as the exact search strings pdf.ts's
  * page-number lookup searches for — keep identical to the actual heading
@@ -104,8 +100,7 @@ function cardHead(card: DomainInsightCard): string {
 }
 
 function sectionHead(sectionId: string, fallback: string): string {
-  return `<p class="eyebrow">${esc(sectionSubtitle(sectionId))}</p>
-  <h2 class="section-title">${esc(sectionTitle(sectionId, fallback))}</h2>
+  return `<h2 class="section-title">${esc(sectionTitle(sectionId, fallback))}</h2>
   <div class="orn" role="presentation"><span></span><em>✧ ☽ ✧</em><span></span></div>`;
 }
 
@@ -225,7 +220,6 @@ function renderNextSteps(c: NatalReportContent): string {
   ];
   return `
 <main class="page page-break next-steps">
-  <p class="eyebrow">Turning it into something</p>
   <h2 class="section-title">Your next 30 <i>days</i></h2>
   <div class="orn" role="presentation"><span></span><em>✧ ☽ ✧</em><span></span></div>
   <p class="lede">Knowing your patterns is the easy part. Here's a month of small experiments to find out which ones you want to keep, and which you're ready to change.</p>
@@ -271,7 +265,6 @@ ${renderCover({
 ${content.toc ? renderTocPage(content.toc) : ''}
 
 <main class="page page-break">
-  <p class="eyebrow">Welcome</p>
   <h2 class="section-title">Introduction</h2>
   <div class="orn" role="presentation"><span></span><em>✧ ☽ ✧</em><span></span></div>
   <p class="lede intro-lead">Thanks for trusting me with this. This is your Natal Chart Reading: the sky at the minute you were born, and what it says about how you decide, feel, love and work.</p>
@@ -285,7 +278,7 @@ ${content.toc ? renderTocPage(content.toc) : ''}
   ])}
 </main>
 
-${renderBirthChartOverview(content.natalChart, { eyebrow: 'Your blueprint' })}
+${renderBirthChartOverview(content.natalChart)}
 
 ${renderCoreDrives(content.coreDrives)}
 
