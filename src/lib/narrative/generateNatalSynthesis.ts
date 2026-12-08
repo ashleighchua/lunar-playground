@@ -1,4 +1,5 @@
 import { generateObject } from 'ai';
+import { formatRetryNote } from './formatRetry';
 import { z } from 'zod';
 import type { FactsPayload } from '../reportFacts/types';
 import { checkGrounding, type GroundingViolation } from './groundingCheck';
@@ -17,8 +18,8 @@ import type { ModelTier } from './generateSection';
 
 const NATAL_SYNTHESIS_SCHEMA = z.object({
   keyInsight: z.string().describe('1 sentence, at most 30 words: the single most useful thing to know about this whole chart, in everyday words (no lists of house numbers).'),
-  leanInto: z.array(z.string()).length(3).describe('3 short phrases, at most 20 words each: strengths across the chart worth leaning into deliberately.'),
-  watchFor: z.array(z.string()).length(3).describe('3 short phrases, at most 20 words each: patterns across the chart that show up under strain.'),
+  leanInto: z.array(z.string()).min(3).max(6).describe('3 short phrases, at most 20 words each: strengths across the chart worth leaning into deliberately.'),
+  watchFor: z.array(z.string()).min(3).max(6).describe('3 short phrases, at most 20 words each: patterns across the chart that show up under strain.'),
   reframe: z.string().describe('1-2 sentences, at most 40 words: one practical reframe that ties the chart together.'),
   tryThis: z.string().describe('1 sentence, at most 25 words: something concrete to try this week.'),
   notice: z.string().describe('1 sentence, at most 25 words: something to notice about themselves this week.'),
@@ -77,6 +78,8 @@ export async function generateNatalSynthesis(options: GenerateNatalSynthesisOpti
   let fallback: NatalSynthesisObject | null = null;
   const proseOf = (o: NatalSynthesisObject) => [o.keyInsight, ...o.leanInto, ...o.watchFor, o.reframe, o.tryThis, o.notice, o.reflect].join('\n');
 
+  let formatNote = '';
+
   while (attempts <= maxRetries) {
     attempts++;
 
@@ -85,12 +88,24 @@ export async function generateNatalSynthesis(options: GenerateNatalSynthesisOpti
         ? `\n\nYOUR PREVIOUS ATTEMPT FAILED THE GROUNDING CHECK. Do not repeat these:\n${lastViolations.map((v) => `- "${v.sentence}": ${v.reason}`).join('\n')}`
         : '') + styleRetryNote(lastStyle);
 
-    const { object } = await generateObject({
-      model,
-      instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
-      schema: NATAL_SYNTHESIS_SCHEMA,
-      prompt: prompt + retryNote,
-    });
+    let object: NatalSynthesisObject;
+    try {
+      ({ object } = await generateObject({
+        model,
+        instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
+        schema: NATAL_SYNTHESIS_SCHEMA,
+        prompt: prompt + retryNote + formatNote,
+      }));
+    } catch (e) {
+      // A format mismatch is a failed attempt, not a failed order (formatRetry.ts).
+      const note = formatRetryNote(e);
+      if (note === null) throw e;
+      formatNote = note;
+      continue;
+    }
+    formatNote = '';
+    // The schema allows 3-6 bullets so an extra one isn't a failure; the reading shows three.
+    object = { ...object, leanInto: object.leanInto.slice(0, 3), watchFor: object.watchFor.slice(0, 3) };
 
     const combinedProse = proseOf(object);
     const check = checkGrounding(combinedProse, payload);

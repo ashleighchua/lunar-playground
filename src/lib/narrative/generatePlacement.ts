@@ -1,4 +1,5 @@
 import { generateObject } from 'ai';
+import { formatRetryNote } from './formatRetry';
 import { z } from 'zod';
 import type { FactsPayload } from '../reportFacts/types';
 import { checkGrounding, type GroundingViolation } from './groundingCheck';
@@ -95,6 +96,8 @@ export async function generatePlacement(options: GeneratePlacementOptions): Prom
   let lastStyle: StyleViolation[] = [];
   let fallback: PlacementObject | null = null; // grounded but off-style; see generateSection.ts
 
+  let formatNote = '';
+
   while (attempts <= maxRetries) {
     attempts++;
     const retryNote =
@@ -102,12 +105,22 @@ export async function generatePlacement(options: GeneratePlacementOptions): Prom
         ? `\n\nYOUR PREVIOUS ATTEMPT FAILED THE GROUNDING CHECK. Do not repeat these:\n${lastViolations.map((v) => `- "${v.sentence}": ${v.reason}`).join('\n')}`
         : '') + styleRetryNote(lastStyle);
 
-    const { object } = await generateObject({
-      model,
-      instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
-      schema: PLACEMENT_SCHEMA,
-      prompt: prompt + retryNote,
-    });
+    let object: PlacementObject;
+    try {
+      ({ object } = await generateObject({
+        model,
+        instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
+        schema: PLACEMENT_SCHEMA,
+        prompt: prompt + retryNote + formatNote,
+      }));
+    } catch (e) {
+      // A format mismatch is a failed attempt, not a failed order (formatRetry.ts).
+      const note = formatRetryNote(e);
+      if (note === null) throw e;
+      formatNote = note;
+      continue;
+    }
+    formatNote = '';
 
     const combinedProse = `${object.body}\n${object.whatToDo}\n${object.reflect}`;
     const check = checkGrounding(combinedProse, payload);

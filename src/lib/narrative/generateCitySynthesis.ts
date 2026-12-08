@@ -1,4 +1,5 @@
 import { generateObject } from 'ai';
+import { formatRetryNote } from './formatRetry';
 import { z } from 'zod';
 import type { FactsPayload } from '../reportFacts/types';
 import { checkGrounding, type GroundingViolation } from './groundingCheck';
@@ -103,6 +104,8 @@ export async function generateCitySynthesis(options: GenerateCitySynthesisOption
   let lastStyle: StyleViolation[] = [];
   let fallback: CitySynthesisObject | null = null; // grounded but off-style; see generateSection.ts
 
+  let formatNote = '';
+
   while (attempts <= maxRetries) {
     attempts++;
 
@@ -115,12 +118,22 @@ export async function generateCitySynthesis(options: GenerateCitySynthesisOption
         ? `\n\nYOUR PREVIOUS ATTEMPT FAILED THE GROUNDING CHECK. Do not repeat these:\n${lastViolations.map((v) => `- "${v.sentence}": ${v.reason}`).join('\n')}`
         : '') + styleRetryNote(lastStyle);
 
-    const { object } = await generateObject({
-      model,
-      instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
-      schema: CITY_SYNTHESIS_SCHEMA,
-      prompt: prompt + retryNote,
-    });
+    let object: CitySynthesisObject;
+    try {
+      ({ object } = await generateObject({
+        model,
+        instructions: SYSTEM_INSTRUCTIONS + HOUSE_STYLE_RULES,
+        schema: CITY_SYNTHESIS_SCHEMA,
+        prompt: prompt + retryNote + formatNote,
+      }));
+    } catch (e) {
+      // A format mismatch is a failed attempt, not a failed order (formatRetry.ts).
+      const note = formatRetryNote(e);
+      if (note === null) throw e;
+      formatNote = note;
+      continue;
+    }
+    formatNote = '';
 
     // Nickname/tagline are intentionally excluded from grounding — they're
     // not astrology claims and checkGrounding has no vocabulary for them.
