@@ -792,24 +792,61 @@ const ANGLE_NOTES: { angle: Angle; lead: string; text: string }[] = [
 ];
 
 /**
+ * Week 2 of "Your next 30 days": the side of you each city's main line
+ * brings out, as something to try for a week before going anywhere. Keyed by
+ * planet only (the angle changes where it shows up, not what it is), and
+ * fixed copy rather than LLM prose, so it adds no placement claim the report
+ * doesn't already make. Ashleigh, 2026-12-08: the old Week 2 reused each
+ * city page's "what to do here", which says "here" meaning the city and
+ * didn't make sense as something to do at home.
+ */
+export const PLANET_SIDE: Record<Planet, { side: string; tryIt: string }> = {
+  Sun: { side: 'Being seen and taking the lead', tryIt: 'Put yourself at the front once this week. Run the meeting, or share your work under your own name.' },
+  Moon: { side: 'Feeling settled and looked after', tryIt: 'Make your days feel like home on purpose. Cook properly and keep one evening with nothing in it.' },
+  Mercury: { side: 'Ideas, conversation and learning', tryIt: 'Start one conversation a day that you would normally skip, or sign up to learn something small.' },
+  Venus: { side: 'Being liked for your taste and warmth', tryIt: 'Leave your own taste in something you share this week, in how you dress or in what you make.' },
+  Mars: { side: 'Drive and going after what you want', tryIt: "Pick one thing you've been circling and go after it directly, without waiting to feel ready." },
+  Jupiter: { side: 'Growth and saying yes', tryIt: 'Say yes to one invitation or opportunity you would usually talk yourself out of.' },
+  Saturn: { side: 'Being respected for solid, finished work', tryIt: 'Choose one piece of work, give it a real deadline, and finish it properly.' },
+  Uranus: { side: 'Change and doing things your own way', tryIt: 'Break one routine on purpose and do it the way you actually want to.' },
+  Neptune: { side: 'Imagination and softer edges', tryIt: 'Give half an hour a day to something with no goal, like music, drawing or a long walk.' },
+  Pluto: { side: 'Deep change and letting go', tryIt: "Let go of one thing you've kept out of habit, and notice what fills the space." },
+};
+
+/** Cities grouped by the planet of their main line (placements[0]), in report order. */
+export function citySides(cities: CitySection[]): { planet: Planet; cities: string[] }[] {
+  const groups: { planet: Planet; cities: string[] }[] = [];
+  for (const c of cities) {
+    const planet = c.placements[0]?.planet;
+    if (!planet) continue;
+    const g = groups.find((x) => x.planet === planet);
+    if (g) g.cities.push(c.name);
+    else groups.push({ planet, cities: [c.name] });
+  }
+  return groups;
+}
+
+/**
  * "Your next 30 days": turns the reading into a month of small, real steps.
  *
- * Built only from text that is already in the report and already passed the
- * grounding check (each city's first "What to do here"), plus fixed,
- * non-astrological scaffolding (notice, try one on at home, get closer,
- * decide the next step). No LLM call and no new placement claims, so the
- * facts -> prose -> grounding contract is untouched. The reader picks the
- * city; the page never ranks them.
+ * Fixed, non-astrological scaffolding (notice, try a side of you on, get
+ * closer, decide the next step) plus PLANET_SIDE for Week 2. No LLM call
+ * and no new placement claims, so the facts -> prose -> grounding contract
+ * is untouched. The reader picks; the page never ranks the cities.
  *
  * Keep `<main class="page page-break next-steps">`: scripts/fulfil drops this
  * page by that hook when an order has its own hand-written test-drive pages.
  */
 export function renderNextSteps(cities: CitySection[]): string {
-  const withSteps = cities.filter((c) => c.placements.length > 0);
-  if (withSteps.length === 0) return '';
-  const tryHere = withSteps
-    .map((c) => `<li><strong>${esc(c.name)}:</strong> ${esc(c.placements[0].whatToDo)}</li>`)
+  const groups = citySides(cities);
+  if (groups.length === 0) return '';
+  const sides = groups
+    .map((g) => `<li><strong>${esc(PLANET_SIDE[g.planet].side)}</strong> <span class="try-cities">(${esc(g.cities.join(', '))})</span><br>Try: ${esc(PLANET_SIDE[g.planet].tryIt)}</li>`)
     .join('');
+  const week2 =
+    groups.length > 1
+      ? `<h3>Try it on before you go</h3><p>Each city brings out a different side of you, and you can try that side on now, where you live. Pick one experiment and live it for the week.</p><ul class="try-list">${sides}</ul><p>At the end of the week, write down whether it felt like you or like a costume. The one that felt most like you points to your city.</p>`
+      : `<h3>Try it on before you go</h3><p>All your cities bring out the same side of you, and you can try it on now, where you live. Live this for the week:</p><ul class="try-list">${sides}</ul><p>At the end of the week, write down whether it felt like you or like a costume.</p>`;
   return `
 <main class="page page-break next-steps">
   ${sectionHead({ title: 'Your next 30', italic: 'days' })}
@@ -822,7 +859,7 @@ export function renderNextSteps(cities: CitySection[]): string {
     </li>
     <li class="week tone-moon">
       <span class="wk">Week 2</span>
-      <div><h3>Try one on at home</h3><p>Each city page ends with one thing to do there. Pick the city that pulled at you most and do a small version of its suggestion where you live now. Notice whether it feels like you.</p><p class="try-label">What each city page suggests:</p><ul class="try-list">${tryHere}</ul></div>
+      <div>${week2}</div>
     </li>
     <li class="week tone-rising">
       <span class="wk">Week 3</span>
@@ -1230,8 +1267,8 @@ h2, h3, .sub-title, .section-title, .orn, .eyebrow { break-after: avoid; }
 .week p { margin: 0; }
 .week p + p { margin-top: 1.5mm; }
 .try-list { margin: 2mm 0 0; padding-left: 4.5mm; display: grid; gap: 1.5mm; font-size: 9.4pt; }
-.week .try-label { margin-top: 2.5mm; font-size: 9pt; font-weight: 600; color: var(--ink-soft); }
-.week .try-label + .try-list { margin-top: 1mm; }
+.week .try-cities { color: var(--ink-soft); }
+.week .try-list + p { margin-top: 2mm; }
 .week .reflect-box { margin-top: 3mm; }
 .try-list li::marker { color: var(--t-ink); }
 
